@@ -163,3 +163,24 @@ python3 audio.py
 node render.cjs --stills 1.8,6.5,9.6,10.9,16.3,23.5 --safe
 node render.cjs                       # -> output/piloto_05_lo_que_costo_es.mp4
 ```
+
+## 9. Piloto 06: EL MISMO GOLPE (español, pantalla dividida) (`piloto_06/`)
+
+Video vertical de exactamente 23 s (`output/piloto_06_mismo_golpe_es.mp4`) en pantalla dividida horizontal 50/50, con una línea fina en el centro. Los dos paneles tienen el mismo barranco y el mismo encuadre: pendiente a la derecha, pared a la izquierda y foco cenital. De la referencia (`04 - 461K - Life hits every house`) se toma solo el formato. Cada panel es un render 3D propio, con su cámara y su viewport, y lleva encima el stickman de tinta a 12 fps.
+
+| Tiempo | ARRIBA: `ESCAPAR` (azul gris frío, lluvia) | ABAJO: `ENFRENTAR` (carbón que pasa a ámbar) | Audio (`09 - ECLIPSER`, de 12.0 a 35.0 s) |
+|---|---|---|---|
+| 0–5 s | Una roca gigante baja rodando. Él entra en pánico, se da la vuelta y huye | La misma roca. Él se planta y la frena con las manos y el hombro. Texto sobre la línea: `EL MISMO PROBLEMA.` | Lowpass de 750 Hz que se abre hasta 7 s, roca rodando y temblor |
+| 5–8.95 s | La roca se clava y bloquea la única salida. Él queda agachado contra la pared, bajo la lluvia | El peso lo empuja casi de rodillas y aparecen grietas kintsugi. A los 8.5 s se encienden en oro y alza el puño | Respiro natural (8.75–8.98 s) y piedra crujiendo |
+| 9.0–17.5 s | La roca sigue entera. Él se sienta derrotado y no se mueve | 9.00 s: destello y golpe, la roca se parte en bloques con vetas de oro. En cada beat jala un bloque y sube: escalera kintsugi hacia el amanecer | Drop (21.0 s del MP3) e impacto de piedra rota. Los bloques caen en los kicks (130.7 BPM) |
+| 17.5–23 s | Sigue agachado frente a la roca, en penumbra azul | En la cima, erguido y brillando frente a un horizonte ámbar gigante. Texto en 2 golpes: `LO QUE TE APLASTA` / `ES EL MATERIAL PARA SUBIR.` | Pista abierta |
+
+Mezcla: ganancia lineal uniforme de -8.3 dB. Resultado: -12.5 LUFS integrado y pico de -3.9 dBFS. El RMS de 25 ms cae a -33 dB en 8.975 s y salta a -13 dB en 9.000 s.
+
+```bash
+cd piloto_06
+npm install
+python3 audio.py
+node render.cjs --stills 3,6.5,8.8,9.05,14.6,20 --safe
+node render.cjs                       # -> output/piloto_06_mismo_golpe_es.mp4
+```

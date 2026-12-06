@@ -43,6 +43,8 @@ output/*
 !output/preview_piloto_04_es.jpg
 !output/piloto_05_lo_que_costo_es.mp4
 !output/preview_piloto_05_es.jpg
+!output/piloto_06_mismo_golpe_es.mp4
+!output/preview_piloto_06_es.jpg
 
 # Temporales de build del piloto (frames, segmentos, audio intermedio)
 piloto_01/build/
@@ -50,6 +52,7 @@ piloto_02/build/
 piloto_03/build/
 piloto_04/build/
 piloto_05/build/
+piloto_06/build/
 *.mkv
 *.wav
 package-lock.json.bak
