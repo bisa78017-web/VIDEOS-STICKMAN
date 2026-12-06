@@ -141,3 +141,25 @@ python3 audio.py
 node render.cjs --stills 1,3.8,8.1,17.5 --safe
 node render.cjs                       # -> output/piloto_04_plan_perfecto_es.mp4
 ```
+
+## 8. Piloto 05: LO QUE COSTÓ (español) (`piloto_05/`)
+
+Video vertical de exactamente 23.9 s (`output/piloto_05_lo_que_costo_es.mp4`), con la misma marca: noir ámbar, kintsugi dorado y stickman a 12 fps sobre 3D a 30 fps. De la referencia (`04 - 3.1M - Personne n est juste troisieme`) se toma solo el recurso narrativo: flashback y regreso a la escena inicial con luz nueva (de frío a amanecer ámbar). No hay podio ni gimnasio.
+
+| Tiempo | Imagen | Audio (pista completa de `02 - 5.0M - Ne laisse pas...`) |
+|---|---|---|
+| 0–4.0 s | Umbral de piedra con luz neutra sobre piso espejado. El "intacto" cruza sin esfuerzo. Él llega tarde, encorvado, y levanta la barbilla. El observador se toca la muñeca y señala el reloj. Texto: `TE JUZGAN POR CUÁNTO TARDASTE.` | Intro (~-30 dB), pasos ligeros y pasos arrastrados, tic del reloj, toques en la muñeca |
+| 4.0–8.0 s | Zoom al pecho y flashback azul frío. Arriba, el otro camina por un camino plano y limpio. Abajo, él sube una ladera con una roca enorme a la espalda. El suelo se agrieta y se rompe, y cae al pozo con grietas oscuras | Corazón, pasos sobre grava, crujidos, derrumbe, caída |
+| 8.0–9.9 s | Fondo del pozo en penumbra, con la roca encima. Se mira las manos. En 9.2 s apoya la mano firme en la piedra, mira hacia arriba y se enciende la primera chispa dorada en su pecho | Caída casi a silencio de la pista, respiración y mano contra la piedra |
+| 10.0–17.0 s | DROP: destello de oro e impacto. Tres planos cortados en el beat: rompe la roca (12.45 s), escala mientras el oro llena sus heridas (14.8 s) y sale a un amanecer ámbar gigante con polvo dorado | Drop natural (+20.8 dB), estallido de piedra y agarres en el pulso (128 BPM) |
+| 17.0–23.9 s | Corte al MISMO encuadre del segundo 0, ahora inundado de luz ámbar. El "intacto" se ve pálido y plano. Él cruza el umbral a pasos firmes en el beat, a contraluz, con las grietas doradas brillando. El observador baja la mano. Textos: `NO SABEN DESDE DÓNDE EMPEZASTE.` / `NI LO QUE TE COSTÓ LLEGAR.` | Micro-respiro natural (17.15–17.6 s), pasos firmes |
+
+Mezcla: ganancia lineal uniforme de +4.3 dB, sin compresor. Resultado: -12.6 LUFS integrado (drop 10–17 s: -10.6 LUFS) y pico de -1.6 dBFS. La saturación suave se aplica solo al bus de SFX.
+
+```bash
+cd piloto_05
+npm install
+python3 audio.py
+node render.cjs --stills 1.8,6.5,9.6,10.9,16.3,23.5 --safe
+node render.cjs                       # -> output/piloto_05_lo_que_costo_es.mp4
+```
