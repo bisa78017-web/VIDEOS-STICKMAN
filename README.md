@@ -120,3 +120,24 @@ python3 audio.py
 node render.cjs --stills 1,5.7,7.05,21.7 --safe
 node render.cjs                       # -> output/piloto_03_camino_propio_es.mp4
 ```
+
+## 7. Piloto 04: EL PLAN PERFECTO (español) (`piloto_04/`)
+
+Video vertical de exactamente 22 s (`output/piloto_04_plan_perfecto_es.mp4`), con la misma marca: noir ámbar, kintsugi dorado y stickman a 12 fps sobre 3D a 30 fps. De la referencia (`06 - 2.2M - Motivation vs Discipline`) se toma solo la composición: 3 carriles paralelos bajo 3 focos con reflejo en el suelo (piso `Reflector` y reflejo 2D difuminado de cada personaje).
+
+| Tiempo | Imagen | Audio (HELLBLADE 41-63 s) |
+|---|---|---|
+| 0–5.5 s | Tres carriles. `PERFECCIÓN` (foco azul frío) mide un plano con regla, borra y vuelve a medir. `MAÑANA` (gris azulado) sentado mirando el celular. `ACCIÓN` (ámbar tenue) apila el bloque #1 chueco; la pila se tambalea y se le cae encima, y se le abren grietas doradas. Los otros dos niegan con la cabeza. Texto: `EL PLAN PERFECTO NO CONSTRUYE NADA.` | Lowpass de 700 Hz que se abre hasta 6.5 s; lápiz, goma y regla (carril 1), piedra, derrumbe y escombros (carril 3) |
+| 5.5–8.25 s | Zoom al carril 3: se sacude el polvo, coloca el bloque #2, tiembla y se agrieta. En 8.0 s sus grietas se encienden y sueldan el bloque en oro | Respiro seco de la pista (8.0–8.25 s) con la soldadura |
+| 8.25–16.6 s | Destello e impacto en el golpe (8.255 s). Un bloque por bombo, cada vez más rápido; la cámara sube en contrapicado con la torre dorada. Contador #4 → #21 → #83 → #100 en ~16.3 s | DROP (49.255 s del MP3) abierto, golpe de piedra en cada bombo fuerte |
+| 16.6–22 s | Plano abierto: la torre sale por arriba. `MAÑANA` sigue en el celular; `PERFECCIÓN` sigue con su plano cubierto de telarañas, en 0, mirando hacia arriba. Textos en 2 golpes: `MEJOR UN INTENTO HORRIBLE HOY` / `QUE UN PLAN PERFECTO NUNCA.` | Drop, textos en el beat |
+
+Mezcla: -12.5 LUFS integrado, pico -1.5 dBFS. La saturación suave (tanh) se aplica solo al bus de efectos; la música no pasa por ella.
+
+```bash
+cd piloto_04
+npm install
+python3 audio.py
+node render.cjs --stills 1,3.8,8.1,17.5 --safe
+node render.cjs                       # -> output/piloto_04_plan_perfecto_es.mp4
+```
