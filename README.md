@@ -44,3 +44,19 @@ Basados en el estilo de `@getnorthrn`, `@animpact.en` y `@smarterchoicevs`:
 2. `02 - 1.4M - Being dropped was the foundation.mp4` (1.4M vistas)
 3. `03 - 616K - One picked up an oar.mp4` (616.4K vistas)
 4. `04 - 461K - Life hits every house.mp4` (461.4K vistas)
+
+## 3. Motor de animación 2D (`tools/stickman/`)
+
+Genera videos verticales 1080x1920 en el estilo de las referencias, con código (Python + skia + ffmpeg).
+
+- `engine.py`: stickman articulado (poses, caminar, remar), luces, glow, desenfoque de profundidad, lluvia, textos tipo máquina de escribir, cajas de diálogo y render a MP4.
+- `scenes.py`: 7 escenas de prueba (aula, podio, tres focos, el vacío, escaleras con lluvia, roca y bote en pantalla dividida).
+- `showcase.py`: renderiza las escenas y las une con un beat.
+
+```bash
+apt-get install -y libegl1 libgl1   # dependencias de skia en Linux
+pip install -r tools/stickman/requirements.txt
+cd tools/stickman
+python3 showcase.py --stills 3.0    # un PNG por escena (rápido)
+python3 showcase.py                 # videos en output/prueba_estilos/
+```
