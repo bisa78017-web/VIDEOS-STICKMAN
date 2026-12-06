@@ -76,3 +76,28 @@ python3 audio.py                      # audio + timeline
 node render.cjs --stills 1,13.5,17    # cuadros sueltos en build/stills/
 node render.cjs                       # -> output/piloto_01_empty_crowd.mp4
 ```
+
+## 5. Piloto 02: NADIE ESTABA MIRANDO (híbrido, español) (`piloto_02/`)
+
+Video vertical de exactamente 22 s en español (`output/piloto_02_hibrido_es.mp4`). Conserva la misma estética que el piloto 01: noir ámbar, kintsugi dorado y personajes a 12 fps sobre una cámara a 30 fps. Esta vez la historia se entiende sin sonido y el audio está montado como un edit.
+
+| Tiempo | Imagen | Audio |
+|---|---|---|
+| 0–6 s | Intenta alcanzar el micrófono y retrocede. Siluetas enormes con ojos brillantes lo señalan. Texto: `TODOS TE ESTÁN MIRANDO.` | Lowpass a 650 Hz y latido |
+| 6–7.97 s | Plano cercano: levanta la cabeza, se encienden las grietas doradas, da un paso firme y agarra el micrófono | Bajón natural, paso y mano en el micrófono; corte limpio en 7.86 s |
+| 7.97–11.4 s | Destello dorado y micro-shake. Se encienden las luces, las siluetas se vuelven polvo dorado y las gradas quedan vacías | DROP sin filtro |
+| 11.4–14.3 s | Plano cerrado de dos personas mirando su celular | |
+| 14.3–17.9 s | El único sin celular, con halo ámbar, se levanta, aplaude y asiente. Texto: `EL ÚNICO QUE CREYÓ.` | Aplausos en los bombos |
+| 17.9–22 s | El héroe lo mira, se pone la mano en el pecho, inclina la cabeza y vuelve al micrófono. Textos: `NADIE ESTABA MIRANDO.` / `EXCEPTO QUIEN SÍ IMPORTABA.` | Textos en el beat |
+
+- `audio.py`: toma LOST ASTRONAUT de 100.0 a 122.0 s, sintetiza los SFX, detecta el golpe real (107.968 s del MP3) y los bombos (flujo de graves), y normaliza a -13 LUFS con ganancia lineal sin limitador. Escribe `build/timeline.json`.
+- `scene.js`: los cortes de plano se ajustan al bombo más cercano. Cada bombo principal hace un zoom punch de 1.8 % y un destello kintsugi.
+- `render.cjs`: igual que en el piloto 01 (`--stills`, `--safe`, `--workers`).
+
+```bash
+cd piloto_02
+npm install
+python3 audio.py
+node render.cjs --stills 1,12.5,19.3 --safe
+node render.cjs                       # -> output/piloto_02_hibrido_es.mp4
+```
