@@ -101,3 +101,22 @@ python3 audio.py
 node render.cjs --stills 1,12.5,19.3 --safe
 node render.cjs                       # -> output/piloto_02_hibrido_es.mp4
 ```
+
+## 6. Piloto 03: EL CAMINO PROPIO (español) (`piloto_03/`)
+
+Video vertical de exactamente 22 s (`output/piloto_03_camino_propio_es.mp4`), con la misma marca: noir ámbar, kintsugi dorado y stickman a 12 fps sobre 3D a 30 fps. De la referencia (`02 - 5.0M - Ne laisse pas les autres choisir ton chemin`) se toma solo la escala: una carretera elevada sobre el abismo y un plano aéreo final. La autopista es un ANILLO cerrado desde el primer cuadro, así que la toma aérea revela el bucle sin explicarlo.
+
+| Tiempo | Imagen | Audio (MESMERIZED 80-102 s) |
+|---|---|---|
+| 0–4.1 s | Plano elevado: autopista con bordes azul frío, ~225 siluetas encorvadas sobre pantallas azules. Él camina entre ellas, se detiene y gira hacia la izquierda. Texto: `EL CAMINO FÁCIL YA ESTÁ HECHO.` | Lowpass a 750 Hz, multitud marchando un paso por pulso y viento |
+| 4.1–6.98 s | Sale de la fila hacia el borde: abismo con polvo y un resplandor ámbar lejano. Plano del pie en el borde: duda y retrocede medio paso. Las grietas doradas se encienden | Breakdown (83–86.8 s), respiración y pie que se levanta; corte casi seco en 6.8 s |
+| 6.98–14.5 s | En el golpe da el paso al vacío: destello, impacto y un bloque de piedra y oro aparece bajo su pie. Un bloque nuevo en cada paso (8.73 / 10.46 / 12.17 / 13.88 s) | DROP (86.98 s) sin filtro, piedra y metal en cada bloque |
+| 14.5–22 s | La grúa sube: el anillo completo con la multitud dando vueltas y el puente dorado saliendo recto hacia el horizonte ámbar. Una silueta sale del círculo y camina 2 bloques detrás de él. Textos: `EL TUYO NO EXISTE.` / `SE CONSTRUYE AL CAMINAR.` | Pasos cada 2 bombos, textos en el beat |
+
+```bash
+cd piloto_03
+npm install
+python3 audio.py
+node render.cjs --stills 1,5.7,7.05,21.7 --safe
+node render.cjs                       # -> output/piloto_03_camino_propio_es.mp4
+```

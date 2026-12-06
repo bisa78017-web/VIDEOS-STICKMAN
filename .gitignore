@@ -37,10 +37,13 @@ output/*
 !output/preview_piloto_01.jpg
 !output/piloto_02_hibrido_es.mp4
 !output/preview_piloto_02_es.jpg
+!output/piloto_03_camino_propio_es.mp4
+!output/preview_piloto_03_es.jpg
 
 # Temporales de build del piloto (frames, segmentos, audio intermedio)
 piloto_01/build/
 piloto_02/build/
+piloto_03/build/
 *.mkv
 *.wav
 package-lock.json.bak
