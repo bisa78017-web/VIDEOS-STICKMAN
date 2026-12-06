@@ -31,5 +31,13 @@ desktop.ini
 .vscode/
 .idea/
 
-# Renders generados por tools/stickman
-output/
+# Renders generados (se versionan solo los entregables del piloto)
+output/*
+!output/piloto_01_empty_crowd.mp4
+!output/preview_piloto_01.jpg
+
+# Temporales de build del piloto (frames, segmentos, audio intermedio)
+piloto_01/build/
+*.mkv
+*.wav
+package-lock.json.bak

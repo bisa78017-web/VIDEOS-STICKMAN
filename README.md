@@ -60,3 +60,19 @@ cd tools/stickman
 python3 showcase.py --stills 3.0    # un PNG por escena (rápido)
 python3 showcase.py                 # videos en output/prueba_estilos/
 ```
+
+## 4. Piloto 01: THE EMPTY CROWD (`piloto_01/`)
+
+Video vertical de 24 s: stickman 2D de tinta (animado a 12 fps) sobre un estadio 3D en Three.js (cámara a 30 fps), con estética noir ámbar y grietas kintsugi doradas.
+
+- `audio.py`: genera los SFX (zumbido del reflector, latido que se acelera, paso en cemento a los 13.5 s y corte seco), detecta el drop de LOST ASTRONAUT, lo pone en el segundo 14.5 y normaliza la mezcla a -14 LUFS. También escribe `build/timeline.json`.
+- `scene.html` + `scene.js`: la escena (gradas, multitud fantasma, luces, polvo, stickman 2D, textos dentro de las zonas seguras de TikTok).
+- `render.cjs`: renderiza cada cuadro con Playwright/Chromium (WebGL por SwiftShader) y lo codifica con FFmpeg.
+
+```bash
+cd piloto_01
+npm install
+python3 audio.py                      # audio + timeline
+node render.cjs --stills 1,13.5,17    # cuadros sueltos en build/stills/
+node render.cjs                       # -> output/piloto_01_empty_crowd.mp4
+```

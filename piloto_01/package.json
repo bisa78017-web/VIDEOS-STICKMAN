@@ -1,0 +1,13 @@
+{
+  "name": "piloto-01-empty-crowd",
+  "private": true,
+  "description": "THE EMPTY CROWD: stickman 2D (12 fps, tinta) sobre estadio 3D Three.js (30 fps), render por Playwright + FFmpeg",
+  "scripts": {
+    "audio": "python3 audio.py",
+    "render": "node render.cjs",
+    "build": "python3 audio.py && node render.cjs"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  }
+}
