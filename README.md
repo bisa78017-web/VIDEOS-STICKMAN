@@ -249,3 +249,26 @@ python3 audio.py
 node render.cjs --stills 2.4,7.8,8.3,9.0,12,21 --safe
 node render.cjs                       # -> output/piloto_09_soltar_peso_es.mp4
 ```
+
+## 13. Piloto 10: TU YO DEL FUTURO (español) (`piloto_10/`)
+
+Video vertical de exactamente 23 s (`output/piloto_10_yo_del_futuro_es.mp4`). De la referencia (`rise.of.within/01 - 2.4M - Leaving the crowd`) solo se toma la estética: escaleras monolíticas 3D con bordes luminosos, lluvia y la multitud abajo. No hay etiqueta BRO ni superdeportivos.
+
+| Tiempo | Imagen | Audio (`08 - Apathetic`, de 0.0 a 23.0 s) |
+|---|---|---|
+| 0–5.2 s | Lluvia fría y multitud gris caminando en lo oscuro. Él (etiqueta `HOY`, grietas tenues) se separa, da media vuelta y sube solo. El borde de cada escalón se enciende en ámbar al pisarlo. Texto: `SUBIR SOLO DUELE AL PRINCIPIO.` | Lowpass muy leve (1100 Hz) que se abre hacia 5 s. Lluvia sobre piedra y pasos mojados |
+| 5.2–7.85 s | Muy alto, en la tormenta: lluvia densa, relámpagos y sube encorvado. Resbala en 7.2 s y cae de rodillas | Tormenta (viento, lluvia densa, trueno), resbalón y golpe de rodillas |
+| 7.85–9.6 s | Plano subjetivo: la multitud cómoda allá abajo. Vuelve a mirar arriba: cae un rayo ámbar y una figura dorada le tiende la mano | Bajón natural del track (mínimo en 8.09 s): lluvia suave, latido calmo y brillo |
+| 9.6–14 s | Drop real (9.60 s): destello y agarra la mano. La lluvia se vuelve oro en una oleada y todos los bordes arden. Lo levanta, y en el plano medio se ve quién es: él mismo, erguido y todo de oro, con la etiqueta `TU YO DEL FUTURO` | Filtro abierto, mezcla cálida y campanitas suaves en cada beat (0.6 s) |
+| 14–16.5 s | Suben juntos los últimos escalones | Pasos |
+| 16.5–23 s | La cima: plataforma abierta frente a un amanecer ámbar con polvo dorado. Le apoya la mano en el hombro y se disuelve en partículas de luz que lo envuelven. Queda solo, erguido, mirando el horizonte. Textos en el beat: `NO TE RINDAS EN LA TORMENTA.` / `TU YO DEL FUTURO TE ESPERA ARRIBA.` | Viento suave y brillo de la fusión |
+
+Los tiempos se midieron sobre el MP3. El drop real está en 9.60 s (se pidió 9.50 s) y toda la imagen va con el golpe real. Mezcla: ganancia lineal de -5.7 dB, -12.5 LUFS integrado y pico de -2.2 dBFS.
+
+```bash
+cd piloto_10
+npm install
+python3 audio.py
+node render.cjs --stills 2.6,8.1,9.8,12.5,19 --safe
+node render.cjs                       # -> output/piloto_10_yo_del_futuro_es.mp4
+```
