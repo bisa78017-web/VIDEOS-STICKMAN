@@ -365,3 +365,40 @@ node render.cjs --stills 0.6,6,7.8,11.4,17 --safe
 node render.cjs                       # -> output/s2_e01_raices_vs_aplausos_es.mp4
 python3 qc.py                         # ffprobe + RMS por segundo + output/preview_s2_e01_es.jpg
 ```
+
+## 17. Temporada 2 · E02: LA JAULA DE ORO — ESTATUS vs LIBERTAD (español, 100 % original) (`s2_e02/`)
+
+Video vertical de exactamente 22 s (`output/s2_e02_jaula_de_oro_es.mp4`). Usa las mismas 6 reglas T2 del E01:
+- clamp de textos y etiquetas a 90/150/190/280 px;
+- degradado detrás del texto;
+- stickmen en planos 3D: los barrotes de la jaula tapan de verdad a ESTATUS por delante, y él tapa los de atrás;
+- *rim-light* hielo/oro;
+- micro-actuación;
+- validación del audio en `audio.py` y sobre el MP4 en `qc.py`.
+
+| Tiempo | Imagen | Audio (`04 - MESMERIZED (Mega Slowed)`, de 80.0 a 102.0 s) |
+|---|---|---|
+| 0–5.2 s | Salón monumental en penumbra azul: columnas de mármol, haces de luna y suelo pulido. `ESTATUS` (azul metálico) corre hacia una escalinata fría coronada por un trofeo-corona dorado que flota sobre un pedestal lujoso. `LIBERTAD` (kintsugi) camina sereno por un pasillo lateral sencillo con una chispa dorada en la mano. Texto: `NO TODO LO QUE BRILLA` / `ES VICTORIA.` | Breakdown natural con lowpass 700 Hz suave, pasos que corren, pasos serenos y brillo metálico del trofeo |
+| 5.2–6.985 s | Plano cercano: ESTATUS sube jadeando, salta (6.0 s) y abraza el trofeo, triunfal (6.25 s). Una sombra cae desde arriba y él mira hacia ella | Jadeo, salto, destello del trofeo; respiro seco sin SFX desde 6.68 s |
+| 6.985–11.5 s | Drop real con CLANG: una jaula de barrotes de oro frío cae del techo y lo encierra. Hay sacudida, chispas y flash. Mira alrededor, y entre 8.5 y 11.5 s sacude los barrotes en cada bombo con el trofeo en la otra mano. La cámara se aleja y deja la jaula brillante sola en la oscuridad fría | CLANG metálico + sub, barrotes que traquetean en 8 bombos |
+| 11.5–14.5 s | Carril derecho: LIBERTAD llega a una puerta doble sencilla de madera. Gira su mano luminosa en la cerradura (11.945 s) y en el bombo de 12.27 s la puerta se abre de par en par a un amanecer ámbar infinito con polvo dorado | Llave, puerta que se abre, aire exterior y ola cálida |
+| 14.5–22 s | Plano general con *dolly* continuo: a la izquierda, ESTATUS sentado solo en su jaula dorada abrazando el trofeo; a la derecha, la puerta abierta y LIBERTAD caminando libre hacia el horizonte. Textos en el beat: `ALGUNOS PERSIGUEN EL TROFEO.` (14.57 s) y `Y TERMINAN EN UNA` / `JAULA DE ORO.` (17.87 s) | Brisa, pasos lejanos y brillo en cada texto |
+
+Medido sobre el MP3:
+- El drop real cae en **6.985 s** (86.985 s del MP3), a 15 ms del 7.0 pedido. El CLANG va exactamente ahí.
+- El respiro nativo de 6.70 a 6.96 s queda en −36 dB.
+
+Mezcla:
+- El corte empieza fuerte (−11 dB RMS los primeros 2 s) antes del breakdown. Por eso el lowpass de 700 Hz va acompañado de un recorte calculado de −6.6 dB, para que ningún segundo del intro supere −18 dB.
+- Resultado: intro en −25.1 dB, salto del drop de +14.2 dB y post-drop entre −10.4 y −11.9 dB RMS por segundo.
+- Loudness: −11.3 LUFS después del drop y −11.8 LUFS integrado.
+- El track ya llega a ~0 dBFS, así que un limitador suave (`alimiter`) deja el pico en −1.1 dBFS.
+
+```bash
+cd s2_e02
+npm install
+python3 audio.py                      # valida la regla 6 (falla si no se cumple)
+node render.cjs --stills 0.8,6.3,7.4,12.9,18.5 --safe
+node render.cjs                       # -> output/s2_e02_jaula_de_oro_es.mp4
+python3 qc.py                         # ffprobe + RMS por segundo + output/preview_s2_e02_es.jpg
+```

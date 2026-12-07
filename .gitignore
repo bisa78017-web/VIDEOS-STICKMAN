@@ -59,6 +59,8 @@ output/*
 !output/preview_piloto_12_es.jpg
 !output/s2_e01_raices_vs_aplausos_es.mp4
 !output/preview_s2_e01_es.jpg
+!output/s2_e02_jaula_de_oro_es.mp4
+!output/preview_s2_e02_es.jpg
 
 # Temporales de build del piloto (frames, segmentos, audio intermedio)
 piloto_01/build/
@@ -74,6 +76,7 @@ piloto_10/build/
 piloto_11/build/
 piloto_12/build/
 s2_e01/build/
+s2_e02/build/
 *.mkv
 *.wav
 package-lock.json.bak
