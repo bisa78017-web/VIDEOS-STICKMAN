@@ -1347,3 +1347,59 @@ node render.cjs --stills 2,9,17.2,19,27,30.5,37,46,48.6,52.4,58.5,64.5,79.5 --sa
 node render.cjs                       # -> output/s4_e03_precio_del_promedio_es.mp4
 python3 qc.py                         # ffprobe + mezcla narrada + output/preview_s4_e03_es.jpg
 ```
+
+## 39. Temporada 4 · E04: EL TORPE TE PASA ENCIMA — formato narrado cinematográfico (español, 100 % original) (`s4_e04/`)
+
+Video vertical de exactamente 78.5 s (`output/s4_e04_torpe_te_pasa_encima_es.mp4`). Cuarto episodio de la temporada 4: guion narrado (`voces_t4/s4_e04_voz.mp3`, 77.50 s), subtítulos editoriales sincronizados palabra a palabra y el estilo de siempre (stickman 2D de tinta kintsugi a 12 fps sobre escenas 3D a 30 fps, Noir Ámbar con contraste azul frío).
+
+Empieza en un aula nocturna. Delante, el alumno perfecto (gafas, pupitre ordenado con libros, regla y flexo) escribe sin levantar la vista. Al fondo, él defiende de pie su boceto dorado «MI IDEA» frente a la pizarra, y tres compañeros se ríen y le señalan (en «se reían», 8.0 s, entran risas).
+
+En 11.75 s la pantalla se parte en dos mundos 3D, cada uno con su cámara:
+- **Izquierda · PERFECCIONISTA (frío):** una biblioteca de techo a suelo con ventanal de luna, escalera y mesa de lectura. Flotan hologramas azules (`PLAN A`, `PLAN B`, `MOMENTO PERFECTO`, plano y gráfica). La pila de libros sube de `LIBROS: 0/10` a `10/10` con pasadas de página (30.6 s). Junto a él, el pedestal `EMPEZAR` muestra un cursor de carga congelado que nunca termina.
+- **Derecha · VALIENTE (cálido):** un taller de ladrillo con el portón abierto a un patio al amanecer, vigas, polipasto, panel de herramientas, banco y estanterías. Coge bloques de una caja y los lanza a un palé real.
+  - Los proyectos `#1`, `#2` y `#3` se derrumban con chispas; los bloques caen al suelo en sitios que no se pisan y él sale con una grieta kintsugi nueva.
+  - A partir del `#4` (en «corregir» endereza un bloque torcido) cada torre es más firme y más dorada. En 33.6 s los bloques se sueldan en oro, y el `#10` termina con corona en «adivina quién aprendió».
+  - El lado del que no se habla se oscurece («tú» = izquierda, «él» = derecha).
+
+Siguen tres partes:
+1. **El abismo (38.6–49.4 s).** El mismo vacío a ambos lados. A la izquierda, puente colgante roto y árboles muertos: el perfeccionista, en cuclillas en el borde, mide el hueco con una regla holográfica azul, amaga el primer paso y se echa atrás. A la derecha, él corre de perfil, salta y aterriza sobre una losa dorada (aterrizaje 42.25 s).
+2. **+5 AÑOS (49.45 s).** Swoosh, reloj que gira y rótulo. A la izquierda, `MISMO SITIO`: la misma mesa y el botón `EMPEZAR` cubierto de telarañas, con él leyendo otro libro más. A la derecha, `OBRA REAL`: una estructura gigante de bloques dorados, imperfecta, con ventanas encendidas, corona, andamios, grúa y banderas. La cámara se aleja hasta que él queda diminuto a sus pies.
+3. **Cierre ámbar (58.25–78.5 s).** Pantalla completa: él camina de perfil por un camino con juntas de oro hacia el sol del horizonte, con dolly continuo, farolas, hierba y lluvia de chispas doradas. Caen tres sellos dorados con golpe `CHING!`: `MOVERSE ✓`, `INTENTAR ✓` y `ATREVERSE ✓`.
+
+- **subtítulos:** 42 bloques de 3 a 6 palabras (palabra clave en oro ámbar), cuadrados con el arranque real de la voz y dentro de los márgenes seguros (izq. ≥ 90, der. ≥ 150, arriba ≥ 190, abajo ≥ 300 px). Whisper no oye el «se» de «todos se reían»; se inserta a mano para que el subtítulo coincida con la voz.
+- **entornos ricos con capas (regla 7):**
+  - aula: ventanal con la ciudad de noche, pizarra con fórmulas y el boceto «MI IDEA», reloj, pósteres, estanterías, mesa del profesor con globo terráqueo, lámparas colgantes y pupitres vacíos en varias filas;
+  - biblioteca: estanterías de techo a suelo, ventanal con luna, escalera, mesa de lectura, hologramas y telarañas (+5);
+  - taller: muro de ladrillo, portón al patio, vigas, cadena, herramientas, banco, estanterías, escalera y cable;
+  - abismo: acantilados con dos orillas (fría y dorada), puente roto, rocas, farolillos, bandera y niebla;
+  - +5 y cierre: estructura gigante con andamio y grúa; camino con juntas de oro, bordillos, farolas, hierba, rocas, sol con rayos y bruma.
+- **de perfil (regla 8):** la carrera del salto y la caminata final se ven de lado o a 3/4; nadie camina de espaldas a la cámara.
+- **cero clipping (regla 9):**
+  - en el aula, cada alumno se sienta en su silla con `pull`, con los pies al suelo (IK) y las manos sobre su pupitre;
+  - los libros se apilan sobre la mesa real y el botón descansa en su pedestal;
+  - cada bloque sale de la mano y aterriza en su hueco del palé;
+  - los escombros de los derrumbes caen en sitios separados (≥ 0.62 m entre centros) y se desvanecen;
+  - en el borde del abismo la regla sale de la mano;
+  - revisado con recortes a resolución completa (pupitre, pila de libros, botón con telarañas, bloques en mano y en el palé, aterrizaje).
+- **mezcla:** se valida en `audio.py` y sobre el MP4 en `qc.py`.
+  - Los tres `CHING` caen justo en las palabras reales: 60.54 / 62.16 / 63.87 s. El prompt pedía 60.5 / 62.1 / 64.5 s; «Atreverse» llega antes en la voz y se respeta la voz.
+  - La música sube en +5 AÑOS y en el cierre, y termina con un fade-out de 77.2 a 78.5 s.
+
+| Tiempo | Imagen | Audio |
+|---|---|---|
+| 0–11.75 s | Aula: el alumno perfecto delante; él defiende su boceto y tres compañeros se ríen | «La persona menos brillante… se reían por hablar tanto». Risas (8.0 s) |
+| 11.75–38.6 s | Split: biblioteca con planes y libros 0→10 / taller con proyectos #1–#10, tres derrumbes y torres cada vez más doradas | Derrumbes (22.55 / 24.75 / 27.35 s), páginas (30.6 s), bloques soldándose en oro (33.6 s) |
+| 38.6–49.45 s | Abismo: regla azul y paso atrás / carrera de perfil, salto y aterrizaje dorado | Aterrizaje dorado (42.25 s) |
+| 49.45–58.25 s | +5 AÑOS: `MISMO SITIO` con telarañas / `OBRA REAL` gigante | Swoosh (49.6 s); la música sube a ~−20 dB |
+| 58.25–78.5 s | Pantalla completa ámbar: camina de perfil al horizonte; sellos `MOVERSE` / `INTENTAR` / `ATREVERSE` | 3 × CHING (60.54 / 62.16 / 63.87 s); fade-out 77.2–78.5 s |
+
+Mezcla: MP4 −14.3 LUFS integrados, pico −2.1 dBFS; voz −14.4 LUFS. La voz queda entre 8.2 y 11.0 dB sobre la música en cada frase (tope por frase en el ducking). Música bajo la voz −27.5..−24.3 dB, pausas −21.3..−19.5 dB, último segundo −19.1 dB. Picos de los CHING en 60.55 / 62.19 / 63.88 s.
+
+```bash
+cd s4_e04
+npm install
+python3 audio.py                      # voz -14.5 LUFS, ducking, SFX y subtítulos (falla si algo no cumple)
+node render.cjs --stills 3,8.2,16.5,26.8,34,40.6,42.3,52,63.9,76 --safe
+node render.cjs                       # -> output/s4_e04_torpe_te_pasa_encima_es.mp4
+python3 qc.py                         # ffprobe + mezcla + golpes CHING + output/preview_s4_e04_es.jpg
+```
