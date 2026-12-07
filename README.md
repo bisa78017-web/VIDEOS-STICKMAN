@@ -647,3 +647,51 @@ node render.cjs --stills 0.8,4.6,6.9,7.3,13.2,21.5 --safe
 node render.cjs                       # -> output/s2_e08_mascara_que_pesa_es.mp4
 python3 qc.py                         # ffprobe + RMS por segundo + output/preview_s2_e08_es.jpg
 ```
+
+## 24. Temporada 2 · E09: EL FUEGO EN LA LLUVIA — EUFORIA vs CONSTANCIA (español, 100 % original) (`s2_e09/`)
+
+Video vertical de exactamente 22 s (`output/s2_e09_fuego_en_lluvia_es.mp4`). Aplica las 6 reglas T2 y las reglas extra 7–9 de `cola_prompts/REGLAS_EXTRA.md`:
+- clamp de textos y pastillas a 90/150/190/280 px; degradado detrás del texto;
+- **entorno rico:**
+  - valle nocturno con suelo de barro mojado que refleja los fuegos, charcos con salpicaduras de lluvia, rocas en primer plano y matas de hierba;
+  - un círculo de menhires antiguos, pinos en capas y montañas lejanas;
+  - cielo de tormenta con relámpagos que se abre en oro al final;
+- **lluvia 3D diagonal** visible en todos los planos (regla 4), con rim-light azul hielo antes del drop y dorado después;
+- **fuego de partículas 3D:** llamaradas de IMPULSO y EUFORIA, humo gris al apagarse, brasa diminuta, pilar de fuego con espirales de chispas;
+- **sin atravesar nada:**
+  - los troncos que lanza IMPULSO vuelan con balística hasta la pila;
+  - él se sienta en un tronco real, con el plano adelantado hacia la cámara;
+  - el héroe retrocede antes de que el pilar crezca;
+  - al final los otros dos se detienen a distancia del pilar y del héroe;
+- micro-actuación:
+  - el héroe, arrodillado y encorvado, cubre la brasa con las manos en copa y tiembla bajo el aguacero;
+  - sopla en el respiro y se protege la cara al estallar el fuego;
+  - mira el pilar arrodillado y se levanta sereno;
+  - IMPULSO grita con los brazos arriba y luego tirita sentado; EUFORIA baila entre las chispas y luego se abraza a sí mismo;
+- validación del audio en `audio.py` y sobre el MP4 en `qc.py`.
+
+| Tiempo | Imagen | Audio (`12 - discipline - HELLBLADE`, de 41.0 a 63.0 s) |
+|---|---|---|
+| 0–5.2 s | Tres fuegos bajo el aguacero. IMPULSO echa toda la madera (llamarada gigante, apagada a 3.5 s); EUFORIA hace estallar chispas (apagada a 4.5 s); CONSTANCIA protege una brasa diminuta. Pastillas `IMPULSO` / `CONSTANCIA` / `EUFORIA`. Texto: `CUALQUIERA ARDE UN DÍA.` | Lowpass 650 Hz + recorte calculado, aguacero, truenos, dos llamaradas y dos PSSSSH de vapor, crepitar diminuto |
+| 5.2–8.26 s | Zoom al centro: la lluvia golpea su espalda, la brasa casi muere (6.5–7.8 s); sus grietas laten; sopla en el respiro (7.98 s) | Respiración contenida; soplo + WHOOSH de ignición en el respiro natural del track |
+| 8.26–16 s | Drop real: la brasa estalla en un pilar de fuego ámbar con espirales de chispas. En cada bombo, el círculo de tierra seca crece y la lluvia se evapora a su alrededor | Rugido del pilar, chispas en cada bombo, siseo de evaporación |
+| 16–22 s | Dolly-out: se levanta sereno; los otros dos, sin fuego, se acercan de perfil a su calor; el cielo se abre en oro. Textos en el beat: `LO DIFÍCIL ES NO APAGARSE` / `EN LA LLUVIA.` (16.545 s) y `PROTEGE TU LLAMA.` (19.245 s) | Pad cálido, brillo en cada texto |
+
+Medido sobre el MP3:
+- el drop real cae en **8.26 s** (49.26 s del MP3), primer instante a menos de 6 dB del pico;
+- el respiro natural (8.00–8.20 s) lleva el soplo.
+
+Mezcla (medida sobre el MP4):
+- intro 0–8.0 s en −26.5 dB (máx. por segundo −22.1);
+- respiro 8.00–8.20 s en −29.2 dB;
+- salto de +16.3 dB en el drop;
+- post-drop entre −11.0 y −11.1 dB RMS por segundo; −12.7 LUFS post-drop; pico −3.2 dBFS.
+
+```bash
+cd s2_e09
+npm install
+python3 audio.py                      # valida la regla 6 (falla si no se cumple)
+node render.cjs --stills 0.8,3.7,7.4,8.5,13,21.5 --safe
+node render.cjs                       # -> output/s2_e09_fuego_en_lluvia_es.mp4
+python3 qc.py                         # ffprobe + RMS por segundo + output/preview_s2_e09_es.jpg
+```
