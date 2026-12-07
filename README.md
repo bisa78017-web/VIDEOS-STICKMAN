@@ -441,3 +441,38 @@ node render.cjs --stills 1,6.6,7.8,9.6,15,19.5 --safe
 node render.cjs                       # -> output/s2_e03_espejo_que_deforma_es.mp4
 python3 qc.py                         # ffprobe + RMS por segundo + output/preview_s2_e03_es.jpg
 ```
+
+## 19. Temporada 2 · E04: LA PUERTA DEL ABURRIMIENTO — DOPAMINA vs SILENCIO (español, 100 % original) (`s2_e04/`)
+
+Video vertical de exactamente 22 s (`output/s2_e04_puerta_del_aburrimiento_es.mp4`). Usa las mismas 6 reglas T2:
+- clamp de textos y de las etiquetas `DOPAMINA` / `ABURRIMIENTO` a 90/150/190/280 px;
+- degradado detrás del texto;
+- planos 3D con oclusión real: la estampida y el protagonista se ordenan por profundidad, y el marco de la puerta gris lo tapa al entrar;
+- *rim-light* hielo en el pasillo y el cuarto (filos luminosos en puerta y muros) y oro después del drop;
+- micro-actuación: niega con la cabeza, pie impaciente, manos sobre las rodillas, gestos de "crear" hacia cada estructura;
+- validación del audio en `audio.py` y sobre el MP4 en `qc.py`.
+
+| Tiempo | Imagen | Audio (`07 - LOST ASTRONAUT (Slowed)`, de 100.0 a 122.0 s) |
+|---|---|---|
+| 0–4.5 s | Pasillo con dos puertas. `DOPAMINA`: portal gigante de neón azul/violeta con íconos flotantes (corazones, play, campanas, burbujas, 99+) y una estampida de 170 siluetas que entran corriendo. `ABURRIMIENTO`: puerta gris sencilla, vacía. El stickman kintsugi mira la azul, niega con la cabeza y cruza solo la gris. Texto: `TODOS HUYEN DEL SILENCIO.` | Lowpass 650 Hz + recorte calculado (−7.4 dB), zumbido de neón, notificaciones, estampida; portazo y silencio profundo |
+| 4.5–7.98 s | Cuarto gris vacío con una silla y un reloj de pared. Se sienta inquieto y mueve el pie (4.9–6.4 s). Luego se calma, apoya las manos en las rodillas y nace una chispa dorada en su pecho | Silla, pie que golpetea, exhalación y 3 tics secos (6.6 / 7.1 / 7.6 s) en la caída natural del track (−45 dB) |
+| 7.98–16 s | Drop real: flash y sacudida. Los muros se abren hacia afuera y se disuelven en un universo dorado: nebulosa ámbar, rejilla de luz, polvo dorado. En cada uno de los 23 bombos entre 8.4 y 16 s brota una estructura (engranajes, planos-plano luminosos, aristas geométricas, constelaciones, haces de luz) unida a la anterior por una red de luz, mientras él camina maravillado señalándola con la mano | Boom + ola cálida; una campanita afinada en cada bombo |
+| 16–18.5 s | Corte comparativo: detrás de `DOPAMINA` el pasillo azul se estrecha (muros y techo se cierran) hasta un cubículo claustrofóbico con siluetas encorvadas frente a pantallas que se desplazan en bucle | Zumbido frío de pantallas y notificaciones |
+| 18.5–22 s | Regreso al universo ámbar con *dolly* continuo mientras camina libre. Textos en el beat: `DETRÁS DEL ABURRIMIENTO` (18.96 s) y `VIVE TU MEJOR IDEA.` (20.415 s) | Ola cálida, pasos, brillo en cada texto |
+
+Medido sobre el MP3: el drop real cae en **7.98 s** (107.98 s del MP3), 20 ms antes del 8.00 pedido. El filtro se abre y el flash va exactamente ahí.
+
+Mezcla (medida sobre el MP4):
+- intro 0–7.5 s en −30.9 dB (máx. por segundo −23.2) y bajón 6.5–7.9 s en −45.3 dB;
+- salto de +18.1 dB en el drop (+18.2 dB en la ventana 8.00–9.00 s);
+- post-drop entre −10.4 y −11.8 dB RMS por segundo;
+- −11.6 LUFS después del drop y pico en −2.7 dBFS.
+
+```bash
+cd s2_e04
+npm install
+python3 audio.py                      # valida la regla 6 (falla si no se cumple)
+node render.cjs --stills 0.8,5.3,8.2,12.5,17.2,20.5 --safe
+node render.cjs                       # -> output/s2_e04_puerta_del_aburrimiento_es.mp4
+python3 qc.py                         # ffprobe + RMS por segundo + output/preview_s2_e04_es.jpg
+```
