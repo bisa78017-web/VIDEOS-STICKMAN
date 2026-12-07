@@ -898,3 +898,40 @@ node render.cjs --stills 0.6,2.5,4.6,8.7,9.3,10.5,13.5,20.5 --safe
 node render.cjs                       # -> output/s3_e03_quien_siempre_escucha_es.mp4
 python3 qc.py                         # ffprobe + RMS por segundo + TOC + output/preview_s3_e03_es.jpg
 ```
+
+## 29. Temporada 3 · E04: LA TUBERÍA DEL TIEMPO (español, 100 % original) (`s3_e04/`)
+
+Video vertical de exactamente 22 s (`output/s3_e04_tuberia_del_tiempo_es.mp4`), a pantalla completa. Una sola nave industrial 3D: la cámara mira siempre a lo largo del eje −z, así que todo lo que el stickman camina (eje x) se ve de perfil.
+
+Aplica las 6 reglas T2 y las reglas extra 7–9 de `cola_prompts/REGLAS_EXTRA.md`:
+- **entorno rico con capas de profundidad (regla 7):**
+  - suelo de chapa estriada; ventanales al fondo y a los lados que pasan de azul frío a amanecer ámbar, con rayos de luz;
+  - columnas, cerchas, pasarela, lámparas colgantes, tuberías de acero de fondo con válvulas rojas, tanques, cajas y bidones;
+  - en primer plano, una tubería oxidada con manómetro y una cadena colgante; vapor de las tuberías y polvo en suspensión;
+  - al fondo, la bóveda gigante ajena (`N.º 00001`) con una montaña de esferas frías que crece con cada bombeo;
+- **cero clipping (regla 9):**
+  - las manos van por IK al puño real de la palanca, que gira con su pivote, y a dos puntos del aro de la válvula que giran con ella;
+  - el plano del personaje está delante de la bomba, la palanca y el motor, y al caminar pasa por delante de ellos sin cruzarlos;
+  - las esferas viajan por el eje de las tuberías de cristal, con un radio menor que el del tubo: nunca se salen;
+- **caminatas de perfil (regla 8):** hacia la válvula, de vuelta a la palanca, el paso atrás y el paseo final, siempre de lado con la cámara a 90°; nunca de espaldas;
+- validación del audio en `audio.py` (incluido el KRANK-CLACK) y sobre el MP4 en `qc.py`.
+
+| Tiempo | Imagen | Audio (`19 - Beat System Pipes (omnisong)`, de 0.0 a 22.0 s) |
+|---|---|---|
+| 0–5.2 s | Nave fría azul-gris: el stickman kintsugi (grietas oscuras) bombea la gran palanca `TU TIEMPO`, cada vez más agotado y sudando. Con cada bombeo, esferas doradas suben por la tubería de cristal, cruzan la nave enfriándose y caen sobre la montaña de la bóveda ajena, que crece; a él solo le cae una monedita que rebota a sus pies. Arriba: `SI NO CONSTRUYES / TU PROPIO SISTEMA...` | Lowpass 600 Hz, intro a −22 dB; CLANK-HISS de la bomba en cada bombeo, monedas lejanas, vapor y zumbido de la nave |
+| 5.2–6.45 s | Se detiene, sigue la tubería con la mirada hasta la bóveda y la cámara baja hasta su pequeño motor apagado (`TU SISTEMA`), con la válvula de desvío cerrada; se le encienden las grietas en oro | Zumbido de la nave, chispa cálida |
+| 6.45–7.95 s | Camina de perfil hasta la válvula, la agarra con las dos manos y la gira con fuerza: KRANK-CLACK a los 7.75 s | Pasos metálicos; de 7.5 a 7.95 s silencio mecánico (−49 dB en el MP4) con el trinquete y el KRANK-CLACK |
+| 8.00 s (drop) | Destello dorado y sacudida: las esferas cambian de dirección por la tubería nueva hacia su motor | Filtro abierto, arranque cálido del motor |
+| 8.0–16.5 s | El circuito cerrado se llena de esferas que laten con el bombo; los engranajes dorados giran; la tubería vieja se vuelve gris y la montaña ajena se apaga; la nave se calienta. Vuelve de perfil a la palanca, bombea erguido tres veces, la suelta y da un paso atrás: la máquina sigue sola | Pulsos dorados en los bombos, motor en marcha |
+| 16.5–22 s | Dolly-out lento: la tubería vieja gris, su sistema brillando en oro, ventanales en amanecer ámbar; él camina libre de perfil. Textos en bombos reales: `PASARÁS LA VIDA / LLENANDO EL DE OTRO.` (16.90 s) / `CONSTRUYE TU / PROPIA TUBERÍA.` (19.37 s) | Brillo en cada texto |
+
+Mezcla (medida sobre el MP4): intro 0–7.5 s −22.5 dB (máximo por segundo −21.7) · silencio 7.52–7.58 s −49.3 dB con el KRANK-CLACK a −30.0 dB · salto en el drop (8.00 s) +11.1 dB · post-drop 9–22 s −11.1..−11.4 dB RMS · −13.2 LUFS integrados, pico −0.8 dBFS
+
+```bash
+cd s3_e04
+npm install
+python3 audio.py                      # valida la regla 6 y que el KRANK-CLACK se oiga (falla si no se cumple)
+node render.cjs --stills 1.0,4.1,6.2,7.7,8.1,11.0,15.5,21.0 --safe
+node render.cjs                       # -> output/s3_e04_tuberia_del_tiempo_es.mp4
+python3 qc.py                         # ffprobe + RMS por segundo + KRANK-CLACK + output/preview_s3_e04_es.jpg
+```
