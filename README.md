@@ -1107,3 +1107,48 @@ node render.cjs --stills 0.5,2.5,5.5,7.1,8.5,10.6,13.0,21.0 --safe
 node render.cjs                       # -> output/s3_e08_quien_suelta_primero_es.mp4
 python3 qc.py                         # ffprobe + RMS por segundo + output/preview_s3_e08_es.jpg
 ```
+
+## 34. Temporada 3 · E09: LA MOCHILA AJENA — COMPLACER vs LÍMITES, con medidor de carga en vivo (español, 100 % original) (`s3_e09/`)
+
+Video vertical de exactamente 22 s (`output/s3_e09_mochila_ajena_es.mp4`).
+
+Un stickman kintsugi cruza de perfil un puente antiguo de piedra sobre un cañón con neblina azul, con su mochila pequeña. Arriba, el medidor `CARGA` (número + barra) marca `10 KG`.
+
+Tres siluetas azul frío, con sonrisa falsa, lo alcanzan por detrás y le meten bloques pesados en la mochila. La carga sube en rojo/azul hasta 120 KG y la espalda se curva hasta que cae de rodilla.
+
+Suelta las correas y, en el drop, lanza los 3 bloques al abismo: `120 → 10 KG` en oro. Se endereza al amanecer ámbar y sigue caminando ligero. Se entiende sin leer.
+
+Aplica las 6 reglas T2 y las reglas extra 7–9 de `cola_prompts/REGLAS_EXTRA.md`:
+- **entornos ricos con capas de profundidad (regla 7):**
+  - puente de piedra con pavimento, cornisa, tímpanos con arcos de dovelas y pilas con tajamares que se hunden en el cañón;
+  - barandilla de balaustres con pilares y faroles de hierro con luz ámbar; bordillo y piedras sueltas apoyadas en el pavimento;
+  - 11 agujas de roca con pinos a distintas profundidades, 3 capas de montañas, nubes;
+  - 9 hojas de neblina en capas (delante, debajo y al fondo del puente) que se abren en el drop, polvo flotante, bocanadas de niebla y polvo dorado del amanecer;
+  - portal de piedra y acantilado al final del puente;
+- **caminatas de perfil (regla 8):** la cámara acompaña de lado o en 3/4 por delante (yaw 6°–21°); nunca pasa por detrás;
+- **cero clipping (regla 9):**
+  - las siluetas van por el carril de atrás (z −0.42) y él por el de delante (z +0.28), así que se cruzan sin atravesarse;
+  - cada bloque viaja en arco de las manos de la silueta a su ranura de la pila y entra por la boca de la mochila (la parte baja queda dentro); las manos de la silueta quedan detrás de la mochila;
+  - la pila se separa del torso lo justo para no tocar la cabeza;
+  - pies y rodilla apoyan exactamente en el pavimento (profundidad de apoyo por pose);
+  - al lanzarlos, los bloques pasan a 3D en el mismo punto de la pantalla, delante del plano del personaje. Caen por fuera del bordillo y del costado del puente: `window.__flycheck()` comprueba con cajas envolventes cada 1/120 s un margen mínimo de 9 cm;
+- validación del audio en `audio.py` y sobre el MP4 en `qc.py`.
+
+| Tiempo | Imagen | Audio (`11 - UNDERJUMP (Slowed) - NILXRO`, de 0.00 a 22.00 s) |
+|---|---|---|
+| 0–5.8 s (`10 → 120 KG`) | Camina ágil y erguido (`10 KG`). Las siluetas le meten `SUS PROBLEMAS` (1.8 s, `45 KG`: la espalda se inclina), `SU CULPA` (3.5 s, `85 KG`: rodillas dobladas, paso lento) y `SUS EXCUSAS` (5.0 s, `120 KG`: casi aplastado, temblando); ellas siguen ligeras. Texto: `DECIR “SÍ” A TODOS / TIENE UN PRECIO.` (0–4.8 s) | Intro filtrada (lowpass ~650 Hz) a −22 dB: viento, pasos sobre piedra, tres golpes pesados y crujido de rodillas |
+| 5.8–7.25 s | Plano cercano de perfil: cae de rodilla con una mano en la rodilla, temblando, mientras dos siluetas se ríen delante. Mira su mochila reventando, las vetas doradas se encienden en pecho y manos y suelta las correas (`SNAP` en 7.0 s) | Caída natural en 6.25 s, respiración agotada, clic metálico de hebillas |
+| 7.25–8.25 s (drop) | Destello dorado + sacudida: se levanta y lanza `SUS EXCUSAS` (7.25 s), `SU CULPA` (7.65 s) y `SUS PROBLEMAS` (8.08 s) por el borde, en los bombos; caen por delante de los arcos y se hunden en la neblina. `CARGA` cae `120 → 10 KG` en oro | Drop: el filtro se abre al 100 %, impacto, silbidos y retumbes lejanos en el fondo del cañón |
+| 8.25–15 s | Erguido con su mochila pequeña y las vetas ardiendo; la neblina se abre en un amanecer ámbar con rayos de sol; vuelve a caminar | Post-drop, campanitas en los bombos |
+| 15–22 s | Camina de perfil, ágil y sereno, hacia el portal del final del puente (dolly continuo). Textos: `NO TE ROMPAS LA ESPALDA` (16.18 s) → `CARGANDO MOCHILAS / QUE NO SON TUYAS.` (18.56 s) | Post-drop, pasos ligeros |
+
+Mezcla (medida sobre el MP4 en `qc.py`): intro 0–6.2 s −22.0 dB (máximo por segundo −21.5) · caída 6.2–6.45 s −24.5 dB · salto en el drop +11.4 dB en 7.25–8.25 s (+12.0 dB en los primeros 0.25 s) · post-drop 9–21 s −11.0..−12.2 dB RMS · −11.6 LUFS integrados, pico −0.6 dBFS (`audio.py`)
+
+```bash
+cd s3_e09
+npm install
+python3 audio.py                      # valida la regla 6 y la caída en 6.25 s (falla si no se cumple)
+node render.cjs --stills 0.5,1.9,5.2,6.4,7.4,8.6,13.0,21.0 --safe
+node render.cjs                       # -> output/s3_e09_mochila_ajena_es.mp4
+python3 qc.py                         # ffprobe + RMS por segundo + output/preview_s3_e09_es.jpg
+```
