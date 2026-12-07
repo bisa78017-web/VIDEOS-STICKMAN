@@ -9,3 +9,4 @@
 | 2026-12-07 03:38 | 11_tormenta_remo.md | OK: output/piloto_11_tormenta_remo_es.mp4 (21.0 s, 1080x1920, -12.6 LUFS, drop real 9.40 s, golpe 16.90 s) | a9ecf31 |
 | 2026-12-07 04:31 | 12_s2_e01_raices_vs_aplausos.md | OK: output/s2_e01_raices_vs_aplausos_es.mp4 (22 s, 1080x1920, -11.5 LUFS post-drop, intro -22.4 dB, salto +12.6 dB; drop real 8.105 s, POP 7.75 s) + preview_s2_e01_es.jpg | 70394e2 |
 | 2026-12-07 04:44 | 13_s2_e02_jaula_de_oro.md | OK: output/s2_e02_jaula_de_oro_es.mp4 (22 s, 1080x1920, -11.3 LUFS post-drop, intro -25.1 dB, salto +14.1 dB; drop/CLANG real 6.985 s) + preview_s2_e02_es.jpg | 60656da |
+| 2026-12-07 06:31 | 14_s2_e03_espejo_que_deforma.md | OK: output/s2_e03_espejo_que_deforma_es.mp4 (22 s, 1080x1920, intro -27.7 dB, salto +17.3 dB, post-drop -10.5..-12.4 dB RMS, -9.7 LUFS post-drop; golpe real 7.70 s, drop 7.985 s, micro-respiro 13.32-14.14 s) + preview_s2_e03_es.jpg | 3cd0d1f |
