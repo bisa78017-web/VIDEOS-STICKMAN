@@ -561,3 +561,43 @@ node render.cjs --stills 1.0,6.2,8.6,13.0,16.4,21.8 --safe
 node render.cjs                       # -> output/s2_e06_ascensor_roto_es.mp4
 python3 qc.py                         # ffprobe + RMS por segundo + output/preview_s2_e06_es.jpg
 ```
+
+## 22. Temporada 2 · E07: LA BATERÍA AL 1% — ENTORNO QUE VACÍA vs ENERGÍA PROPIA (español, 100 % original) (`s2_e07/`)
+
+Video vertical de exactamente 23 s (`output/s2_e07_bateria_al_uno_es.mp4`). Aplica las 6 reglas T2 y las reglas extra 7–9 de `cola_prompts/REGLAS_EXTRA.md`:
+- clamp de textos y de los íconos de batería a 90/150/190/280 px; los íconos nunca se tapan entre sí; degradado detrás del texto;
+- **entorno rico:**
+  - plaza nocturna con suelo mojado de baldosas, fachadas con ventanas, tres pantallas publicitarias azules, farolas frías, bancos, bolardos, tendido eléctrico y llovizna;
+  - se abre a un paseo marítimo de tablones con barandilla, faroles cálidos, bancos, palmeras, mar con reflejo del sol, islas lejanas y nubes;
+- **cables 3D reales:**
+  - tubos que salen del pecho de las 4 siluetas y se clavan en el suyo, con pulsos dorados viajando hacia ellas;
+  - al arrancarlos, sus extremos salen despedidos, caen con gravedad y quedan tendidos en el suelo, apagados (nunca lo atraviesan);
+- **caminata de perfil:** desde el drop la cámara va de lado y orbita de 84° a 64° sin pasar nunca por detrás. La compañera cálida camina en un carril más profundo, sin solaparse con él;
+- micro-actuación: se encorva a medida que la batería baja, casi cae de rodillas al 1 %, se gira a mirar los cables, los agarra, los arranca y después camina cada vez más erguido;
+- validación del audio en `audio.py` y sobre el MP4 en `qc.py`.
+
+| Tiempo | Imagen | Audio (`09 - ECLIPSER (Super Slowed)`, de 12.0 a 35.0 s) |
+|---|---|---|
+| 0–6.0 s | Plaza azul-gris: él en el centro de 4 siluetas azules pegadas al móvil. Los cables succionan pulsos dorados de su pecho; su batería cae `90 → 80 → 45 → 15 → 3 %` mientras las de ellas se llenan de azul. Texto: `NO ESTÁS CANSADO DE VIVIR.` | Lowpass 650 Hz + recorte calculado, zumbido de drenaje, un blip descendente por cada pulso robado |
+| 6.0–9.0 s | Plano cercano: `1%` parpadeando en rojo, casi de rodillas. Se gira a mirar los cables (7.2 s), último destello de sus grietas, los agarra y los arranca de un tirón a las 8.75 s | Pitido débil de batería baja; SNAP-CLACK seco en el respiro del track |
+| 9.0–16.5 s | Drop real: flash dorado, sacudida, los cables caen apagados. Camina de perfil hacia el paseo marítimo al amanecer; su batería sube sola en cada bombo (`15 → 45 → 78 → 100 %`) y sus grietas se encienden en oro | Golpe cálido de recarga, un blip dorado ascendente por bombo, campanada de carga completa |
+| 16.5–23 s | Al 100 %, otra silueta cálida lo alcanza y camina a su lado, sin cables; las dos baterías al 100 %. Dolly lateral continuo hasta el final. Textos en el beat: `ESTÁS CONECTADO A QUIEN TE VACÍA.` (17.57 s) y `CUIDA TU ENTORNO, CUIDA TU ENERGÍA.` (20.205 s) | Olas, pad cálido, pasos, brillo en cada texto |
+
+Medido sobre el MP3:
+- el drop real cae en **9.015 s** (21.015 s del MP3);
+- el respiro del track (8.50–9.00 s) lleva el SNAP a las 8.75 s.
+
+Mezcla (medida sobre el MP4):
+- intro 0–8.5 s en −29.8 dB (máx. por segundo −25.2);
+- respiro con el SNAP en −34.1 dB;
+- salto de +19.3 dB en el drop;
+- post-drop entre −11.0 y −11.2 dB RMS por segundo; −10.3 LUFS post-drop; pico −2.5 dBFS.
+
+```bash
+cd s2_e07
+npm install
+python3 audio.py                      # valida la regla 6 (falla si no se cumple)
+node render.cjs --stills 0.8,6.6,8.85,12.4,18.4,22.6 --safe
+node render.cjs                       # -> output/s2_e07_bateria_al_uno_es.mp4
+python3 qc.py                         # ffprobe + RMS por segundo + output/preview_s2_e07_es.jpg
+```
