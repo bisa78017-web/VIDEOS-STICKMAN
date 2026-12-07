@@ -10,6 +10,7 @@
 
 # Dependencies & caches
 node_modules/
+node_modules
 __pycache__/
 *.py[cod]
 .venv/
@@ -67,6 +68,10 @@ output/*
 !output/preview_s2_e04_es.jpg
 !output/s2_e05_primer_domino_es.mp4
 !output/preview_s2_e05_es.jpg
+!output/s2_e06_ascensor_roto_es.mp4
+!output/preview_s2_e06_es.jpg
+!output/s2_e07_bateria_al_uno_es.mp4
+!output/preview_s2_e07_es.jpg
 
 # Temporales de build del piloto (frames, segmentos, audio intermedio)
 piloto_01/build/
@@ -86,6 +91,8 @@ s2_e02/build/
 s2_e03/build/
 s2_e04/build/
 s2_e05/build/
+s2_e06/build/
+s2_e07/build/
 *.mkv
 *.wav
 package-lock.json.bak

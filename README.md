@@ -523,3 +523,41 @@ node render.cjs --stills 1.5,5.4,6.05,9.0,13.2,16.5,21.8 --safe
 node render.cjs                       # -> output/s2_e05_primer_domino_es.mp4
 python3 qc.py                         # ffprobe + RMS por segundo + output/preview_s2_e05_es.jpg
 ```
+
+## 21. Temporada 2 · E06: EL ASCENSOR ROTO — ATAJO vs PROCESO (español, 100 % original) (`s2_e06/`)
+
+Video vertical de exactamente 22 s (`output/s2_e06_ascensor_roto_es.mp4`). Aplica las 6 reglas T2 y las reglas extra 7–9 de `cola_prompts/REGLAS_EXTRA.md`:
+- clamp de textos y de las etiquetas `ATAJO` / `PISO N` / `PROCESO` a 90/150/190/280 px, con degradado detrás del texto;
+- corte arquitectónico 3D de una torre de 60 pisos: hueco del ascensor con columnas de neón, escalera de piedra de peldaños volados (960 peldaños instanciados), apliques, señales de salida y placas de piso en cada rellano, ciudad nocturna de 260 edificios con ventanas encendidas, cielo estrellado que amanece;
+- azotea rica: caseta con puerta abierta, tanque de agua, antena con baliza, parabólica, máquinas, guirnalda de bombillas y polvo dorado al viento;
+- **cero clipping:** la puerta de la azotea gira hacia atrás y él aparece ya fuera del marco; su plano se adelanta al borde del peldaño; los pasajeros son hijos de la cabina y nunca cruzan el vidrio;
+- **caminata de perfil:** en la escalera y en la azotea la cámara va de lado; el dolly-out final es frontal pero él está quieto, respirando;
+- cuando se hace diminuto en el plano final se dibuja en 2D sobre el fotograma (el plano 3D perdería el trazo) y el sol sube para no taparlo;
+- validación del audio en `audio.py` y sobre el MP4 en `qc.py`.
+
+| Tiempo | Imagen | Audio (`03 - DOOMTEKK (Slowed)`, de 2.25 a 24.25 s) |
+|---|---|---|
+| 0–5.2 s | Corte de la torre: a la izquierda el ascensor de cristal azul (`ATAJO`) lleno de siluetas sube `PISO 1 → 25`; a la derecha el stickman (`PROCESO`) sube la escalera peldaño a peldaño. Texto: `EL ATAJO SIEMPRE PARECE MÁS RÁPIDO.` | Lowpass 650 Hz + recorte calculado, zumbido del ascensor, pasos sobre piedra |
+| 5.2–8.07 s | En el `PISO 30` la cabina tiembla y frena entre chispas (chirrido a 7.0 s). CLANK a 7.75 s: apagón, luz de emergencia roja, las siluetas golpean el vidrio | Chirrido de freno, CLANK-BZZT en el respiro del track |
+| 8.07–11.5 s | Drop real: flash dorado y sacudida. Él sube junto al ascensor varado, cada peldaño se enciende en oro en el bombo; gira la cabeza un instante hacia la cabina | Un escalón dorado por bombo |
+| 11.5–16 s | La cámara se aleja: la luz de sus pasos asciende por la torre como un faro mientras la ciudad amanece | Arpegio ascendente de campanas |
+| 16–22 s | Azotea al amanecer ámbar: sale por la puerta, camina de perfil y respira hondo. Dolly-out continuo hasta ver toda la torre con el ascensor azul varado muy abajo (luz roja intermitente). Textos en el beat: `HASTA QUE SE DETIENE A MITAD DE CAMINO.` (16.485 s) y `TUS PIERNAS NUNCA SE QUEDAN SIN LUZ.` (19.33 s) | Puerta, viento, pad cálido, brillo en cada texto |
+
+Medido sobre el MP3:
+- el drop real cae en **8.07 s** (10.32 s del MP3), 70 ms después del 8.00 pedido. El flash va exactamente ahí;
+- el respiro del track va de 7.45 a 8.05 s y lleva el CLANK.
+
+Mezcla (medida sobre el MP4):
+- intro 0–7.5 s en −27.3 dB (máx. por segundo −25.6);
+- respiro con el CLANK en −31.0 dB;
+- salto de +17.0 dB en el drop (+16.9 dB en la ventana 8–9 s);
+- post-drop entre −11.1 y −12.2 dB RMS por segundo; −11.0 LUFS post-drop; pico −2.3 dBFS.
+
+```bash
+cd s2_e06
+npm install
+python3 audio.py                      # valida la regla 6 (falla si no se cumple)
+node render.cjs --stills 1.0,6.2,8.6,13.0,16.4,21.8 --safe
+node render.cjs                       # -> output/s2_e06_ascensor_roto_es.mp4
+python3 qc.py                         # ffprobe + RMS por segundo + output/preview_s2_e06_es.jpg
+```
