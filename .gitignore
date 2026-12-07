@@ -92,6 +92,8 @@ output/*
 !output/preview_s3_e06_es.jpg
 !output/s3_e07_torre_de_luego_es.mp4
 !output/preview_s3_e07_es.jpg
+!output/s3_e08_quien_suelta_primero_es.mp4
+!output/preview_s3_e08_es.jpg
 
 # Temporales de build del piloto (frames, segmentos, audio intermedio)
 piloto_01/build/
@@ -123,6 +125,7 @@ s3_e04/build/
 s3_e05/build/
 s3_e06/build/
 s3_e07/build/
+s3_e08/build/
 *.mkv
 *.wav
 package-lock.json.bak

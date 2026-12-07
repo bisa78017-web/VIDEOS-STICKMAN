@@ -1065,3 +1065,45 @@ node render.cjs --stills 0.8,3.0,6.6,7.3,7.85,10.1,12.5,21.0 --safe
 node render.cjs                       # -> output/s3_e07_torre_de_luego_es.mp4
 python3 qc.py                         # ffprobe + RMS por segundo + output/preview_s3_e07_es.jpg
 ```
+
+## 33. Temporada 3 · E08: QUIÉN SUELTA PRIMERO — reto de barra con cronómetro (español, 100 % original) (`s3_e08/`)
+
+Video vertical de exactamente 22 s (`output/s3_e08_quien_suelta_primero_es.mp4`).
+
+Cuatro stickmen cuelgan lado a lado de una barra de acero sobre un abismo: `EXCUSAS`, `ÁNIMO`, `ORGULLO` (azul frío) y `CONSTANCIA` (kintsugi, con vetas doradas). Arriba, un cronómetro `RESISTENCIA` avanza de `00:00` a `03:00` con su barra de progreso.
+
+Uno a uno se sueltan y caen al piso de abajo; el último en pie hace una dominada y se sube encima de la barra al amanecer. Se entiende sin leer.
+
+Aplica las 6 reglas T2 y las reglas extra 7–9 de `cola_prompts/REGLAS_EXTRA.md`:
+- **entornos ricos con capas de profundidad (regla 7):**
+  - arena monumental: 2 torres de celosía con escaleras, focos y conos de luz volumétricos;
+  - barra pesada con collarines, remaches y placas de anclaje;
+  - plataforma de rejilla con franjas de peligro, barandilla, cajas y bobinas de cable; vigas que se pierden en el abismo brumoso; cables hacia el fondo;
+  - 3 capas de montañas, nubes de tormenta que se abren en el drop, lluvia con ráfaga de viento, niebla y polvo dorado;
+- **vista 3/4 (regla 8):** cámara a ~20° de la barra; nadie camina de espaldas;
+- **cero clipping (regla 9):**
+  - la barra se dibuja delante del plano de los personajes y los dedos rodean la barra por encima, así que el agarre es real;
+  - la cadera colgando se calcula con la longitud real de los brazos en V;
+  - la caída es libre, de 0.49 s, y los pies aterrizan exactamente en el piso (profundidad de pies por pose);
+  - en la dominada, CONSTANCIA pasa delante de la barra y apoya los pies justo sobre ella;
+  - las 4 etiquetas se colocan sin montarse, y solo se muestran las de quien está en cuadro;
+- validación del audio en `audio.py` y sobre el MP4 en `qc.py`.
+
+| Tiempo | Imagen | Audio (`04 - MESMERIZED (Mega Slowed) - AKINATA`, de 111.00 a 133.00 s) |
+|---|---|---|
+| 0–4.8 s (`00:00 → 00:55`) | Los 4 cuelgan bajo la lluvia. `EXCUSAS` suelta una mano, se mira la palma y se deja caer (2.0 s): se sienta cómodo con un celular azul. Una ráfaga fría hace temblar a `ÁNIMO`, que cae a los 3.8 s y se queda sentado tiritando. Texto: `AL PRINCIPIO TODOS SE SUBEN.` (0–4.5 s) | Intro filtrada (lowpass ~650 Hz) a −21.3 dB: viento, lluvia, crujido de la barra, golpe sordo al caer |
+| 4.8–8.0 s (`01:00 → 01:45`) | Zoom medio al duelo: `ORGULLO` aprieta los dientes con tirones violentos y desordenados; `CONSTANCIA` respira sereno con las vetas latiendo. A los 7.0–7.2 s a `ORGULLO` se le abren los dedos y cae | Bajón natural a 7.0 s (−24.7 dB) con respiración intensa |
+| 8.0 s (drop, `02:00`) | Destello dorado, sacudida y estallido de chispas: las vetas de `CONSTANCIA` arden en oro | Drop (+10.9 dB; +10.4 en 8.00–8.25 s) |
+| 8.0–16.5 s (`02:00 → 03:00`) | Dominada potente, muscle-up, cuclillas sobre la barra y de pie encima de ella. Las nubes se abren en un amanecer ámbar con sol entre montañas; levanta el puño al sol | Impacto, clang metálico al pisar la barra, campana a las `03:00` |
+| 16.5–22 s | Dolly-out continuo hasta ver toda la arena: arriba `CONSTANCIA` de pie en la barra dorada; abajo, en la sombra azul, los 3 que soltaron miran hacia arriba. Textos: `CUANDO TODOS SE SUELTAN, / EMPIEZA LO REAL.` (16.71 s) → `NO GANA EL MÁS FUERTE. / GANA EL QUE NO SE BAJA.` (19.08 s) | Post-drop |
+
+Mezcla (medida sobre el MP4 en `qc.py`): intro 0–7.2 s −21.3 dB (máximo por segundo −20.0) · bache 6.8–7.2 s −24.7 dB · salto en el drop (8.0 s) +10.9 dB (+10.4 dB en 8.00–8.25 s) · post-drop 9–21 s −11.1..−11.7 dB RMS · −12.8 LUFS integrados, pico −0.9 dBFS (`audio.py`)
+
+```bash
+cd s3_e08
+npm install
+python3 audio.py                      # valida la regla 6 y el bache (falla si no se cumple)
+node render.cjs --stills 0.5,2.5,5.5,7.1,8.5,10.6,13.0,21.0 --safe
+node render.cjs                       # -> output/s3_e08_quien_suelta_primero_es.mp4
+python3 qc.py                         # ffprobe + RMS por segundo + output/preview_s3_e08_es.jpg
+```
