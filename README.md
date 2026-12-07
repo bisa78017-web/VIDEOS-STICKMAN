@@ -1152,3 +1152,49 @@ node render.cjs --stills 0.5,1.9,5.2,6.4,7.4,8.6,13.0,21.0 --safe
 node render.cjs                       # -> output/s3_e09_mochila_ajena_es.mp4
 python3 qc.py                         # ffprobe + RMS por segundo + output/preview_s3_e09_es.jpg
 ```
+
+## 35. Temporada 3 · E10: EL ÚLTIMO VAGÓN — soltar el pasado para subir al tren (español, 100 % original) (`s3_e10/`)
+
+Video vertical de exactamente 22 s (`output/s3_e10_ultimo_vagon_es.mp4`).
+
+Estación nocturna azul fría a las 23:55. Un stickman kintsugi tira de una cadena atada a tres baúles enormes (`MIEDO`, `QUÉ DIRÁN`, `PASADO`) mientras el último tren, cálido y ámbar (`PRÓXIMA PARADA: TU FUTURO`), espera con la puerta abierta. Los baúles casi no se mueven.
+
+A las 23:59 la puerta empieza a cerrarse. Suelta la cadena, agarra solo su maleta pequeña y, en el drop, corre de perfil y entra de un salto justo antes de que se cierre. Los baúles se quedan solos bajo las farolas. Al amanecer, el tren cruza un viaducto de piedra y él viaja sentado junto a la ventanilla, tranquilo. Se entiende sin leer.
+
+Aplica las 6 reglas T2 y las reglas extra 7–9 de `cola_prompts/REGLAS_EXTRA.md`:
+- **entornos ricos con capas de profundidad (regla 7):**
+  - andén mojado con reflejos de farolas y ventanillas, línea de seguridad, vía y raíles;
+  - columnas de hierro fundido con farolas de globo, cerchas y techo acristalado, muro de ladrillo con ventanales en arco y andén del fondo;
+  - reloj de estación colgante, banco de madera, letrero `ANDÉN 1`, lámpara colgante sobre los baúles;
+  - tren con vagón de cola de interior iluminado (asientos de terciopelo, lámparas, cristales), tres vagones más y locomotora;
+  - neblina fría, polvo flotante y vapor bajo los bogies;
+  - en el viaducto: arcos y pilas que bajan al valle, agujas de roca, 3 capas de montañas, nubes, hojas de bruma cálida, sol con rayos y polvo dorado;
+- **de perfil (regla 8):** la carrera y el salto se ven de lado (cámara en 3/4 por delante, yaw 7°–17°); en el viaducto el travelling va paralelo al vagón y nunca pasa por detrás;
+- **cero clipping (regla 9):**
+  - pies y rodillas apoyan en el andén (profundidad de apoyo por pose);
+  - la cadena es un tubo 3D que sale de las manos al asa del baúl de abajo; al soltarla cae al suelo y queda tendida sin atravesar baúles ni andén;
+  - la maleta pequeña queda delante de los pies al agacharse;
+  - salta en pose compacta que cabe en el hueco de la puerta;
+  - sentado, la pared del vagón tapa de la cintura hacia abajo y el cristal (10 % de opacidad) no lo corta ni lo oscurece;
+  - recortes a resolución completa de manos/cadena, salto por la puerta y ventanilla revisados;
+- reloj en formato 24 h limpio (`23:55 → 23:59 → 00:00`, nunca «PM»); letreros sin espejar; degradado oscuro detrás de todos los textos;
+- validación del audio en `audio.py` y sobre el MP4 en `qc.py`.
+
+| Tiempo | Imagen | Audio (`01 - Mockingbird (Slowed Edit)`, de 141.50 a 163.50 s) |
+|---|---|---|
+| 0–5.4 s | Estación fría a las 23:55. Tira de la cadena tres veces (0.9, 2.3, 3.7 s): se inclina hacia atrás, tiembla, los baúles se mueven 1 cm. Mira la puerta, duda y se encorva. Texto: `NO PUEDES SUBIR CON / TODO EL PASADO ENCIMA.` (0–5.0 s) | Intro filtrada (lowpass ~750 Hz) a −21.7 dB: ambiente de estación, tic-tac del reloj, silbato lejano, tensión de la cadena |
+| 5.4–7.95 s | 23:59: el piloto de la puerta parpadea y las hojas se cierran despacio (plano abierto). Tirones frenéticos. Primer plano: las vetas doradas se encienden, suelta la cadena (`THUD` en 7.65 s), se gira y agarra la maleta pequeña | Aviso de cierre de puertas, golpe del minuto, caída natural en 7.75 s, golpe de cadena y baúles |
+| 8.0–10.5 s (drop) | Destello dorado: corre de perfil con la maleta, salta y entra justo antes de que la puerta se cierre (9.35 s); camina hasta el asiento y se sienta junto a la ventanilla | Drop: el filtro se abre, pisadas en los bombos, golpe de la puerta |
+| 10.5–14.5 s | 00:00: el tren arranca y se lleva su sonrisa por la ventanilla; la cámara vuelve a los baúles abandonados bajo la lámpara fría, con la cadena en el suelo | Post-drop, ritmo de raíles |
+| 14.5–22 s | Corte al amanecer ámbar: travelling paralelo al vagón por el viaducto, él sentado tranquilo en la ventanilla iluminada, dolly-out continuo hasta ver el tren entero sobre los arcos. Textos: `EL TREN NO ESPERA A QUE / DEJES DE TENER MIEDO.` (15.80 s) → `SUELTA EL EQUIPAJE. / AÚN LLEGAS A TIEMPO.` (18.56 s) | Post-drop, raíles y polvo dorado en los bombos |
+
+Mezcla (medida sobre el MP4 en `qc.py`): intro 0–7.5 s −21.7 dB (máximo por segundo −21.0) · caída 7.75–8.0 s −25.2 dB · salto en el drop +10.6 dB en 8.0–9.0 s (+12.4 dB en los primeros 0.25 s) · post-drop 9–21 s −11.1..−12.3 dB RMS · −10.3 LUFS integrados, pico −0.7 dBFS (`audio.py`)
+
+```bash
+cd s3_e10
+npm install
+python3 audio.py                      # valida la regla 6 y la caída en 7.75 s (falla si no se cumple)
+node render.cjs --stills 0.5,2.4,5.8,6.9,8.3,9.0,10.3,13.5,16.3,20.5 --safe
+node render.cjs                       # -> output/s3_e10_ultimo_vagon_es.mp4
+python3 qc.py                         # ffprobe + RMS por segundo + output/preview_s3_e10_es.jpg
+```
