@@ -835,3 +835,66 @@ node render.cjs --stills 0.5,2.2,7.9,9.5,13,21 --safe
 node render.cjs                       # -> output/s3_e02_monstruo_tres_am_es.mp4
 python3 qc.py                         # ffprobe + RMS por segundo + output/preview_s3_e02_es.jpg
 ```
+
+## 28. Temporada 3 · E03: EL QUE SIEMPRE ESCUCHA (español, 100 % original) (`s3_e03/`)
+
+Video vertical de exactamente 22 s (`output/s3_e03_quien_siempre_escucha_es.mp4`), a pantalla completa. Durante todo el video, dos contadores en la parte de arriba, dentro de la zona segura:
+- **izquierda, ámbar apagado:** `AYUDÓ: x13 → x14 → x31 → x52`. Cada incremento hace un conteo rápido, un pop y una marca ✓.
+- **derecha, gris azulado:** `¿ESTÁS BIEN?: x0`. En el drop da un destello dorado, se voltea y pasa a `x1`.
+
+Aplica las 6 reglas T2 y las reglas extra 7–9 de `cola_prompts/REGLAS_EXTRA.md`:
+- **entornos ricos con capas de profundidad (regla 7):**
+  - **calle nocturna real:**
+    - asfalto mojado con reflejos de farolas y escaparates, bordillo y acera de baldosas;
+    - 8 fachadas con ventanas encendidas y siluetas, una panadería iluminada con toldo, una farmacia con cruz verde, persianas y portales;
+    - en primer plano, farolas con halo y cono de luz;
+    - banco, papelera, hidrante, bolardos y macetas;
+    - skyline lejano con luces;
+    - una parada de bus con cristal, banco y cartel luminoso;
+    - lluvia en tres capas, salpicaduras en los charcos y bokeh en primer plano;
+  - **café:**
+    - ventanal con la calle lluviosa desenfocada y el rótulo `CAFÉ LUNA` invertido;
+    - paredes de ladrillo, pizarra con el menú, estantes con tarros y barra con cafetera;
+    - lámparas colgantes, mesas de fondo, perchero con abrigo;
+    - tazas con vapor;
+  - **dormitorio:**
+    - cama con el lado largo hacia la cámara, mesita con lámpara y libros, ventana con luna, cortinas;
+    - pósters, estante con libros y planta, escritorio con portátil y silla, guitarra, ropa, alfombra;
+    - guirnalda de luces sobre la cabecera;
+    - puerta en la pared del fondo, con un pasillo real detrás;
+- **cero clipping (regla 9):**
+  - el amigo caído se levanta de rodillas agarrado de la mano (IK compartida) sin solaparse;
+  - en el café los dos se sientan en sillas reales a la altura exacta (cadera 0.4186 m, pies en el suelo), con los muslos bajo la mesa y las manos sobre ella;
+  - el que se va se pone de pie en su sitio y rodea la silla por delante;
+  - en el dormitorio los dos se sientan en el borde de la cama con los pies en el suelo, en planos adelantados hacia la cámara;
+  - el visitante espera en el pasillo hasta que la puerta (abre hacia dentro, 115°, sin tocar el escritorio) termina de abrirse, y cruza el umbral por el centro: mientras está detrás de la pared su plano no se adelanta, así que la pared lo tapa de verdad;
+  - la mano en el hombro usa el hombro real del chico, convertido de su lienzo al mundo;
+- **caminatas de perfil (regla 8):**
+  - en la calle, la lluvia y el café, los amigos se van de perfil y la cámara mira de lado (90°);
+  - el visitante cruza el cuarto en diagonal, seguido por una panorámica lateral que se desplaza para quedar a 57–83° de su camino;
+  - nunca se ve a nadie de espaldas ni caminando hacia la cámara;
+- validación del audio en `audio.py` (incluidos los dos TOC) y sobre el MP4 en `qc.py`.
+
+| Tiempo | Imagen | Audio (`20 - Beat Silent Smile (GiaNina)`, de 38.0 a 60.0 s) |
+|---|---|---|
+| 0–2 s | Calle nocturna con farolas: le tiende la mano a un amigo caído y lo levanta (`x14`, 1.0 s); el amigo se va sonriendo de perfil; a los 1.55 s se le abre una grieta oscura en el pecho | Lowpass 600 Hz y recorte calculado (intro íntima); zumbido de farolas, pasos que se alejan, tic del contador y crujido de la grieta |
+| 2–4 s | Lluvia en la parada del bus: le da su paraguas a un amigo empapado (`x31`, 2.9 s); el amigo se va de perfil con el paraguas y él se queda mojándose, encogido y tiritando; segunda grieta | Lluvia, roce del paraguas, pasos que se alejan, conteo rápido del contador |
+| 4–6 s | Café con ventanal lluvioso: escucha, con la taza en la mano, a un amigo que se desahoga gesticulando (`x52`, 4.9 s); el amigo se levanta y se va, y él queda solo y encorvado; tercera grieta | Murmullo de café, tintineo de tazas, pasos |
+| 6–8.95 s | Dormitorio azul: sentado en el borde de la cama, encorvado, con las grietas oscuras. TOC (8.60 s), TOC (8.78 s): aparece luz cálida bajo la puerta, levanta la cabeza y la cámara gira hacia la puerta | Tictac y respiración; de 8.50 a 9.00 s, silencio de habitación (−60 dB) con dos golpes suaves en la puerta |
+| 9.00 s (drop) | La puerta se abre con un haz ámbar, rayos volumétricos y partículas doradas; `¿ESTÁS BIEN?` pasa a `x1` con un destello; en el umbral, alguien dorado y luminoso | Filtro abierto en la subida natural del MP3, crujido cálido de la puerta, impacto y brillo dorado |
+| 9.35–12.0 s | Entra, cruza el cuarto de perfil (panorámica lateral) y se sienta a su lado en el borde de la cama | Pasos que llegan, swell cálido |
+| 12.0–16.5 s | Mano en el hombro (12.6 s); a los 12.9 s sus grietas se encienden en oro kintsugi, levanta la barbilla y sonríe; la cámara orbita despacio | Brillo dorado y campana |
+| 16.5–22 s | El cuarto se vuelve ámbar (guirnalda y lámpara encendidas), dolly-out lento. Textos debajo del HUD en bombos reales: `NO NECESITAS QUE / TODOS PREGUNTEN.` (16.90 s) / `BASTA CON UNO / QUE SÍ SE QUEDE.` (19.27 s) | Campanas suaves en los bombos y brillo en cada texto |
+
+Mezcla (medida sobre el MP4): intro 0–8.5 s −23.0 dB (máximo por segundo −19.8) · silencio 8.52–8.59 s −62.5 dB con los TOC a −34.9 / −34.0 dB · salto en el drop (9.00 s) +11.3 dB · post-drop 10–22 s −11.1..−12.1 dB RMS · −8.4 LUFS integrados, pico −0.8 dBFS
+
+El drop cae a los 9.00 s exactos, en la subida natural del MP3 (47 s del original; bombos reales en 8.76 y 9.29 s): el filtro se abre ahí y el silencio de habitación se corta justo antes.
+
+```bash
+cd s3_e03
+npm install
+python3 audio.py                      # valida la regla 6 y que los TOC se oigan (falla si no se cumple)
+node render.cjs --stills 0.6,2.5,4.6,8.7,9.3,10.5,13.5,20.5 --safe
+node render.cjs                       # -> output/s3_e03_quien_siempre_escucha_es.mp4
+python3 qc.py                         # ffprobe + RMS por segundo + TOC + output/preview_s3_e03_es.jpg
+```
