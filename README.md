@@ -743,3 +743,51 @@ node render.cjs --stills 0.8,4.5,9.2,11.2,17.2,22.4 --safe
 node render.cjs                       # -> output/s2_e10_silla_que_dejaste_es.mp4
 python3 qc.py                         # ffprobe + RMS por segundo + output/preview_s2_e10_es.jpg
 ```
+
+## 26. Temporada 3 · E01: EL PRECIO DE DUDAR — SOBREPENSAR vs ACTUAR (español, 100 % original) (`s3_e01/`)
+
+Video vertical de exactamente 22 s (`output/s3_e01_precio_de_dudar_es.mp4`). Abre la temporada 3: pantalla partida con telemetría en vivo. Aplica las 6 reglas T2 y las reglas extra 7–9 de `cola_prompts/REGLAS_EXTRA.md`:
+- **pantalla partida:**
+  - dos paneles 3D de 1080x860, renderizados en dos pasadas con viewport/scissor y una cámara propia cada uno;
+  - en medio, una franja telemétrica de 200 px con dos ECG de `ESTRÉS` en barrido izquierda→derecha, con cabezal brillante y lecturas en LPM;
+  - arriba (`SOBREPENSAR`) la línea es azul neón con picos rojos y pasa a alerta roja tras el drop; abajo (`ACTUAR`) es oro ámbar;
+- **ECG sincronizado con el audio:**
+  - los latidos de arriba son los pitidos reales de `anxious_ecg` (`audio.py` exporta sus tiempos en `timeline.json`), más un pico fuerte cada vez que retira la mano;
+  - tras el drop, cada bombo del track más contratiempos aleatorios;
+  - abajo: tres latidos tranquilos, UN solo pico enorme a los 2.5 s (cuando presiona `EMPEZAR`), latidos que se apagan, un `BEEP` limpio en el respiro y, tras el drop, una onda dorada casi plana con un bulto sutil cada tres bombos;
+- **entorno rico (regla 7), el mismo cuarto en ambos paneles:**
+  - pared de ladrillo, vigas, lámpara colgante y escritorio con monitor, lámpara de mesa, taza humeante y cables;
+  - ventana con ciudad nocturna, estantería con libros, planta, póster, alfombra y polvo 3D;
+  - reloj digital LED en la pared (también como HUD junto a cada pastilla);
+  - pared de vidrio con la puerta iluminada, el letrero `EMPEZAR` y el botón luminoso;
+  - fuera, una terraza de tarima con barandilla de vidrio, macetas, mesita con plato, libro y silla, y una ciudad 3D con ventanas encendidas bajo el amanecer;
+- **caminatas de perfil (regla 8):**
+  - arriba pasea de perfil, ida y vuelta, frente a la puerta;
+  - abajo cruza el umbral de perfil con un dolly lateral a ~60° de la marcha;
+  - nunca desde atrás;
+- **cero clipping (regla 9):**
+  - sentado con la cadera a la altura del asiento, los muslos sobre el borde y los pies en la tarima;
+  - el plano está adelantado hacia la cámara;
+  - la taza se dibuja delante del brazo solo mientras la sostiene; en la mesa (detrás de él) vuelve a la oclusión normal;
+  - la puerta de abajo se cierra tras él para que el marco no entre en el plano de la terraza;
+- validación del audio en `audio.py` y sobre el MP4 en `qc.py`.
+
+| Tiempo | Panel de arriba: SOBREPENSAR | Panel de abajo: ACTUAR | Audio (`16 - Beat Hang Time (syxxsec)`, de 0.0 a 22.0 s) |
+|---|---|---|---|
+| 0–3.5 s | Estira la mano hacia `EMPEZAR` y la retira asustado tres veces; tiembla; su ECG da picos nerviosos | Respira hondo, sus grietas doradas se encienden y a los 2.5 s presiona el botón (chispas); la puerta se abre y entra la luz ámbar; UN solo pico | Lowpass 600 Hz y recorte calculado; pitidos rápidos de ECG, respiración tensa y un clic limpio a los 2.5 s |
+| 3.5–6.95 s | Se mira la mano temblorosa y suda gotas frías; pasea de perfil y vuelve a la misma puerta; reloj `00:08 → 00:14` | Cruza el umbral de perfil hacia la terraza; su ECG baja a una onda dorada suave | Pasos suaves; de 6.55 a 6.95 s, respiro seco (−38 dB) con el `BEEP` limpio y la puerta |
+| 7.0–16.5 s | Mismo cuarto con luz roja de alarma que pulsa con los bombos; la ventana pasa del día a la noche en time-lapse; reloj `01:00 → 03:00 → 06:00`; se agarra la cabeza y amaga otra vez sin tocar la puerta; ECG saturado | Drop exacto con flash dorado: sentado en la terraza al amanecer, toma la taza del plato (7.7 s), da un sorbo (8.6 s) y la deja (13.8 s); sonríe; polvo dorado, rayos de sol y ECG plano dorado | Filtro abierto, boom, shimmer, swell cálido, aire del amanecer, pitido de ECG en cada bombo y tintineo de taza |
+| 16.5–22 s | Dolly continuo: sigue temblando y el ECG queda en alerta roja | Dolly continuo: mira sereno el horizonte dorado | Textos en el bombo, sobre la franja: `ACTUAR DUELE UN SEGUNDO.` (16.8 s) / `DUDAR TE CONSUME TODA LA VIDA.` (19.355 s) |
+
+Mezcla (medida sobre el MP4): intro 0–6.5 s en −23.4 dB (máx. por segundo −21.0); respiro seco 6.60–6.95 s en −38.4 dB; salto de +11.6 dB en el drop de 7.00 s; post-drop entre −11.1 y −11.6 dB RMS por segundo; −10.1 LUFS integrado; pico −1.1 dBFS.
+
+El track es casi plano, así que el drop se construye en el bombo real de 7.005 s: filtro y corte antes, apertura total en 7.00 s.
+
+```bash
+cd s3_e01
+npm install
+python3 audio.py                      # valida la regla 6 (falla si no se cumple)
+node render.cjs --stills 1.6,3.0,4.6,8.9,12,19.6 --safe
+node render.cjs                       # -> output/s3_e01_precio_de_dudar_es.mp4
+python3 qc.py                         # ffprobe + RMS por segundo + output/preview_s3_e01_es.jpg
+```

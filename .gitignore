@@ -78,6 +78,8 @@ output/*
 !output/preview_s2_e09_es.jpg
 !output/s2_e10_silla_que_dejaste_es.mp4
 !output/preview_s2_e10_es.jpg
+!output/s3_e01_precio_de_dudar_es.mp4
+!output/preview_s3_e01_es.jpg
 
 # Temporales de build del piloto (frames, segmentos, audio intermedio)
 piloto_01/build/
@@ -102,6 +104,7 @@ s2_e07/build/
 s2_e08/build/
 s2_e09/build/
 s2_e10/build/
+s3_e01/build/
 *.mkv
 *.wav
 package-lock.json.bak
