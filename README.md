@@ -1022,3 +1022,46 @@ node render.cjs --stills 0.5,2.4,4.9,7.2,9.6,12.3,17.5,21.9 --safe
 node render.cjs                       # -> output/s3_e06_semaforo_en_rojo_es.mp4
 python3 qc.py                         # ffprobe + RMS por segundo + output/preview_s3_e06_es.jpg
 ```
+
+## 32. Temporada 3 · E07: LA TORRE DE LUEGO — DESPUÉS vs AHORA (español, 100 % original) (`s3_e07/`)
+
+Video vertical de exactamente 22 s (`output/s3_e07_torre_de_luego_es.mp4`) a pantalla partida vertical (izquierda / derecha) con una línea luminosa en el centro. Arriba, un contador `DÍA 1 → DÍA 10` con 10 marcas avanza día a día:
+- **izquierda, DESPUÉS (azul frío):** deja cada plato «para luego» y se queda con el celular; la torre de platos, cuencos, cajas de pizza, cajas de comida y ollas crece en la mesa hasta superar su cabeza;
+- **derecha, AHORA (kintsugi):** cada día lava su único plato y lo deja en el escurridor.
+
+En la ventana de las dos cocinas pasan los días (amanecer, mediodía, atardecer, noche con estrellas y ciudad encendida), así que se entiende sin leer.
+
+Aplica las 6 reglas T2 y las reglas extra 7–9 de `cola_prompts/REGLAS_EXTRA.md`:
+- **entornos ricos con capas de profundidad (regla 7):**
+  - cocina completa: suelo de baldosas, alfombra, pared con ventana de cruz, cielo y siluetas de ciudad detrás;
+  - encimera con fregadero, grifo y escurridor; azulejos, armarios altos, hervidor, utensilios, estante con plantas, reloj con agujas que giran, lámpara colgante;
+  - mesa y silla de madera; polvo en suspensión (frío a la izquierda, dorado a la derecha), vapor de la taza y rayos de la ventana al amanecer;
+- **cámara frontal, siempre de perfil a la marcha (regla 8):** el personaje camina de lado entre la silla y el fregadero; empuje lento hasta el derrumbe, sacudida en el CRASH y dolly-out final;
+- **cero clipping (regla 9):**
+  - cada objeto de la torre se apoya exactamente sobre la cara superior del anterior (contacto real) y cae desde unos centímetros al colocarse;
+  - el vaivén y el vuelco son rígidos, alrededor del borde de la base, así que la torre nunca se hunde en la mesa;
+  - el derrumbe se simula con gravedad sobre un mapa de alturas (suelo, mesa, encimera y silla): rebota en los costados de la mesa, los platos y cuencos se rompen en fragmentos al impactar, y las cajas y ollas acaban planas, apoyadas en lo que tengan debajo;
+  - el vuelco empieza calculado para que el primer impacto caiga exacto en el CRASH (7.75 s);
+  - los personajes se levantan delante de la silla y la rodean al caminar, nunca la atraviesan; sentados, el plano 2D se adelanta hacia la cámara con las piernas hacia delante;
+  - el plato que lleva en la mano y la taza se dibujan delante de la mano (la sostiene de verdad); al fregar, el plato está bajo el chorro del grifo entre sus manos;
+- validación del audio en `audio.py` (incluido el bache natural antes de abrir el filtro) y sobre el MP4 en `qc.py`.
+
+| Tiempo | Imagen | Audio (`07 - LOST ASTRONAUT (Slowed) - PINKY SMASH`, de 59.00 a 81.00 s) |
+|---|---|---|
+| 0–1.8 s (DÍA 1) | Derecha: termina de comer, se levanta, camina de perfil al fregadero, lava su plato y lo deja en el escurridor (`2 MIN`). Izquierda: empuja su plato a un lado y saca un celular azul brillante. Texto: `UN "LUEGO" NO PESA HOY.` (0–4.5 s) | Intro filtrada (lowpass ~650 Hz) a −20.4 dB: platos, notificaciones y agua |
+| 1.8–6.6 s (DÍA 2–9) | Pasan días y noches por la ventana. Derecha: cada día friega el plato del día bajo el grifo, con luz ámbar creciente. Izquierda: la torre crece junto a él, encorvado sobre el celular, y desde el DÍA 7 empieza a tambalearse | Un golpe de porcelana por cada objeto apilado |
+| 6.6–7.75 s (DÍA 10) | Izquierda: se levanta, se pone de puntillas, coloca un último plato en la cima, que ya supera su cabeza, y retrocede con los brazos en guardia mientras la torre oscila cada vez más | Bache natural a 7.0 s (−25.7 dB) |
+| 7.75 s (drop) | CRASH: la torre se vuelca hacia la cámara, rebota en la mesa y se hace añicos en el suelo frío (más de 100 fragmentos). Destello y sacudida | Drop (+10.6 dB) con estallido de porcelana |
+| 8.5–15.5 s | Izquierda: se agarra la cabeza, tiembla, `GANAS: 0`. Derecha: amanecer ámbar; lleva el último plato al escurridor (`LISTO` con destello dorado), vuelve a la silla, toma la taza humeante y sorbe mirando la ventana dorada, asintiendo con los bombos | Campanas en los bombos, tintineo de taza |
+| 15.5–22 s | Dolly-out continuo en los dos paneles: a la izquierda, rodeado de la montaña de fragmentos en penumbra azul; a la derecha, sereno y radiante. Textos centrados sobre degradado oscuro: `DOS MINUTOS HOY` (16.89 s) → `EVITAN UNA MONTAÑA MAÑANA.` (19.23 s) | Post-drop |
+
+Mezcla (medida sobre el MP4 en `qc.py`): intro 0–7.2 s −20.4 dB (máximo por segundo −19.6) · bache 6.8–7.2 s −25.7 dB · salto en el drop (7.75 s) +10.6 dB · post-drop 9–21 s −11.0..−11.5 dB RMS · −12.2 LUFS integrados, pico −0.9 dBFS (`audio.py`)
+
+```bash
+cd s3_e07
+npm install
+python3 audio.py                      # valida la regla 6 y el bache (falla si no se cumple)
+node render.cjs --stills 0.8,3.0,6.6,7.3,7.85,10.1,12.5,21.0 --safe
+node render.cjs                       # -> output/s3_e07_torre_de_luego_es.mp4
+python3 qc.py                         # ffprobe + RMS por segundo + output/preview_s3_e07_es.jpg
+```
