@@ -935,3 +935,49 @@ node render.cjs --stills 1.0,4.1,6.2,7.7,8.1,11.0,15.5,21.0 --safe
 node render.cjs                       # -> output/s3_e04_tuberia_del_tiempo_es.mp4
 python3 qc.py                         # ffprobe + RMS por segundo + KRANK-CLACK + output/preview_s3_e04_es.jpg
 ```
+
+## 30. Temporada 3 · E05: EL TECHO QUE NO VISTE (español, 100 % original) (`s3_e05/`)
+
+Video vertical de exactamente 23.9 s (`output/s3_e05_techo_que_no_viste_es.mp4`), a pantalla completa. Es un corte transversal 3D en 2 niveles, filmado de frente; la cámara nunca pasa por detrás del corte, así que todo lo que los personajes recorren (eje x) se ve de perfil:
+- **abajo:** un refugio tibio bajo tierra, donde un joven construye una maqueta en su escritorio;
+- **arriba:** la superficie bajo una tormenta azul, donde un protector con grietas kintsugi profundas sostiene con una viga una pila de rocas gigantes.
+
+Aplica las 6 reglas T2 y las reglas extra 7–9 de `cola_prompts/REGLAS_EXTRA.md`:
+- **entornos ricos con capas de profundidad (regla 7):**
+  - **corte de tierra:** estratos, piedras incrustadas, raíces y franja de hierba; muros y losa de hormigón con grietas de peso;
+  - **sala de abajo:**
+    - papel pintado cálido, estantes con libros y plantas, tablero de corcho con bocetos, cuadros, guirnalda de luces y radiador;
+    - alfombra, cajas y taburete;
+    - escritorio con lámpara articulada y la maqueta de bloques;
+  - **escalera metálica:** inclinada, con rieles y 10 peldaños reales;
+  - **superficie:**
+    - azotea de hormigón con trampilla y bordillo, farola, depósito y valla;
+    - bosque de pinos, colinas en 3 capas y una ciudad lejana con ventanas encendidas;
+    - cielo tormentoso con nubes, lluvia en líneas y relámpagos, que se convierte en un amanecer ámbar con sol;
+- **cero clipping (regla 9):**
+  - las rocas son círculos empaquetados que se tocan sin atravesarse, y la que cae a los 6.0 s se apoya en la viga y en su vecina;
+  - la altura de la viga se calcula con el alcance real de los brazos del protector, para que las manos (IK) toquen siempre su cara inferior;
+  - en la escalera, manos y pies van por IK a los peldaños; al asomarse, una mano va al bordillo y la otra al riel; al salir, pisa la azotea fuera del hueco;
+  - los dos se mantienen a 1.12 m bajo la viga, con las cabezas inclinadas para que ni las cabezas ni las manos se crucen;
+- **caminatas de perfil (regla 8):** corre a la escalera y corre hacia el protector siempre de lado, con la cámara frontal al corte; nunca de espaldas;
+- validación del audio en `audio.py` (incluidos el silencio tenso, los peldaños y el micro-respiro) y sobre el MP4 en `qc.py`.
+
+| Tiempo | Imagen | Audio (`13 - Beat Be Different (drleonkessel 5.0M)`, de 0.0 a 23.9 s) |
+|---|---|---|
+| 0–6 s | Los 2 niveles a la vez: abajo, el joven construye tranquilo con la lámpara cálida; arriba, bajo la lluvia y los relámpagos, el protector (grietas oscuras, sudor, dientes apretados) sostiene la viga con las rocas. Arriba: `NUNCA VISTE LO QUE / DETUVIERON POR TI.` (0–5.8 s) | Intro tensa a −23.6 dB: lluvia, truenos, rocas que crujen, respiración contenida, zumbido de la lámpara |
+| 6.0–7.5 s | Cae una roca más: relámpago, el protector casi dobla las rodillas, la losa se agrieta; a los 6.5 s un hilo de polvo dorado cae por una grieta sobre el escritorio. El joven levanta la vista, se pone de pie y corre de perfil a la escalera | Golpe de piedra, crujido, polvo que brilla, roce del taburete, pasos |
+| 7.5–9.95 s | Sube la escalera con manos y pies en los peldaños; a los 9.0 s asoma y, en el silencio, ve al protector agotado sosteniendo el techo por él (ojos abiertos, boca abierta) | Silencio tenso nativo (−30 dB en el MP4) con peldaños metálicos secos y respiración sorprendida |
+| 10.0 s (drop) | Destello dorado e impacto: sale por la trampilla, corre de perfil y pone las dos manos bajo la viga junto al protector; al tocarla, las grietas de los dos se encienden en oro | Drop natural (+18.5 dB desde el silencio), carrera y agarre |
+| 11.5–16.5 s | Empujan juntos en los bombos reales: con cada empuje la viga sube y una roca se quiebra en lluvia dorada; a los 16.45 s se despeja todo | Roca que se quiebra y brillo en cada bombo |
+| 17.0–23.9 s | Amanecer ámbar sobre la superficie libre: el joven se acerca y le apoya las dos manos en los hombros (el protector asiente); luego los dos miran el horizonte de perfil, con su mano en el hombro del protector; dolly-out continuo que vuelve a mostrar los 2 niveles. Textos en bombos reales: `CUANDO LLEGUES ARRIBA,` (17.63 s) / `NO OLVIDES QUIÉN / SOSTUVO EL TECHO.` (20.16 s) | Micro-respiro nativo (17.2–17.5 s, −21.6 dB), aire del amanecer, pájaros, campanas en los textos |
+
+Mezcla (medida sobre el MP4): una sola ganancia uniforme de +4.95 dB para todo el track, sin compresor ni nivelación. Intro 0–8 s −23.6 dB (máximo por segundo −21.1) · silencio 8.5–9.8 s −30.1 dB · salto en el drop (10.0 s) +18.5 dB desde el silencio (+12.1 desde la intro) · micro-respiro 17.2–17.5 s −21.6 dB · post-drop 11–24 s (sin el segundo 17) −11.2..−12.0 dB RMS · −11.9 LUFS integrados, pico −2.0 dBFS
+
+```bash
+cd s3_e05
+npm install
+python3 audio.py                      # valida la regla 6, los peldaños y el micro-respiro (falla si no se cumple)
+node render.cjs --stills 0.6,6.1,8.4,9.6,10.2,12.5,19.4,23.0 --safe
+node render.cjs                       # -> output/s3_e05_techo_que_no_viste_es.mp4
+python3 qc.py                         # ffprobe + RMS por segundo + output/preview_s3_e05_es.jpg
+```

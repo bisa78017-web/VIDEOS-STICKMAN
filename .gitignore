@@ -86,6 +86,8 @@ output/*
 !output/preview_s3_e03_es.jpg
 !output/s3_e04_tuberia_del_tiempo_es.mp4
 !output/preview_s3_e04_es.jpg
+!output/s3_e05_techo_que_no_viste_es.mp4
+!output/preview_s3_e05_es.jpg
 
 # Temporales de build del piloto (frames, segmentos, audio intermedio)
 piloto_01/build/
@@ -114,6 +116,7 @@ s3_e01/build/
 s3_e02/build/
 s3_e03/build/
 s3_e04/build/
+s3_e05/build/
 *.mkv
 *.wav
 package-lock.json.bak
