@@ -228,16 +228,30 @@ const feedTex = new THREE.CanvasTexture(feedC); feedTex.colorSpace = THREE.SRGBC
   for (let y = 6; y < 512; y += 64) { g.fillStyle = `hsl(${205 + r() * 30},90%,${45 + r() * 25}%)`; g.fillRect(12, y, 232, 40); g.fillStyle = 'rgba(255,255,255,0.75)'; g.fillRect(20, y + 46, 120 + r() * 90, 6); if (r() < 0.4) { g.fillStyle = '#ff4d7a'; g.beginPath(); g.arc(226, y + 49, 6, 0, 7); g.fill(); } } }
 const feedMat = basic(0xffffff, { map: feedTex });
 const cubWallMat = new THREE.MeshStandardMaterial({ color: col('#10172a'), roughness: 0.6, metalness: 0.2 });
+// puestos: cada silueta encorvada, de perfil, sentada en su taburete frente a una mesa con pantalla pegada a la pared.
+// Mesa, pantalla y taburete son hijos del muro (se cierran con él) y quedan detrás del plano de la silueta: nada flota ni atraviesa.
+const HPOS = [[-1, -2.4], [1, -3.0], [-1, -3.6], [1, -4.2], [-1, -4.8], [1, -5.4]], HUNCH_S = 2.0, HUNCH_Y = 2.0 * (0.5 - 10 / 256);
+const cubScreens = [], deskMat = new THREE.MeshStandardMaterial({ color: col('#1a2440'), roughness: 0.5, metalness: 0.4 });
+const stoolMat = new THREE.MeshStandardMaterial({ color: col('#121a30'), roughness: 0.5, metalness: 0.5 });
 const CUBW = [];
 for (const sx of [-1, 1]) {
   const w = new THREE.Mesh(new THREE.BoxGeometry(0.12, 3.0, 12), cubWallMat); cub.add(w); CUBW.push({ m: w, sx });
+  for (const [hs, z] of HPOS) {
+    if (hs !== sx) continue;
+    const X = (d) => -sx * (0.06 + d), Y = (y) => y - 1.5;             // coordenadas locales del muro
+    const bx = (d0, d1, y0, y1, z0, z1, m = deskMat) => box(w, m, Math.min(X(d0), X(d1)), Math.max(X(d0), X(d1)), Y(y0), Y(y1), z0, z1);
+    bx(0, 0.34, 0.70, 0.74, z - 0.62, z - 0.06);                                   // mesa (detrás del plano de la silueta)
+    bx(0.29, 0.32, 0, 0.70, z - 0.58, z - 0.55); bx(0.29, 0.32, 0, 0.70, z - 0.13, z - 0.10);
+    bx(0.07, 0.1, 0.74, 0.78, z - 0.36, z - 0.32);                                 // pie de la pantalla
+    const sc = new THREE.Mesh(new THREE.PlaneGeometry(0.34, 0.26), feedMat); sc.position.set(X(0.11), Y(0.92), z - 0.34); sc.rotation.y = -sx * Math.PI / 2; w.add(sc); cubScreens.push(sc);
+    bx(0.76, 1.06, 0.33, 0.37, z - 0.46, z - 0.08, stoolMat);                      // taburete
+    bx(0.89, 0.93, 0, 0.33, z - 0.29, z - 0.25, stoolMat);
+  }
   for (let k = 0; k < 5; k++) { const p = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 1.4), feedMat); p.userData = { k }; w.add(p); p.position.set(-sx * 0.07, 0.1, -4.5 + k * 2.2); p.rotation.y = -sx * Math.PI / 2; }
 }
 { const f = new THREE.Mesh(new THREE.PlaneGeometry(6, 14), new THREE.MeshStandardMaterial({ color: col('#0c1220'), roughness: 0.4, metalness: 0.5 })); f.rotation.x = -Math.PI / 2; f.position.z = 0; cub.add(f); }
 const cubCeil = new THREE.Mesh(new THREE.BoxGeometry(6, 0.1, 14), cubWallMat); cub.add(cubCeil);
 const cubEnd = new THREE.Mesh(new THREE.BoxGeometry(6, 3, 0.1), cubWallMat); cubEnd.position.set(0, 1.5, -6); cub.add(cubEnd);
-const cubScreens = [];
-for (let i = 0; i < 5; i++) { const s = new THREE.Mesh(new THREE.PlaneGeometry(0.34, 0.5), feedMat); cub.add(s); cubScreens.push(s); }
 const HUNCH_MATS = [], HUNCHED = [];
 
 // ------------------------------------------------------------------ luces
@@ -587,8 +601,11 @@ function toPl(pl, w) {
   return [(l.x / PL.SZ + 0.5) * PL.CW, (0.5 - l.y / PL.SZ) * PL.CW];
 }
 function plToW(pl, px) { return V3((px[0] / PL.CW - 0.5) * PL.SZ, (0.5 - px[1] / PL.CW) * PL.SZ, 0).applyMatrix4(pl.m.matrixWorld); }
-function drawOnPlane(pl, act, fr, seed, style) {
-  placePlane(pl, act.anchor.clone().add(V3(0, 0.95, 0)));
+function drawOnPlane(pl, act, fr, seed, style, pull = 0) {
+  // pull: adelanta el plano hacia la cámara (sin cambiar el dibujo en pantalla) para que muebles en los que está sentado no le corten las piernas
+  const cen = act.anchor.clone().add(V3(0, 0.95, 0));
+  if (pull > 0) cen.add(camera.position.clone().sub(cen).normalize().multiplyScalar(pull));
+  placePlane(pl, cen);
   ctx = pl.g; ctx.clearRect(0, 0, PL.CW, PL.CW);
   const k = PXM * MPU;
   const ik = act.ik.map((q) => ({ side: q.side, amt: q.amt ?? 1, target: typeof q.target === 'function' ? q.target : toPl(pl, q.target) }));
@@ -618,8 +635,8 @@ function buildSprites() {
     hall.add(s); RUNNERS.push(s);
   }
   const hun = { color: '#24304a', back: '#1a2236', ink: '#04060c', glow: 'rgba(70,150,255,0.95)', rim: { col: 'rgba(110,180,255,0.95)', dx: 0, dy: -1.6, wid: 2.2, blur: 6, a: 1 } };
-  for (let f = 0; f < 2; f++) HUNCH_MATS.push(new THREE.SpriteMaterial({ map: stickTex({ ...P4.hunch, head: P4.hunch.head + f * 6, fa_r: P4.hunch.fa_r + f * 8 }, hun, 1), transparent: true, depthWrite: false, toneMapped: false, fog: false }));
-  for (let i = 0; i < 5; i++) { const s = new THREE.Sprite(HUNCH_MATS[0]); s.scale.set(1.25, 1.25, 1); cub.add(s); HUNCHED.push(s); }
+  for (const fc of [1, -1]) for (let f = 0; f < 2; f++) HUNCH_MATS.push(new THREE.SpriteMaterial({ map: stickTex({ ...P4.hunch, head: P4.hunch.head + f * 6, fa_r: P4.hunch.fa_r + f * 8 }, hun, fc), transparent: true, depthWrite: false, toneMapped: false, fog: false }));
+  for (let i = 0; i < HPOS.length; i++) { const s = new THREE.Sprite(HUNCH_MATS[0]); s.scale.set(HUNCH_S, HUNCH_S, 1); cub.add(s); HUNCHED.push(s); }
 }
 function crowdAt(t, fr) {
   for (const s of RUNNERS) {
@@ -649,6 +666,14 @@ function buildStructs() {
   BEATS.forEach((tb, i) => {
     const a = i * 2.39996 + 0.6, rad = 1.5 + 0.13 * i + r() * 0.5, base = uniPos(tb);
     const pos = base.clone().add(V3(Math.cos(a) * rad, 0.5 + (i % 4) * 0.85 + r() * 0.4, Math.sin(a) * rad * 0.8 - 0.6));
+    // regla 9: ninguna estructura queda sobre el camino que él recorrerá después (separación horizontal >= 1.6 m)
+    for (let it = 0; it < 6; it++) {
+      let best = null, bd = 1e9;
+      for (let tau = tb; tau <= T.END; tau += 0.1) { const q = uniPos(tau), d = Math.hypot(pos.x - q.x, pos.z - q.z); if (d < bd) { bd = d; best = q; } }
+      if (bd >= 1.6) break;
+      const dx = pos.x - best.x, dz = pos.z - best.z, L = Math.hypot(dx, dz) || 1;
+      pos.x = best.x + dx / L * 1.65; pos.z = best.z + dz / L * 1.65;
+    }
     STRUCT_POS.push(pos.clone());
     const g = new THREE.Group(); g.position.copy(pos); scene.add(g);
     const type = i % 5; let spin = V3(0, 0, 0);
@@ -707,10 +732,11 @@ function shotC(t) {
   const th = 0.75 + 0.11 * (t - T.DROP), R = lerp(2.3, 4.6, u), h = lerp(0.45, 1.3, u);
   return { pos: a.clone().add(V3(Math.sin(th) * R, h, Math.cos(th) * R)), tgt: a.clone().add(V3(0, lerp(0.1, 0.7, u), 0)), fov: lerp(52, 58, u) };
 }
-function shotD(t) { const u = prog(t, T.CUT_D, T.CUT_E); return { pos: CB.clone().add(V3(0.05, lerp(1.6, 1.45, u), lerp(5.5, 1.2, easeInOut(u)))), tgt: CB.clone().add(V3(0, 1.0, -5.5)), fov: 52 }; }
+function shotD(t) { const u = prog(t, T.CUT_D, T.CUT_E); return { pos: CB.clone().add(V3(0.05, lerp(1.75, 1.55, u), lerp(6.0, 2.9, easeInOut(u)))), tgt: CB.clone().add(V3(0, 1.0, -5.5)), fov: 52 }; }
 function shotE(t) {
-  const a = uniPos(t), u = prog(t, T.CUT_E, T.END);
-  return { pos: a.clone().add(V3(lerp(2.6, 3.2, u), lerp(2.2, 2.9, u), lerp(5.2, 7.0, u))), tgt: a.clone().add(V3(-0.2, lerp(2.0, 2.3, u), -2.5)), fov: 58 };
+  // regla 8: lo vemos caminar de lado (perfil / 3/4), la cámara orbita despacio sin ponerse detrás
+  const a = uniPos(t), u = smooth(prog(t, T.CUT_E, T.END)), phi = lerp(80, 56, u) * Math.PI / 180, R = lerp(5.4, 7.2, u);
+  return { pos: a.clone().add(V3(R * Math.sin(phi), lerp(1.9, 2.5, u), R * Math.cos(phi))), tgt: a.clone().add(V3(-0.3, lerp(1.45, 1.8, u), -0.9)), fov: 58 };
 }
 function camAt(t) {
   let c;
@@ -829,11 +855,11 @@ window.renderFrame = function (frame) {
   ACT_C = inUni ? uniPos(t).add(V3(0, 1.0, 0)) : null;
   structsAt(t, inUni);
   if (inCub) {
-    const nw = lerp(1.7, 0.8, smooth(prog(t, T.CUT_D, T.CUT_E - 0.3)));
+    const nw = lerp(1.9, 1.2, smooth(prog(t, T.CUT_D, T.CUT_E - 0.3)));
     for (const w of CUBW) w.m.position.set(w.sx * nw, 1.5, 0);
     cubCeil.position.y = lerp(3.0, 2.2, smooth(prog(t, T.CUT_D, T.CUT_E - 0.3)));
     feedTex.offset.y = (t * 0.9) % 1;
-    HUNCHED.forEach((s, i) => { const x = (i - 2) * 0.32, z = -3.6 - (i % 2) * 0.7; s.position.set(x, 0.55, z); s.material = HUNCH_MATS[(fr + i) % 2]; cubScreens[i].position.set(x + 0.02, 0.95, z - 0.55); });
+    HUNCHED.forEach((s, i) => { const [sx, z] = HPOS[i]; s.position.set(sx * (nw - 0.06 - 0.91), HUNCH_Y, z); s.material = HUNCH_MATS[(sx > 0 ? 0 : 2) + (fr + i) % 2]; });   // el centro del sprite es la cadera: sobre el taburete
   }
   particlesAt(t, kp, inUni ? warm : 0);
   // ---- personaje
@@ -843,7 +869,7 @@ window.renderFrame = function (frame) {
   const goldRim = { col: 'rgba(255,204,120,0.95)', dx: 0.6, dy: -1.6, wid: 2.0, blur: 7, a: 1 };
   PL_A.m.visible = A.vis && !inCub;
   let Ja = null;
-  if (PL_A.m.visible) Ja = drawOnPlane(PL_A, A, fr, 1, { rim: t >= T.DROP ? goldRim : coldRim, glow: t >= T.DROP ? 'rgba(255,190,100,0.55)' : 'rgba(255,180,90,0.25)' });
+  if (PL_A.m.visible) Ja = drawOnPlane(PL_A, A, fr, 1, { rim: t >= T.DROP ? goldRim : coldRim, glow: t >= T.DROP ? 'rgba(255,190,100,0.55)' : 'rgba(255,180,90,0.25)' }, inRoom ? 0.55 : 0);
   let chest = null;
   if (Ja) { chest = plToW(PL_A, [lerp(Ja.sh[0], Ja.hip[0], 0.25), lerp(Ja.sh[1], Ja.hip[1], 0.25)]); chestL.position.copy(chest).add(V3(0, 0, 0.3)); }
   chestL.intensity = inRoom || inUni ? 5 * clamp(A.g - 0.25) : 0;

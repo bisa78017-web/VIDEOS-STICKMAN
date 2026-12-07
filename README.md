@@ -450,7 +450,12 @@ Video vertical de exactamente 22 s (`output/s2_e04_puerta_del_aburrimiento_es.mp
 - planos 3D con oclusión real: la estampida y el protagonista se ordenan por profundidad, y el marco de la puerta gris lo tapa al entrar;
 - *rim-light* hielo en el pasillo y el cuarto (filos luminosos en puerta y muros) y oro después del drop;
 - micro-actuación: niega con la cabeza, pie impaciente, manos sobre las rodillas, gestos de "crear" hacia cada estructura;
-- validación del audio en `audio.py` y sobre el MP4 en `qc.py`.
+- validación del audio en `audio.py` y sobre el MP4 en `qc.py`;
+- **cero clipping:**
+  - sentado, su plano 2D se adelanta hacia la cámara para que la silla no le corte las piernas;
+  - en el cubículo, cada silueta se sienta de perfil en un taburete frente a su mesa con pantalla, pegada al muro que se cierra (nada flota ni atraviesa suelo o paredes);
+  - las estructuras del universo nunca quedan sobre el camino que él recorrerá;
+- **caminata de perfil:** en el universo la cámara va a su lado (80° → 56°) en vez de detrás.
 
 | Tiempo | Imagen | Audio (`07 - LOST ASTRONAUT (Slowed)`, de 100.0 a 122.0 s) |
 |---|---|---|
