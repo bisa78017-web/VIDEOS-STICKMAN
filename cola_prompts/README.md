@@ -12,6 +12,7 @@ Una tarea programada despierta la sesión de Claude cada hora. En cada disparo:
 
 - **Desde el móvil o la PC (GitHub):** abre el repo, cambia a la rama `claude/clever-hypatia-kiqcw5`, entra a `cola_prompts/pendientes/` y usa **Add file → Create new file**. Pega el prompt y haz commit directo a esa rama.
 - **Desde el chat:** pega uno o varios prompts y pídele a Claude que los guarde en la cola.
+- **Desde Antigravity:** pega una vez el texto de [`PROMPT_ANTIGRAVITY.md`](PROMPT_ANTIGRAVITY.md); después, cada prompt que le pases con `COLA:` lo sube solo a `pendientes/` con el número siguiente.
 
 ## Nombres de archivo
 
