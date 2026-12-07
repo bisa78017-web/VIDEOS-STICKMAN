@@ -981,3 +981,44 @@ node render.cjs --stills 0.6,6.1,8.4,9.6,10.2,12.5,19.4,23.0 --safe
 node render.cjs                       # -> output/s3_e05_techo_que_no_viste_es.mp4
 python3 qc.py                         # ffprobe + RMS por segundo + output/preview_s3_e05_es.jpg
 ```
+
+## 31. Temporada 3 · E06: EL SEMÁFORO EN ROJO — APURO vs RITMO (español, 100 % original) (`s3_e06/`)
+
+Video vertical de exactamente 22 s (`output/s3_e06_semaforo_en_rojo_es.mp4`), a pantalla partida 50/50:
+- **arriba, APURO (azul frío):** la misma avenida nocturna bajo la lluvia, en la que un kart acelera a fondo y frena en seco en cada rojo;
+- **abajo, RITMO (kintsugi):** otro kart va a velocidad constante y llega a cada semáforo justo cuando se abre.
+
+Cada panel tiene su medidor `ENERGÍA` con 24 esferas, las mismas del depósito de cristal de cada kart. En la franja central, un mini-mapa de la avenida muestra los dos carriles, los semáforos y quién va delante, así que se entiende sin leer.
+
+Aplica las 6 reglas T2 y las reglas extra 7–9 de `cola_prompts/REGLAS_EXTRA.md`:
+- **entornos ricos con capas de profundidad (regla 7):**
+  - asfalto mojado con reflejos de semáforos, farolas y faros (tiras planas ocluidas en profundidad), línea discontinua, línea de pare y pasos de cebra;
+  - aceras con bordillo, baldosas y bolardos con anillo dorado; señales `50` y `CEDA` (se leen de izquierda a derecha, nunca espejadas);
+  - fachadas con ventanas encendidas, toldos y rótulos (`FARMACIA`, `CAFÉ 24 H`, `HOTEL`, `TALLER`, `PANADERÍA`, `CINE`), callejones y una segunda fila de torres al fondo;
+  - farolas con brazo, lluvia en líneas, niebla, y un cielo nocturno que abajo se convierte en un amanecer ámbar con sol;
+  - 9 semáforos 3D por carril, cada uno con un cabezal colgado sobre la calzada y otro lateral en la acera lejana;
+- **cámara lateral a 3/4 (~65° de la marcha) y dolly lateral final (regla 8):** nunca desde detrás;
+- **cero clipping (regla 9):**
+  - el lateral cercano, el morro y las ruedas cercanas del kart se dibujan después del plano del piloto, así que tapan sus piernas como en un kart real;
+  - manos al volante y pies a los pedales por IK;
+  - las esferas despedidas se simulan con gravedad, rebotes y rodadura, y se descartan las trayectorias que tocan el kart o al piloto. Quedan en reposo fuera de la trayectoria del kart y sin solaparse entre sí;
+- validación del audio en `audio.py` (incluido el bache natural antes de abrir el filtro) y sobre el MP4 en `qc.py`.
+
+| Tiempo | Imagen | Audio (`09 - ECLIPSER (Super Slowed) - PINKY SMASH`, de 95.50 a 117.50 s) |
+|---|---|---|
+| 0–7.2 s | Arriba, el kart acelera en zigzag y clava los frenos ante el rojo 1 (2.2 s) y el rojo 2 (4.8 s): el piloto sale despedido hacia delante y las esferas doradas vuelan del depósito al asfalto (100 → 68 → 34 %). Abajo, el kart va constante, relajado, con estela kintsugi, y llega a cada semáforo justo en verde. Arriba: `ACELERAR NO CAMBIA / LA LUZ ROJA.` (0–4.8 s) | Intro filtrada (lowpass ~650 Hz) a −20.7 dB: motor, derrapes SKRRR y tintineo de esferas |
+| 6.75–9.5 s | Último acelerón furioso y frenazo ante el rojo 3: se ahoga echando humo gris (8 %), impaciente y luego hundido, mientras el kart de abajo lo alcanza | Ahogo y siseo de vapor; bache natural a 7.0 s (−21.7 dB); el filtro se abre a 7.5 s |
+| 9.5 s (drop) | Abajo, el semáforo 3 se abre en verde dorado justo cuando el kart cruza la línea de pare: destello dorado | Drop (+10.7 dB) |
+| 9.5–16.5 s | Ola verde: los siguientes semáforos de abajo se abren en cascada dorada sobre los bombos, con chispas y un amanecer ámbar. Arriba intenta arrancar (10.9 s), se ahoga y se apaga a los 11.6 s (0 %), con la cabeza sobre el volante | Ding en cada semáforo, intento de arranque y apagado |
+| 16.5–22 s | Dolly lateral continuo: abajo sigue a 100 % hacia el horizonte dorado; arriba se queda atrás en la penumbra azul, junto a sus esferas desperdiciadas. Textos en bombos reales, sobre la franja central: `LAS PRISAS TE VACÍAN / EN CADA FRENO.` (16.96 s) → `EL RITMO CONSTANTE / SIEMPRE LLEGA PRIMERO.` (19.31 s) | Post-drop |
+
+Mezcla (medida sobre el MP4 en `qc.py`): intro 0–7.2 s −20.7 dB (máximo por segundo −19.8) · bache 6.85–7.25 s −21.7 dB · salto en el drop (9.5 s) +10.7 dB · post-drop 10–21 s −11.0..−11.8 dB RMS · −11.9 LUFS integrados, pico −1.7 dBFS (`audio.py`)
+
+```bash
+cd s3_e06
+npm install
+python3 audio.py                      # valida la regla 6 y el bache (falla si no se cumple)
+node render.cjs --stills 0.5,2.4,4.9,7.2,9.6,12.3,17.5,21.9 --safe
+node render.cjs                       # -> output/s3_e06_semaforo_en_rojo_es.mp4
+python3 qc.py                         # ffprobe + RMS por segundo + output/preview_s3_e06_es.jpg
+```
