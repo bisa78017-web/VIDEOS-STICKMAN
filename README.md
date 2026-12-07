@@ -791,3 +791,47 @@ node render.cjs --stills 1.6,3.0,4.6,8.9,12,19.6 --safe
 node render.cjs                       # -> output/s3_e01_precio_de_dudar_es.mp4
 python3 qc.py                         # ffprobe + RMS por segundo + output/preview_s3_e01_es.jpg
 ```
+
+## 27. Temporada 3 · E02: EL MONSTRUO DE LAS 3 AM — POSPONER vs RESOLVER (español, 100 % original) (`s3_e02/`)
+
+Video vertical de exactamente 22 s (`output/s3_e02_monstruo_tres_am_es.mp4`). Pantalla partida con un **reloj digital luminoso compartido** en la franja central (`23:00 → 04:00`). Cada salto de hora (`01:00`, `02:00`, `03:00`, `04:00`) cae en un bombo real del track y va acompañado de un pop del reloj, una sacudida arriba y un golpe con pitido. Debajo de los dígitos hay una barra de la noche marcada con las horas. Aplica las 6 reglas T2 y las reglas extra 7–9 de `cola_prompts/REGLAS_EXTRA.md`:
+- **entorno rico (regla 7), el mismo dormitorio en ambos paneles:**
+  - suelo de tablones, papel pintado con rayas, molduras y lámpara de techo;
+  - cama con patas, cabecera acolchada, colchón, almohada y sábana 3D deformable;
+  - mesita de noche con lámpara de pantalla y reloj LED que muestra la misma hora;
+  - estante con libros y planta, cuadro sobre la cama;
+  - ventana con luna, estrellas y ciudad (al amanecer, abajo), alféizar y cortinas;
+  - armario, alfombra, pantuflas, cesta y polvo 3D;
+- **sábana deformable:** una malla con caída lateral y a los pies, que se recalcula en cada fotograma:
+  - arriba se la sube hasta tapar la cabeza (bulto sobre la cabeza) y tiembla cada vez más, con un golpe en cada hora;
+  - abajo la echa hacia atrás para levantarse y, dormido, respira bajo ella;
+- **cero clipping (regla 9):**
+  - el cuerpo acostado se dibuja girado sobre la cadera, y la silueta 3D de la sábana recorta el trazo, así que nada asoma por encima del colchón;
+  - se incorpora con las piernas sobre el colchón, se desliza hasta el borde de los pies, dobla las rodillas solo cuando ya pasan el borde y apoya los pies en el suelo;
+  - se arrodilla frente a la sombra y la toca con ambas manos (IK);
+- **caminatas de perfil (regla 8):** va hacia la esquina y vuelve a la cama de perfil, con la cámara de lado a ~80°;
+- **la sombra:**
+  - la pequeña es un bulto de tinta con dos ojitos fríos y borde azul hielo (regla 4), dibujado en un plano 3D apoyado en el suelo;
+  - arriba crece con cada golpe grave y se acerca a la cama;
+  - desde el drop es un monstruo colosal en 2D con muchos brazos, ojos con pupila roja y tentáculos que cuelgan del techo sobre la cama, y crece en cada hora;
+- validación del audio en `audio.py` y sobre el MP4 en `qc.py`.
+
+| Tiempo | Panel de arriba: POSPONER | Panel de abajo: RESOLVER | Audio (`15 - Beat Mina Oculta (Mondivasional)`, de 15.0 a 37.0 s) |
+|---|---|---|---|
+| 0–3.5 s (`23:00`) | Mira la sombra diminuta con fastidio, apaga la lámpara (1.05 s) y se tapa hasta la cabeza | Enciende su lámpara ámbar (0.75 s), echa la sábana hacia atrás, se sienta en el borde de los pies, se levanta y camina de perfil hacia la sombra | Lowpass 600 Hz y recorte calculado; tictac de reloj, respiración inquieta, clics de lámpara y golpes graves que crecen |
+| 3.5–7.95 s (`23:05 → 00:30`) | Bajo la sábana que tiembla, la sombra crece al triple, le salen brazos y se acerca a la cama; estalla a los 7.8 s | Se arrodilla, la toca a los 4.5 s con sus manos kintsugi y la deshace en chispas doradas (desaparece a los 6.3 s); vuelve de perfil hacia la cama. A los 7.55 s, clic de lámpara | Pasos suaves y brillo al tocarla; de 7.55 a 7.95 s, silencio tenso (−37 dB) con el clic seco y el estallido grave |
+| 8.0–16.5 s (`01:00 → 04:00`) | Impacto y sacudida: el monstruo colosal llena el cuarto y crece en cada hora; tentáculos sobre la cama; a las 02:00 se asoma con ojos asustados y vuelve a esconderse | Duerme profundamente (ojos cerrados, sonrisa, respiración bajo la sábana); entra la luz ámbar del amanecer por la ventana con rayos y polvo dorado | Filtro abierto, impacto, golpe con doble pitido de reloj en cada hora (8.0 / 10.34 / 12.365 / 15.59 s), swell cálido y aire de madrugada |
+| 16.5–22 s (`04:00`) | Dolly continuo: el monstruo ocupa el techo sobre el insomnio azul | Dolly continuo: cuarto sereno en los primeros rayos | Textos en el bombo: `LO QUE IGNORAS DE DÍA` (16.68 s, encima de la franja) / `SE VUELVE UN MONSTRUO A LAS 3 AM.` (19.36 s, debajo de la franja) |
+
+Mezcla (medida sobre el MP4): intro 0–7.5 s en −24.1 dB (máx. por segundo −21.4); silencio tenso 7.60–7.75 s en −36.7 dB; salto de +11.9 dB en el drop de 8.00 s; post-drop entre −11.1 y −11.8 dB RMS por segundo; −10.5 LUFS integrado; pico −1.0 dBFS.
+
+El bombo real más cercano está en 8.06 s, así que el drop se construye en 8.00 s exactos: filtro y corte antes, apertura total e impacto en ese instante.
+
+```bash
+cd s3_e02
+npm install
+python3 audio.py                      # valida la regla 6 (falla si no se cumple)
+node render.cjs --stills 0.5,2.2,7.9,9.5,13,21 --safe
+node render.cjs                       # -> output/s3_e02_monstruo_tres_am_es.mp4
+python3 qc.py                         # ffprobe + RMS por segundo + output/preview_s3_e02_es.jpg
+```

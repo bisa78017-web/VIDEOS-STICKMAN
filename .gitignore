@@ -80,6 +80,8 @@ output/*
 !output/preview_s2_e10_es.jpg
 !output/s3_e01_precio_de_dudar_es.mp4
 !output/preview_s3_e01_es.jpg
+!output/s3_e02_monstruo_tres_am_es.mp4
+!output/preview_s3_e02_es.jpg
 
 # Temporales de build del piloto (frames, segmentos, audio intermedio)
 piloto_01/build/
@@ -105,6 +107,7 @@ s2_e08/build/
 s2_e09/build/
 s2_e10/build/
 s3_e01/build/
+s3_e02/build/
 *.mkv
 *.wav
 package-lock.json.bak
