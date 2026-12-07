@@ -3,3 +3,4 @@
 | Fecha (UTC) | Prompt | Resultado | Commit |
 |---|---|---|---|
 | 2026-12-07 01:30 | 00_prueba_cola.md | OK: la tarea programada despertó la sesión (prueba manual, sin video) | (este commit) |
+| 2026-12-07 01:51 | 08_lampara_oscuridad.md | OK: output/piloto_08_lampara_oscuridad_es.mp4 (22 s, 1080x1920, -12.5 LUFS, drop real en 6.32 s) | 778b431 |
