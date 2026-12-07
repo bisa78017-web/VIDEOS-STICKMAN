@@ -695,3 +695,51 @@ node render.cjs --stills 0.8,3.7,7.4,8.5,13,21.5 --safe
 node render.cjs                       # -> output/s2_e09_fuego_en_lluvia_es.mp4
 python3 qc.py                         # ffprobe + RMS por segundo + output/preview_s2_e09_es.jpg
 ```
+
+## 25. Temporada 2 · E10 (final): LA SILLA QUE DEJASTE ATRÁS — despedirte con gratitud de quien eras (español, 100 % original) (`s2_e10/`)
+
+Video vertical de exactamente 23 s (`output/s2_e10_silla_que_dejaste_es.mp4`). Aplica las 6 reglas T2 y las reglas extra 7–9 de `cola_prompts/REGLAS_EXTRA.md`:
+- clamp de textos y pastillas a 90/150/190/280 px; degradado detrás del texto;
+- **entorno rico:**
+  - cuarto pequeño y nostálgico con suelo de tablones, papel pintado de rayas, friso de madera, vigas y una bombilla fría colgando;
+  - ventana de noche lluviosa con cortinas, estantería con libros, cuadros, cama, mesita con lámpara, cajas, alfombra, perchero, baúl y libros en primer plano;
+  - puerta entreabierta con haz de luz ámbar y polvo en suspensión;
+  - fuera: fachada, escalón, sendero, prado con flores, árboles, colinas y cielo de amanecer con polvo dorado 3D;
+- **postura sentada correcta (regla 3 / 9):**
+  - el asiento de la silla está a la altura exacta de su cadera;
+  - las piernas van dobladas hacia delante sobre el borde y los pies apoyados en el suelo;
+  - su plano está adelantado hacia la cámara, de modo que la silla nunca lo corta;
+- **sin solaparse:**
+  - las manos se encuentran en un punto entre los dos hombros (IK);
+  - la mano en el hombro llega por debajo de su cabeza;
+  - el protagonista se arrodilla con las espinillas hacia atrás, lejos de las rodillas del otro;
+  - las pastillas no tapan a nadie;
+- **caminatas de perfil:** el plano general es frontal y el dolly lateral va a 58–80° de la marcha; nunca desde atrás;
+- **disolución:** 1800 partículas salen del cuerpo de la versión antigua (de los pies hacia arriba), viajan por curvas hasta su pecho, y sus grietas se encienden según cuántas han llegado;
+- validación del audio en `audio.py` y sobre el MP4 en `qc.py`.
+
+| Tiempo | Imagen | Audio (`08 - Apathetic - Lxzt`, de 0.0 a 23.0 s) |
+|---|---|---|
+| 0–5.2 s | Cuarto azul-gris: `TU YO DE ANTES` encorvado en la silla vieja; `HOY` camina hacia la puerta de luz ámbar, pero el otro le sostiene la mano (1.7 s). Se detiene y mira atrás con culpa. Texto: `CRECER TAMBIÉN ES` / `DESPEDIRTE DE QUIEN ERAS.` | Lowpass 900 Hz + recorte calculado, tono de habitación, crujidos de la silla, pasos suaves, roce de tela |
+| 5.2–9.61 s | Plano medio: vuelve un paso, se arrodilla a su altura, le apoya la mano en el hombro e inclina la cabeza | Bajón emocional natural del track con latido calmo |
+| 9.61–16.5 s | Drop real: flash cálido suave. La versión antigua levanta la cabeza en paz, le suelta la mano y se disuelve en partículas doradas que entran en su pecho; sus grietas se encienden. La silla queda vacía bajo una luz suave | Pad cálido, campanitas ascendentes, brillo en los bombos |
+| 16.5–23 s | Se levanta, mira la silla una última vez, la puerta se abre del todo y él cruza hacia un amanecer ámbar inmenso. Textos en el beat: `GRACIAS POR TRAERME` / `HASTA AQUÍ.` (17.075 s) y `AHORA SIGO YO.` (19.83 s) | Puerta, viento suave y pájaros lejanos |
+
+Medido sobre el MP3:
+- el drop real cae en **9.61 s** (el prompt pedía 9.50; el track explota en 9.61);
+- el bajón natural va de 7.85 a 9.55 s.
+
+Mezcla (medida sobre el MP4):
+- intro 0–9.2 s en −26.6 dB (máx. por segundo −23.7);
+- bajón 8.00–9.25 s en −32.6 dB;
+- salto de +14.9 dB en el drop;
+- post-drop entre −11.0 y −11.6 dB RMS por segundo; −10.4 LUFS post-drop; pico −2.0 dBFS.
+
+```bash
+cd s2_e10
+npm install
+python3 audio.py                      # valida la regla 6 (falla si no se cumple)
+node render.cjs --stills 0.8,4.5,9.2,11.2,17.2,22.4 --safe
+node render.cjs                       # -> output/s2_e10_silla_que_dejaste_es.mp4
+python3 qc.py                         # ffprobe + RMS por segundo + output/preview_s2_e10_es.jpg
+```
