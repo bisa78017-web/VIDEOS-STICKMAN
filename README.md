@@ -601,3 +601,49 @@ node render.cjs --stills 0.8,6.6,8.85,12.4,18.4,22.6 --safe
 node render.cjs                       # -> output/s2_e07_bateria_al_uno_es.mp4
 python3 qc.py                         # ffprobe + RMS por segundo + output/preview_s2_e07_es.jpg
 ```
+
+## 23. Temporada 2 · E08: LA MÁSCARA QUE PESA — APARENTAR vs SER REAL (español, 100 % original) (`s2_e08/`)
+
+Video vertical de exactamente 22 s (`output/s2_e08_mascara_que_pesa_es.mp4`). Aplica las 6 reglas T2 y las reglas extra 7–9 de `cola_prompts/REGLAS_EXTRA.md`:
+- clamp de textos y pastillas a 90/150/190/280 px; degradado detrás del texto;
+- **entorno rico:**
+  - galería de palacio nocturna con suelo de mármol a cuadros, alfombra azul con ribete dorado, techo artesonado, columnas, retratos de caras sonrientes, ventanales fríos y tres lámparas de araña;
+  - al fondo, un portal que se abre a una terraza con balaustrada, colinas y cielo ámbar;
+- **las máscaras son objetos 3D reales:** elipses extruidas con cara pintada, de frente parecen livianas y sonrientes; la órbita de cámara revela que son losas gruesas que doblan a quien las lleva;
+- **sin atravesar nada:**
+  - la máscara del héroe cae con gravedad calculada para tocar el suelo exactamente en el drop;
+  - los 46 fragmentos siguen trayectorias balísticas hasta posiciones de reposo que no se solapan y que dejan libre el carril del héroe;
+  - las siluetas van en carriles separados en profundidad;
+- **caminata de perfil:** desde el drop, la cámara va de lado (88° → 70° → 84°) y nunca pasa por detrás. Cada paso cae en un bombo real del track;
+- micro-actuación:
+  - tiembla bajo el peso y se dobla cada vez más;
+  - en el bajón, las grietas brillan y suelta las manos;
+  - suspira de alivio y camina erguido;
+  - una silueta que duda se detiene al verlo pasar y levanta un poco su propia máscara;
+- validación del audio en `audio.py` y sobre el MP4 en `qc.py`.
+
+| Tiempo | Imagen | Audio (`11 - UNDERJUMP (Slowed)`, de 58.0 a 80.0 s) |
+|---|---|---|
+| 0–2.2 s | De frente: fila de siluetas con máscaras sonrientes y ligeras. Pastilla `APARENTAR`. Texto: `FINGIR QUE ESTÁS BIEN` / `PESA MÁS QUE CAER.` | Lowpass 650 Hz + recorte calculado, crujido de porcelana |
+| 2.2–5.2 s | Órbita lateral: las máscaras son losas enormes. Él avanza encorvado, cada vez más doblado | Pasos pesados |
+| 5.2–7.25 s | Plano cercano: tiembla, las grietas doradas brillan. Suelta las manos a las 7.0 s; la máscara cae | Respiración agitada en el bajón natural del track; manos que sueltan |
+| 7.25 s | Drop real: la máscara estalla contra el suelo en fragmentos, flash dorado | Estallido seco de porcelana/piedra |
+| 7.8–15 s | Camina de perfil, erguido y brillando, entre los fragmentos. Pastilla `SER REAL`. Una silueta que duda lo mira y levanta su máscara | Pasos ligeros en cada bombo |
+| 15–22 s | Plano abierto: la galería con las siluetas detrás; él sale por el portal hacia la terraza ámbar. Textos en el beat: `SUELTA LA MÁSCARA.` (16.14 s) y `TUS CICATRICES` / `NO TE HACEN DÉBIL.` (18.645 s) | Pad cálido |
+
+Medido sobre el MP3: el drop real cae en **7.235 s** (65.235 s del MP3), primer instante a menos de 6 dB del pico.
+
+Mezcla (medida sobre el MP4):
+- intro 0–6.8 s en −27.2 dB (máx. por segundo −25.2);
+- bajón 5.4–6.2 s en −41.4 dB;
+- salto de +16.5 dB en el drop;
+- post-drop entre −11.0 y −11.2 dB RMS por segundo; −10.5 LUFS; pico −1.6 dBFS.
+
+```bash
+cd s2_e08
+npm install
+python3 audio.py                      # valida la regla 6 (falla si no se cumple)
+node render.cjs --stills 0.8,4.6,6.9,7.3,13.2,21.5 --safe
+node render.cjs                       # -> output/s2_e08_mascara_que_pesa_es.mp4
+python3 qc.py                         # ffprobe + RMS por segundo + output/preview_s2_e08_es.jpg
+```

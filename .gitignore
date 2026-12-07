@@ -72,6 +72,8 @@ output/*
 !output/preview_s2_e06_es.jpg
 !output/s2_e07_bateria_al_uno_es.mp4
 !output/preview_s2_e07_es.jpg
+!output/s2_e08_mascara_que_pesa_es.mp4
+!output/preview_s2_e08_es.jpg
 
 # Temporales de build del piloto (frames, segmentos, audio intermedio)
 piloto_01/build/
@@ -93,6 +95,7 @@ s2_e04/build/
 s2_e05/build/
 s2_e06/build/
 s2_e07/build/
+s2_e08/build/
 *.mkv
 *.wav
 package-lock.json.bak
