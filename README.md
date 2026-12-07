@@ -184,3 +184,25 @@ python3 audio.py
 node render.cjs --stills 3,6.5,8.8,9.05,14.6,20 --safe
 node render.cjs                       # -> output/piloto_06_mismo_golpe_es.mp4
 ```
+
+## 10. Piloto 07: EL ENEMIGO EN LA CUERDA (español, plot twist) (`piloto_07/`)
+
+Video vertical de exactamente 22 s (`output/piloto_07_enemigo_cuerda_es.mp4`). De la referencia (`02 - 1.4M - Being dropped was the foundation`) se toma solo la composición vertical: pared de acantilado de perfil, abismo y cuerda desde el borde. La historia y los elementos son propios.
+
+| Tiempo | Imagen | Audio (`11 - UNDERJUMP`, de 58.0 a 80.0 s) |
+|---|---|---|
+| 0–4.8 s | Trepa por la cuerda en un acantilado carbón con resplandor ámbar arriba. Una silueta encapuchada de ojos azul frío aparece en el borde, se agacha y corta la cuerda en 3.5 s. Él cae golpeándose contra la pared, con chispas y grietas nuevas. Texto: `SIEMPRE HAY ALGUIEN FRENÁNDOTE.` | Lowpass de 800 Hz. Viento del abismo, cuerda que se tensa en cada agarre, corte seco en 3.5 s y golpes |
+| 4.8–7.25 s | Contrapicado más cercano: cuelga de una mano de la roca, con la cuerda deshilachada, y mira a la silueta. Entre 6.0 y 7.0 s se encienden las grietas, apoya los pies en la pared y se encoge | Bajón natural del track (mínimo hacia 5.75 s), manos en la piedra y respiración tensa. El filtro se abre del todo justo en el drop |
+| 7.25–11.5 s | DROP: destello dorado y temblor. Se impulsa en oro y aterriza firme en la cima (7.99 s, en el beat). La cámara gira a plano medio mientras él avanza en el beat y le arranca la capucha de un tirón (11.05 s) | Impacto dorado, aterrizaje en piedra, pasos y tela arrancada |
+| 11.5–15.5 s | Debajo de la capucha está él mismo: la misma silueta en espejo, de sombra azul gris, con las mismas grietas pero apagadas. Inclina la cabeza y la sombra lo copia al mismo tiempo. Etiqueta: `TÚ MISMO.` | Brillo frío en el gesto del espejo |
+| 15.5–22 s | Abre los puños y le tiende la mano. La sombra duda, apoya su mano y se disuelve en polvo dorado que entra en su pecho. Sus grietas se encienden al máximo frente al amanecer. Textos en el beat: `EL ENEMIGO NUNCA ESTUVO AFUERA.` / `PERO TAMPOCO EL HÉROE.` | Campanada al tocarse, granos dorados y golpe grave en la fusión (19.2 s) |
+
+Mezcla: la música anterior al drop va 3 dB por debajo y después hay una ganancia lineal de -7.7 dB, sin compresor. Resultado: -12.6 LUFS integrado y pico de -3.6 dBFS. El RMS de 25 ms pasa de -20 dB (7.20 s) a -10 dB (7.25 s).
+
+```bash
+cd piloto_07
+npm install
+python3 audio.py
+node render.cjs --stills 3.3,6.9,7.35,11.1,13,18.4 --safe
+node render.cjs                       # -> output/piloto_07_enemigo_cuerda_es.mp4
+```
