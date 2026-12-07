@@ -327,3 +327,41 @@ python3 audio.py
 node render.cjs --stills 1.6,5.6,7.8,8.1,12,19 --safe
 node render.cjs                       # -> output/piloto_12_reloj_arena_es.mp4
 ```
+
+## 16. Temporada 2 · E01: EL GLOBO DE LOS LIKES — VALIDACIÓN vs RAÍCES (español, 100 % original) (`s2_e01/`)
+
+Video vertical de exactamente 22 s (`output/s2_e01_raices_vs_aplausos_es.mp4`). Es el primer episodio de la temporada 2 y aplica sus 6 reglas técnicas:
+- clamp de textos y etiquetas a `left ≥ 90`, `right ≥ 150`, `top ≥ 190` y `bottom ≥ 280` px;
+- degradado oscuro detrás de todo texto;
+- oclusión 3D real: los stickmen se dibujan en planos-lienzo dentro de la escena con `depthTest`, así la pala se hunde de verdad bajo el suelo;
+- *rim-light* azul hielo en las escenas frías y dorado al final;
+- micro-actuación con respiración, codos flexionados y giro de cabeza hacia la luz;
+- validación automática del audio en `audio.py` y otra vez sobre el MP4 en `qc.py`.
+
+| Tiempo | Imagen | Audio (`06 - SUPREME (Super Slowed)`, de 32.25 a 54.25 s) |
+|---|---|---|
+| 0–5.2 s | Escenario 3D amplio con una línea de suelo horizontal nítida. A la izquierda, `VALIDACIÓN` (azul frío): cinco pantallas pequeñas le lanzan corazones y aplausos. Con cada like, un globo azul luminoso atado a su cintura se infla y lo eleva sin esfuerzo, con las manos en la cintura y la mirada hacia abajo con soberbia. A la derecha, `RAÍCES` (kintsugi), en penumbra: cava cuatro veces y planta una semilla en 4.51 s. Texto: `LO QUE SUBE CON APLAUSOS...` | Intro con lowpass 650 Hz, notificaciones frías, inflado del globo, aplausos digitales y pala en la tierra |
+| 5.2–7.75 s | Las pantallas se apagan y caen. Entra una ráfaga de viento frío lateral con líneas visibles. VALIDACIÓN se agarra de la cuerda y el globo se sacude y se raja en cada bombo del intro (6.07, 6.54, 6.84 y 7.18 s). RAÍCES, firme y apoyado contra el viento sobre su semilla | Apagado de pantallas, ráfaga, goma que cruje |
+| 7.75 s | POP: el globo revienta en fragmentos fríos y VALIDACIÓN queda suspendido en el vacío | Silencio nativo del track + POP seco |
+| 8.105–12 s | Drop real: flash dorado y sacudida. VALIDACIÓN cae en picada y se rompe en polvo de hielo, y la piel del globo cae aleteando. La cámara baja al corte transversal del suelo, que se vuelve translúcido, y una red inmensa de raíces de oro se revela desde la semilla | Impacto, caída, cristales fríos, ola grave |
+| 12–15.5 s | En cada bombo sube un pulso dorado por las raíces y el pilar hexagonal de oro crece 0.3 m. Los 7 golpes son 12.22, 12.53, 13.19, 13.82, 14.12, 14.42 y 15.05 s. El pilar eleva a RAÍCES, firme en la brisa | Pulso grave + piedra + campana en cada bloque |
+| 15.5–22 s | Plano general con *dolly-out* continuo hasta el último fotograma: arriba RAÍCES erguido en el amanecer ámbar, abajo la red de raíces, y a la izquierda solo el globo desinflado. Textos en el beat: `CAE CUANDO SE APAGA EL RUIDO.` (15.70 s) y `CONSTRUYE RAÍCES, NO APLAUSOS.` (18.23 s) | Ola cálida, brisa, brillos en cada texto |
+
+Medido sobre el MP3:
+- El silencio nativo real va de 7.68 a 8.09 s (mínimo −37 dB), no de 7.55 a 7.95 s. El POP va en 7.75 s, dentro de ese silencio.
+- El drop real cae en **8.105 s** (40.355 s del MP3), no en 8.00 s. Flash, sacudida y caída van ahí.
+- Los bombos (35–110 Hz) se detectan por código y mueven los pulsos de las raíces, el crecimiento del pilar y el micro-zoom.
+
+Mezcla:
+- El intro de esta pista suena nativamente tan fuerte como el drop: −9.7 dB RMS frente a −10.8 dB.
+- Con lowpass 650 Hz y −6 dB, el intro quedaba en ≈ −16 dB, por encima del límite de −18 dB. `audio.py` añade el recorte que falta, con un total de −12.6 dB. Así el intro queda en −22.4 dB y el salto del drop en +12.6 dB.
+- El post-drop se mantiene entre −10.2 y −11.9 dB RMS por segundo. Loudness: −11.5 LUFS después del drop y −12.6 LUFS integrado en los 22 s. Pico: −1.8 dBFS.
+
+```bash
+cd s2_e01
+npm install
+python3 audio.py                      # valida la regla 6 (falla si no se cumple)
+node render.cjs --stills 0.6,6,7.8,11.4,17 --safe
+node render.cjs                       # -> output/s2_e01_raices_vs_aplausos_es.mp4
+python3 qc.py                         # ffprobe + RMS por segundo + output/preview_s2_e01_es.jpg
+```
