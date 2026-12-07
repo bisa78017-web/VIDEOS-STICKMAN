@@ -111,6 +111,15 @@ function faceCanvas(i, label) {
   }
 }
 const ZLAST = DOM[DN - 1].z;
+// ------------------------------------------------------------------ paisaje lejano (montañas en anillo, se funden con la niebla)
+{
+  const r = mulberry32(77), mm = new THREE.MeshStandardMaterial({ color: col('#5a4448'), roughness: 0.95, flatShading: true, fog: false });
+  for (let k = 0; k < 46; k++) {
+    const ang = (k / 46) * Math.PI * 2 + r() * 0.1, R = 115 + r() * 70, hgt = 10 + r() * 22;
+    const m = new THREE.Mesh(new THREE.ConeGeometry(hgt * (1.4 + r() * 1.2), hgt, 5 + Math.floor(r() * 3)), mm);
+    m.position.set(Math.cos(ang) * R, hgt / 2 - 1, -30 + Math.sin(ang) * R); m.rotation.y = r() * 6; scene.add(m);
+  }
+}
 // ------------------------------------------------------------------ el muro colosal (bloques)
 const WALL = { z: ZLAST - DOM[DN - 1].th / 2 - 0.55 * DOM[DN - 1].h - 1.0, h: 20, w: 44, d: 2.2, cols: 11, rows: 8 };
 const wallMat = new THREE.MeshStandardMaterial({ map: grainCanvas(9, [40, 44, 54], 256, 40), color: col('#7c8496'), roughness: 0.9, emissive: col('#ffa040'), emissiveIntensity: 0 });
@@ -412,15 +421,49 @@ function walk(base, ph, amp, knee = 1.3, arms = 0.9) {
 }
 
 // ------------------------------------------------------------------ física de la cascada
-const TH_REST = 1.36;                                              // ~78°: queda apoyado sobre el siguiente
-function domAngle(i, t) {
-  const s0 = FALL[i], s1 = i < DN - 1 ? FALL[i + 1] : T.WALL;
-  if (t <= s0) return 0;
-  const thc = Math.asin(clamp((0.55 * DOM[i].h + 0.02) / DOM[i].h));
-  if (t <= s1) { const u = (t - s0) / (s1 - s0); return thc * u * u; }
-  if (i === DN - 1) return thc + 0.25 * smooth(prog(t, s1, s1 + 1.2)) + (TH_REST - thc - 0.25) * easeIn(prog(t, s1 + 0.6, s1 + 2.4));
-  return thc + (TH_REST - thc) * easeIn(prog(t, s1, s1 + Math.max(0.18, 0.5 * (s1 - s0))));
+// Cada ficha tiene un ángulo "libre" (guion en el beat) y se limita para no atravesar a la siguiente:
+// se calcula de la última a la primera con SAT 2D sobre su sección (z, y). Resultado: cadena apoyada, cero clipping.
+function domRect(i, a) {
+  const d = DOM[i], zp = d.pivot.position.z, c = Math.cos(a), s = Math.sin(a);
+  return [[0, 0], [d.th, 0], [d.th, d.h], [0, d.h]].map(([lz, ly]) => [zp - ly * s + lz * c, ly * c + lz * s]);
 }
+function satHit(A, B, m) {                                            // true si se solapan más de m
+  for (const P of [A, B]) for (let k = 0; k < 4; k++) {
+    const p = P[k], q = P[(k + 1) % 4], nx = q[1] - p[1], ny = p[0] - q[0], L = Math.hypot(nx, ny);
+    let a0 = 1e9, a1 = -1e9, b0 = 1e9, b1 = -1e9;
+    for (const v of A) { const d = (v[0] * nx + v[1] * ny) / L; a0 = Math.min(a0, d); a1 = Math.max(a1, d); }
+    for (const v of B) { const d = (v[0] * nx + v[1] * ny) / L; b0 = Math.min(b0, d); b1 = Math.max(b1, d); }
+    if (a1 < b0 + m || b1 < a0 + m) return false;
+  }
+  return true;
+}
+const WALL_RECT = () => [[WALL.z, 0], [WALL.z - WALL.d, 0], [WALL.z - WALL.d, WALL.h], [WALL.z, WALL.h]];
+function freeAngle(i, t) {
+  const s0 = FALL[i], s1 = i < DN - 1 ? FALL[i + 1] : T.WALL, d = DOM[i];
+  if (t <= s0) return 0;
+  const gap = i < DN - 1 ? 0.55 * d.h : d.pivot.position.z - WALL.z;
+  const thc = Math.asin(clamp(gap / d.h)) + 0.02;
+  if (t <= s1) { const u = (t - s0) / (s1 - s0); return thc * u * u; }
+  return thc + (Math.PI / 2 - thc) * easeIn(prog(t, s1, s1 + Math.max(0.5, 1.2 * (s1 - s0))));
+}
+let _angT = -1, _ang = [];
+function solveAngles(t) {
+  if (t === _angT) return _ang;
+  const out = new Array(DN);
+  for (let i = DN - 1; i >= 0; i--) {
+    let a = freeAngle(i, t);
+    const other = i < DN - 1 ? domRect(i + 1, out[i + 1]) : (t < T.WALL + 0.05 ? WALL_RECT() : null);
+    const m = 0.004 * DOM[i].h;
+    if (other && satHit(domRect(i, a), other, -m)) {               // busca el mayor ángulo sin contacto
+      let lo = 0, hi = a;
+      for (let k = 0; k < 26; k++) { const mid = (lo + hi) / 2; if (satHit(domRect(i, mid), other, -m)) hi = mid; else lo = mid; }
+      a = lo;
+    }
+    out[i] = a;
+  }
+  _angT = t; _ang = out; return out;
+}
+function domAngle(i, t) { return solveAngles(t)[i]; }
 function topPoint(i, t) { const d = DOM[i], a = domAngle(i, t); return V3(0, d.h * Math.cos(a), d.pivot.position.z - d.h * Math.sin(a)); }
 function frontAt(t) {                                                // dónde va la ola (índice fraccional)
   if (t < FALL[0]) return 0;
@@ -431,12 +474,14 @@ const lerpIdx = (f, key) => { const i = Math.min(DN - 1, Math.floor(f)), j = Mat
 
 // ------------------------------------------------------------------ el protagonista y el espectador
 const A0 = V3(0.42, 0, 0.32), WALK0 = 8.9;
-function groundY(z, t) {                                             // camina sobre el camino de fichas caídas
+function groundY(z, t) {                                             // camina sobre la envolvente superior de las fichas caídas
   let y = 0;
   for (const d of DOM) {
-    const a = domAngle(d.i, t); if (a < 1.2) continue;
-    const z0 = d.pivot.position.z, z1 = z0 - d.h * Math.sin(a);
-    if (z <= z0 + d.th && z >= z1) y = Math.max(y, d.th * 1.05 + (z0 - z) * Math.cos(a) * 0.2);
+    const R = domRect(d.i, domAngle(d.i, t));
+    for (let k = 0; k < 4; k++) {
+      const p = R[k], q = R[(k + 1) % 4];
+      if ((z - p[0]) * (z - q[0]) <= 0 && Math.abs(q[0] - p[0]) > 1e-6) y = Math.max(y, p[1] + (q[1] - p[1]) * (z - p[0]) / (q[0] - p[0]));
+    }
   }
   return y;
 }
@@ -461,7 +506,7 @@ function aAt(t) {
     if (t > WALK0) {
       const d = t - WALK0;
       r.anchor.z = A0.z - 0.85 * d; r.anchor.x = lerp(A0.x, 0.0, smooth(prog(t, WALK0, WALK0 + 3)));
-      r.anchor.y = groundY(r.anchor.z, t);
+      r.anchor.y = (groundY(r.anchor.z + 0.12, t) + groundY(r.anchor.z, t) + groundY(r.anchor.z - 0.12, t)) / 3;
       p = mix(p, breathe(walk(P5.walk, d * Math.PI / 0.55, 17, 1.2, 0.6), t, 0.8), smooth(prog(t, WALK0, WALK0 + 0.3)));
     }
     r.pose = p; r.g = 1.6 + 0.4 * beatPulse(t);
@@ -528,9 +573,11 @@ function wallShot(t) {
   const c = shotC(Math.min(t, T.WALL - 1.3));
   return { pos: c.pos.clone().lerp(end.pos, u), tgt: c.tgt.clone().lerp(end.tgt, u), fov: lerp(c.fov, end.fov, u) };
 }
-function shotE(t) {
-  const a = aAt(t).anchor, u = prog(t, T.CUT_E, T.END);
-  return { pos: V3(lerp(1.3, 0.9, u), a.y + lerp(1.9, 2.1, u), a.z + lerp(6.8, 5.6, u)), tgt: V3(-0.3, a.y + lerp(2.8, 3.1, u), a.z - 30), fov: 58 };
+function shotE(t) {                                                  // plano lateral: lo vemos caminar de perfil, la cámara orbita despacio
+  const a = aAt(t).anchor, u = smooth(prog(t, T.CUT_E, T.END));
+  let y = 0; for (let k = -4; k <= 4; k++) y += aAt(clamp(t + k * 0.12, 0, T.END)).anchor.y / 9;   // altura suavizada
+  const phi = lerp(78, 46, u) * Math.PI / 180, R = lerp(6.6, 5.4, u);
+  return { pos: V3(a.x + R * Math.sin(phi), y + lerp(1.7, 1.4, u), a.z + R * Math.cos(phi)), tgt: V3(a.x, y + 1.35, a.z - lerp(0.5, 0.9, u)), fov: 56 };
 }
 function camAt(t) {
   let c;
@@ -642,12 +689,18 @@ window.renderFrame = function (frame) {
     d.edgeMat.color.setRGB(lerp(0.66, 1.6, gold), lerp(0.82, 1.05, gold), lerp(1.0, 0.45, gold));
   }
   // ---- muro
+  const BH = WALL.h / WALL.rows * 0.985;
   for (const b of BLOCKS) {
     const dt = t - T.WALL - b.delay;
-    if (dt <= 0) { b.m.position.copy(b.p); b.m.rotation.set(0, 0, 0); continue; }
-    const p = b.p.clone().add(b.v.clone().multiplyScalar(dt)); p.y -= 4.9 * dt * dt * 0.6;
-    if (p.y < -6) p.y = -6;
-    b.m.position.copy(p); b.m.rotation.set(b.w.x * dt, b.w.y * dt, b.w.z * dt);
+    if (dt <= 0) { b.m.position.copy(b.p); b.m.rotation.set(0, 0, 0); b.m.scale.setScalar(1); b.m.visible = true; continue; }
+    // vuelo balístico y aterrizaje sobre el suelo (quedan como escombros, nunca atraviesan el piso)
+    const g = 4.9 * 0.6, y0 = b.p.y - BH / 2, tl = (b.v.y + Math.sqrt(b.v.y * b.v.y + 4 * g * y0)) / (2 * g), dd = Math.min(dt, tl);
+    const p = b.p.clone().add(b.v.clone().multiplyScalar(dd)); p.y -= g * dd * dd;
+    const land = smooth(prog(dt, tl, tl + 0.25));
+    if (dt >= tl) p.y = BH / 2;
+    const sc = 1 - smooth(prog(dt, tl + 0.05, tl + 0.8));                // al tocar el suelo se deshace en polvo dorado
+    b.m.visible = sc > 0.01; b.m.scale.setScalar(Math.max(sc, 0.01)); if (dt >= tl) p.y = BH / 2 * sc;
+    b.m.position.copy(p); b.m.rotation.set(b.w.x * dd * (1 - land), b.w.y * dd, b.w.z * dd * (1 - land));
   }
   wallMat.emissiveIntensity = t >= T.WALL ? 0.9 * Math.exp(-(t - T.WALL) / 1.5) + 0.25 : 0;
   // ---- luz y niebla

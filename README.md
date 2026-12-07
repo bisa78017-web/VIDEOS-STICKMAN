@@ -483,6 +483,8 @@ Video vertical de exactamente 22 s (`output/s2_e05_primer_domino_es.mp4`). Usa l
 - clamp de textos y de las etiquetas `DÍA 1` / `DÍA 7` / `DÍA 30` / `DÍA 100` / `AÑO 1` a 90/150/190/280 px;
 - degradado detrás del texto;
 - 13 fichas 3D reales (cada una 1.5× la anterior, de 12 cm a 15.6 m) con oclusión real sobre los actores; filo y vetas kintsugi doradas después del drop;
+- **cero clipping:** cada ficha cae con su ángulo de guion, pero queda limitada por una prueba de colisión 2D (SAT) contra la siguiente. El resultado es una cadena apoyada, sin fichas que se atraviesen. Los bloques del muro aterrizan sobre el suelo y se deshacen en polvo, sin hundirse;
+- **caminata de perfil:** en el plano final la cámara orbita de lado (78° → 46°) mientras él sube por la rampa de fichas caídas, con un anillo de montañas lejanas como fondo;
 - *rim-light* hielo en la escena fría del amanecer bloqueado;
 - micro-actuación: el espectador gris señala la ficha diminuta y niega riéndose, el stickman lo mira de reojo, se agacha y empuja con un solo dedo;
 - validación del audio en `audio.py` y sobre el MP4 en `qc.py`.
@@ -493,7 +495,7 @@ Video vertical de exactamente 22 s (`output/s2_e05_primer_domino_es.mp4`). Usa l
 | 4.5–6.325 s | Primer plano de `DÍA 1` con borde hielo. El stickman se agacha, las grietas doradas se encienden hasta la punta del dedo y a los 6.05 s empuja con un dedo | Silencio natural del track (5.81–6.30 s) con un CLIC nítido a los 6.05 s |
 | 6.325–14.44 s | Drop real: flash dorado, las vetas kintsugi recorren todas las fichas y la cámara acelera siguiendo la cascada. Hitos en los bombos: `DÍA 7` (7.135 s, chispas), `DÍA 30` (8.835 s, sacudida), `DÍA 100` (11.04 s, el suelo se enciende), `AÑO 1` (13.0 s) se inclina hacia el muro | Fichas progresivas en los bombos: tic → clac → THUM → BOOM |
 | 14.44–15.6 s | Impacto colosal: el muro se desmorona en bloques luminosos, amanecer ámbar cegador y polvo dorado | Derrumbe + golpe grave |
-| 15.6–22 s | Plano amplio sobre el camino de fichas caídas hacia el horizonte. El stickman camina sereno hacia el sol con *dolly* lento. Textos en el beat: `NO SUBESTIMES EL PRIMER DOMINÓ.` (16.095 s) y `UN DÍA DERROTA AL MURO ENTERO.` (20.835 s) | Música plena, pasos, brillo en cada texto |
+| 15.6–22 s | La cámara orbita de lado mientras el stickman camina de perfil, sereno, subiendo la rampa dorada de fichas caídas, con montañas al fondo y el amanecer ámbar. Textos en el beat: `NO SUBESTIMES EL PRIMER DOMINÓ.` (16.095 s) y `UN DÍA DERROTA AL MURO ENTERO.` (20.835 s) | Música plena, pasos, brillo en cada texto |
 
 Medido sobre el MP3:
 - el drop real cae en **6.325 s** (19.325 s del MP3), 75 ms después del 6.25 pedido. El flash y la primera ficha van exactamente ahí;
