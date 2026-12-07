@@ -1294,3 +1294,56 @@ node render.cjs --stills 1,14.8,17,19.2,28.5,35.5,41.4,50.8,56.8,65.5 --safe
 node render.cjs                       # -> output/s4_e02_nadie_paga_arriendo_es.mp4
 python3 qc.py                         # ffprobe + mezcla narrada + output/preview_s4_e02_es.jpg
 ```
+
+## 38. Temporada 4 · E03: EL PRECIO DEL PROMEDIO — formato narrado cinematográfico (español, 100 % original) (`s4_e03/`)
+
+Video vertical de exactamente 79.8 s (`output/s4_e03_precio_del_promedio_es.mp4`). Tercer episodio de la temporada 4: guion narrado (`voces_t4/s4_e03_voz.mp3`, 78.83 s), subtítulos editoriales sincronizados palabra a palabra y el estilo de siempre (stickman 2D de tinta kintsugi en escenas 3D, Noir Ámbar con contraste azul frío).
+
+Una oficina gris-azul en bucle: el reloj de pared corre de las 9 a las 5 una y otra vez, el panel `L M X J V` se tacha día a día y vuelve a empezar, y dos filas de siluetas teclean exactamente el mismo gesto. En 17.0 s un **freno seco de vinilo** congela todo (reloj, panel, siluetas y hasta el polvo en el aire), las luces frías bajan y la cámara hace un zoom rápido sobre él. En «Espera. Un momento.» levanta la cabeza, se levanta (la silla rueda hacia atrás) y mira la luz cálida que entra por el ventanal.
+
+Siguen tres partes:
+1. **Las visiones.** En un salón oscuro flotan frente a él tres marcos dorados: horizonte abierto, un reloj sin cadenas y dos siluetas abrazadas. Le iluminan la cara, y en «ayudar a los tuyos» alarga la mano hacia el tercero.
+2. **El sofá.** Contraste frío: tirado en el sofá con el celular, mientras los marcos se alejan arriba, inalcanzables.
+3. **El pasillo de las 10 puertas.** Es monumental y se cruza de perfil.
+   - La `#1` se entreabre y se le cierra en la cara con chispas frías; le nace la primera grieta.
+   - La `#2` se agrieta con luz fría y se rompe en piezas: tropieza, cae sobre una rodilla y se levanta. Las tres siluetas que empujaban con él se dan la vuelta y se rinden ahí.
+   - En «Pero el décimo…» llega a la `#10` con las grietas ya doradas y la abre de par en par: estalla la luz ámbar.
+
+Final: abajo, en la plaza fría, una multitud inmóvil mira una estrella dorada lejana. A la derecha, él sube de perfil la gran escalera de piedra con cantos de oro hacia el amanecer, peldaño a peldaño, sin nadie que aplauda. Termina con un dolly ascendente hasta `SIN NEGOCIAR` + `CON TUS METAS.`
+
+- **subtítulos:** 45 bloques de 3 a 6 palabras (palabra clave en oro ámbar), cuadrados con el arranque real de la voz. Las cifras van en letra («NÚMERO DOS»).
+- **entornos ricos con capas (regla 7):**
+  - oficina: moqueta, ventanal gris con lluvia sobre la ciudad, reloj de pared animado, panel `SEMANA L M X J V`, fluorescentes, mamparas, monitores con hojas de cálculo, teclados, tazas, papeles, sillas de oficina, archivadores, dispensador de agua y plantas;
+  - salón: marcos dorados con su propia luz, TV, lámpara con telaraña, persiana, alfombra, periódicos y reloj parado;
+  - pasillo: suelo pulido, alfombra central, muro con apliques fríos, portales de piedra con dintel y placa `#1`…`#10`, la `#10` dorada y de doble hoja, niebla baja y chispas;
+  - final: plaza baja con multitud en varias capas, terraza con pretil dorado, escalera de 22 peldaños con cantos de oro, zanca y faroles, rellano, estrella, sol con rayos, nubes y bruma.
+- **de perfil (regla 8):** todas las caminatas y la subida se ven de lado o a 3/4 (cámara a 17–28°); nadie camina de espaldas a la cámara.
+- **cero clipping (regla 9):**
+  - en la silla y en el sofá, los pies van al suelo con IK de pierna y las manos al teclado con IK de brazo;
+  - en la escalera, cada pisada cae en el centro de un peldaño real (IK de pierna) y la cadera se calcula para que ambos pies lleguen;
+  - las manos empujan la cara de cada puerta mientras esta gira;
+  - las siluetas que se rinden se quedan antes de la `#1` y se dibujan delante de él cuando están más cerca de la cámara;
+  - revisado con recortes a resolución completa (teclado y silla, sofá, rodilla en el suelo y pisadas en los peldaños).
+- **mezcla:** se valida en `audio.py` y sobre el MP4 en `qc.py`. El freno de vinilo se adelanta a 17.0 s (la voz dice «Espera» en 17.29 s) para que no la tape. La pista de música entra con un fade-in propio muy suave: se compensa a partir de ~4 s.
+
+| Tiempo | Imagen | Audio |
+|---|---|---|
+| 0–17.0 s | Oficina en bucle: reloj 9→5, `L M X J V` tachándose, filas de siluetas tecleando igual | «Lo más probable… gente cómoda siendo promedio». Teclado y tictac |
+| 17.0–23.6 s | Freno: todo se congela, zoom rápido; se levanta y mira la luz del ventanal | RECORD STOP (17.0 s), música cortada en seco hasta 18.5 s; «Espera. Un momento…» |
+| 23.6–33.2 s | Salón oscuro: aparecen los tres marcos dorados; alarga la mano | «Ah, quieres libertad… mirar atrás con orgullo». Brillos |
+| 33.2–44.3 s | Tirado en el sofá con el celular; los marcos se alejan arriba | «Entonces dime algo… esfuerzo ordinario» |
+| 44.3–49.6 s | Puerta `#1`: portazo y primera grieta; puerta `#2`: se rompe, cae de rodillas y se levanta; los demás se rinden | Chispas (46.4 s y 48.3 s), portazo y piezas que caen |
+| 49.6–53.6 s | Grietas doradas, abre la `#10`: estallido de luz ámbar y entra | Gran puerta con resonancia cálida (51.2 s); la música sube |
+| 53.6–57.6 s | Los que se rindieron, hundidos junto a la `#2` rota; al fondo, la luz | «Y jamás lo vas a saber si te bajas en el número dos» |
+| 57.6–79.8 s | Multitud abajo mirando la estrella; él sube la escalera dorada; dolly ascendente; `SIN NEGOCIAR` | Pasos de piedra 63.6–75.8 s; la música sube en la escalera y cierra con fade-out |
+
+Mezcla: MP4 −14.4 LUFS integrados, pico −1.4 dBFS; voz −14.5 LUFS; la voz queda ≥ 8.1 dB sobre la música en cada frase (tope por frase en el ducking); música bajo la voz −27.8..−25.5 dB, pausas −21.2..−19.9 dB, corte seco 17.0–18.5 s a −240 dB, último segundo −15.0 dB.
+
+```bash
+cd s4_e03
+npm install
+python3 audio.py                      # voz -14.5 LUFS, ducking, corte seco, SFX y subtítulos (falla si algo no cumple)
+node render.cjs --stills 2,9,17.2,19,27,30.5,37,46,48.6,52.4,58.5,64.5,79.5 --safe
+node render.cjs                       # -> output/s4_e03_precio_del_promedio_es.mp4
+python3 qc.py                         # ffprobe + mezcla narrada + output/preview_s4_e03_es.jpg
+```

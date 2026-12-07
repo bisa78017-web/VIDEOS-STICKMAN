@@ -1147,6 +1147,11 @@ def main():
     SW2 = 65.5                                                      # y en la escalera final
     rise = lambda a, b, f=0.6: np.clip((tt - a) / f, 0, 1) * np.clip((b - tt) / f, 0, 1)
     tgt = tgt + (M_SWELL - M_UNDER) * np.maximum(rise(SW1[0] - 0.2, SW1[1] + 0.4, 0.5), rise(SW2, DUR + 5, 1.5))
+    for a0, a1 in spans:                                            # la voz siempre >= 8 dB sobre la música en cada frase
+        j0, j1 = int(a0 * SR), int(a1 * SR)
+        vr = 10 * np.log10(np.mean(v[j0:j1] ** 2) + 1e-12)
+        i = (tt >= a0 - 0.25) & (tt < a1 + 0.1)
+        tgt[i] = np.minimum(tgt[i], vr - 8.2)
     pauses = []
     for (a0, a1), (b0, b1) in zip(spans[:-1], spans[1:]):
         if b0 - a1 >= 0.75:
@@ -1211,7 +1216,7 @@ def main():
     write_wav(os.path.join(BUILD, 'stem_musica.wav'), m)
     write_wav(os.path.join(BUILD, 'stem_sfx.wav'), np.stack([fx, fx], 1))
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', os.path.join(BUILD, 'audio_mix_raw.wav'), '-af',
-                    'alimiter=limit=0.82:attack=2:release=60:level=false', '-c:a', 'pcm_s16le', os.path.join(BUILD, 'audio_final.wav')], check=True)
+                    'alimiter=limit=0.70:attack=2:release=60:level=false', '-c:a', 'pcm_s16le', os.path.join(BUILD, 'audio_final.wav')], check=True)
     mix_lufs, mix_peak = measure(os.path.join(BUILD, 'audio_final.wav'))
 
     # ---- validación
