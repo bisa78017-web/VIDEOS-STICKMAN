@@ -476,3 +476,43 @@ node render.cjs --stills 0.8,5.3,8.2,12.5,17.2,20.5 --safe
 node render.cjs                       # -> output/s2_e04_puerta_del_aburrimiento_es.mp4
 python3 qc.py                         # ffprobe + RMS por segundo + output/preview_s2_e04_es.jpg
 ```
+
+## 20. Temporada 2 · E05: EL PRIMER DOMINÓ (español, 100 % original) (`s2_e05/`)
+
+Video vertical de exactamente 22 s (`output/s2_e05_primer_domino_es.mp4`). Usa las mismas 6 reglas T2:
+- clamp de textos y de las etiquetas `DÍA 1` / `DÍA 7` / `DÍA 30` / `DÍA 100` / `AÑO 1` a 90/150/190/280 px;
+- degradado detrás del texto;
+- 13 fichas 3D reales (cada una 1.5× la anterior, de 12 cm a 15.6 m) con oclusión real sobre los actores; filo y vetas kintsugi doradas después del drop;
+- *rim-light* hielo en la escena fría del amanecer bloqueado;
+- micro-actuación: el espectador gris señala la ficha diminuta y niega riéndose, el stickman lo mira de reojo, se agacha y empuja con un solo dedo;
+- validación del audio en `audio.py` y sobre el MP4 en `qc.py`.
+
+| Tiempo | Imagen | Audio (`05 - BEHEMOTH (Slowed & Reverbed)`, de 13.0 a 35.0 s) |
+|---|---|---|
+| 0–4.5 s | Escena fría y monumental: un muro oscuro de 20 m bloquea el amanecer. Fila ascendente de fichas, de `DÍA 1` (a los pies del stickman) a `AÑO 1`. Un espectador gris señala la ficha diminuta y se burla. Texto: `UN PASO PEQUEÑO PARECE INÚTIL.` | Lowpass 700 Hz + recorte calculado (−14.3 dB), alarma de las 6:00 que se apaga, pasos tranquilos |
+| 4.5–6.325 s | Primer plano de `DÍA 1` con borde hielo. El stickman se agacha, las grietas doradas se encienden hasta la punta del dedo y a los 6.05 s empuja con un dedo | Silencio natural del track (5.81–6.30 s) con un CLIC nítido a los 6.05 s |
+| 6.325–14.44 s | Drop real: flash dorado, las vetas kintsugi recorren todas las fichas y la cámara acelera siguiendo la cascada. Hitos en los bombos: `DÍA 7` (7.135 s, chispas), `DÍA 30` (8.835 s, sacudida), `DÍA 100` (11.04 s, el suelo se enciende), `AÑO 1` (13.0 s) se inclina hacia el muro | Fichas progresivas en los bombos: tic → clac → THUM → BOOM |
+| 14.44–15.6 s | Impacto colosal: el muro se desmorona en bloques luminosos, amanecer ámbar cegador y polvo dorado | Derrumbe + golpe grave |
+| 15.6–22 s | Plano amplio sobre el camino de fichas caídas hacia el horizonte. El stickman camina sereno hacia el sol con *dolly* lento. Textos en el beat: `NO SUBESTIMES EL PRIMER DOMINÓ.` (16.095 s) y `UN DÍA DERROTA AL MURO ENTERO.` (20.835 s) | Música plena, pasos, brillo en cada texto |
+
+Medido sobre el MP3:
+- el drop real cae en **6.325 s** (19.325 s del MP3), 75 ms después del 6.25 pedido. El flash y la primera ficha van exactamente ahí;
+- el silencio natural va de 5.81 a 6.30 s;
+- hay una respiración nativa en 20.08–20.82 s. Se respeta, queda fuera de la comprobación post-drop y el segundo texto entra justo al salir de ella.
+
+Mezcla (medida sobre el MP4):
+- intro 0–5.5 s en −26.9 dB (máx. por segundo −25.9);
+- silencio 5.85–6.31 s en −46.5 dB (5.75–6.00 s con el CLIC: −42.7 dB);
+- salto de +16.2 dB en el drop;
+- post-drop entre −10.8 y −12.3 dB RMS por segundo;
+- pico en −1.1 dBFS.
+- **Nota:** el track es muy brillante y con mucho grave, así que con el RMS de la regla 6 mide −9.0 LUFS y no los −11/−12 LUFS pedidos. Se priorizó la regla 6.
+
+```bash
+cd s2_e05
+npm install
+python3 audio.py                      # valida la regla 6 (falla si no se cumple)
+node render.cjs --stills 1.5,5.4,6.05,9.0,13.2,16.5,21.8 --safe
+node render.cjs                       # -> output/s2_e05_primer_domino_es.mp4
+python3 qc.py                         # ffprobe + RMS por segundo + output/preview_s2_e05_es.jpg
+```
