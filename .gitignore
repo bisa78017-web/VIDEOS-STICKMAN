@@ -104,6 +104,8 @@ output/*
 !output/s4_e03_precio_del_promedio_es.mp4
 !output/preview_s4_e02_es.jpg
 !output/preview_s4_e03_es.jpg
+!output/s4_e04_torpe_te_pasa_encima_es.mp4
+!output/preview_s4_e04_es.jpg
 
 # Temporales de build del piloto (frames, segmentos, audio intermedio)
 piloto_01/build/
@@ -141,6 +143,7 @@ s3_e10/build/
 s4_e01/build/
 s4_e02/build/
 s4_e03/build/
+s4_e04/build/
 *.mkv
 *.wav
 package-lock.json.bak
