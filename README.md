@@ -227,3 +227,25 @@ python3 audio.py
 node render.cjs --stills 0.6,5.9,6.6,12.5,19.6 --safe
 node render.cjs                       # -> output/piloto_08_lampara_oscuridad_es.mp4
 ```
+
+## 12. Piloto 09: SOLTAR EL PESO (español) (`piloto_09/`)
+
+Video vertical de exactamente 22 s (`output/piloto_09_soltar_peso_es.mp4`). De la referencia (`05 - 2.5M - Talent Motivation Obsession`) solo se toma el escenario: barras horizontales sobre el abismo, con peldaños vistos de punta y haces de luz desde arriba. No hay etiquetas TALENT/MOTIVATION/OBSESSION ni brazo rojo.
+
+| Tiempo | Imagen | Audio (`03 - DOOMTEKK (Slowed)`, de 2.25 a 24.25 s) |
+|---|---|---|
+| 0–5.2 s | Plano lateral con focos fríos azul gris. Avanza mano a mano arrastrando 3 cadenas gruesas atadas a los tobillos, con bloques de hierro grabados `PASADO`, `CULPA` y `MIEDO`. En 4.0 s el peso lo vence: se le suelta una mano y queda colgando de un brazo. Texto: `NO TE FALTA FUERZA.` | Lowpass de 750 Hz. Viento grave, eslabones, metal que cruje, manos sobre las barras y resbalón |
+| 5.2–8.16 s | Plano cercano: cuelga temblando y mira las cadenas. Las grietas doradas se encienden en pecho y brazos. Sube la rodilla y agarra el primer eslabón | Respiro natural del track (mínimo en 7.87 s), brillo creciente y clink del agarre |
+| 8.16 / 8.775 / 9.42 s | Los 3 golpes fuertes del beat: patada, destello dorado y temblor. Revientan `PASADO`, luego `CULPA` y por último `MIEDO` (con explosión de chispas). Cadenas y bloques caen al vacío | El filtro se abre en el ataque del primer golpe (8.07 s). 3 roturas metálicas secas y eslabones que se pierden en el abismo |
+| 10.065–17.78 s | 4.º golpe (pico): los haces pasan de azul a ámbar y aparece polvo luminoso. Ya ligero, cruza 2 peldaños por cada beat con estela dorada y cámara en travelling lateral | Agarres metálicos y swooshes en el beat |
+| 17.78–22 s | Salto final y aterrizaje en la plataforma ámbar. Mira atrás al abismo y camina hacia la luz. Textos en el beat: `TE SOBRA PESO` / `QUE YA NO ES TUYO.` | Aterrizaje y pasos |
+
+Los golpes se miden sobre el MP3 (palmadas > 2 kHz) y la imagen se sincroniza con esos tiempos reales. Respecto a los tiempos aproximados pedidos (7.75 / 8.00 / 8.75 / 9.25 / 10.00 s), el respiro cae en 7.87 s y los golpes en 8.16, 8.775, 9.42 y 10.065 s. Las cadenas son una simulación verlet determinista: cada cuadro se recalcula desde t=0, así que los 3 workers del render dan el mismo resultado. Mezcla: ganancia lineal de -8.3 dB, -12.6 LUFS integrado y pico de -3.5 dBFS.
+
+```bash
+cd piloto_09
+npm install
+python3 audio.py
+node render.cjs --stills 2.4,7.8,8.3,9.0,12,21 --safe
+node render.cjs                       # -> output/piloto_09_soltar_peso_es.mp4
+```
