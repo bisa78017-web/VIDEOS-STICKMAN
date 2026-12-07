@@ -1,0 +1,13 @@
+{
+  "name": "piloto-08-lampara-oscuridad-es",
+  "private": true,
+  "description": "Piloto 02 (ES): stickman 2D de tinta (12 fps) + estadio 3D Three.js (30 fps), edit con drop real y beat-sync",
+  "scripts": {
+    "audio": "python3 audio.py",
+    "render": "node render.cjs",
+    "build": "python3 audio.py && node render.cjs"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  }
+}

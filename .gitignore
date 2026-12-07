@@ -47,6 +47,8 @@ output/*
 !output/preview_piloto_06_es.jpg
 !output/piloto_07_enemigo_cuerda_es.mp4
 !output/preview_piloto_07_es.jpg
+!output/piloto_08_lampara_oscuridad_es.mp4
+!output/preview_piloto_08_es.jpg
 
 # Temporales de build del piloto (frames, segmentos, audio intermedio)
 piloto_01/build/
@@ -56,6 +58,7 @@ piloto_04/build/
 piloto_05/build/
 piloto_06/build/
 piloto_07/build/
+piloto_08/build/
 *.mkv
 *.wav
 package-lock.json.bak

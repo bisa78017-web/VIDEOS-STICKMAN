@@ -206,3 +206,24 @@ python3 audio.py
 node render.cjs --stills 3.3,6.9,7.35,11.1,13,18.4 --safe
 node render.cjs                       # -> output/piloto_07_enemigo_cuerda_es.mp4
 ```
+
+## 11. Piloto 08: LA LÁMPARA EN LA OSCURIDAD (español) (`piloto_08/`)
+
+Video vertical de exactamente 22 s (`output/piloto_08_lampara_oscuridad_es.mp4`). De la referencia (`01 - 5.4M - Orgueil carburant`) solo se toman el escritorio nocturno con lámpara cálida y el reloj de pared. No hay escuela, exámenes, ecuaciones ni etiquetas.
+
+| Tiempo | Imagen | Audio (`05 - BEHEMOTH (Slowed & Reverbed)`, de 13.0 a 35.0 s) |
+|---|---|---|
+| 0–4.5 s | Mesa fría bajo una lámpara azul. Deja un boceto y 3 siluetas se ríen, niegan con la cabeza y vuelven a sus móviles azules. Él recoge la hoja, la arruga, se le encienden grietas débiles y se va. Texto: `SE RÍEN CUANDO APENAS EMPIEZAS.` | Lowpass de 750 Hz. Murmullos, risas lejanas, papel que se apoya y se arruga |
+| 4.5–6.32 s | Cuarto a oscuras: escritorio, lámpara apagada, ventana nocturna. Se sienta y su mano busca el interruptor del cable. CLIC en 6.05 s | Silencio nativo del track (5.81–6.32 s). Solo suena el clic seco |
+| 6.32–16 s | DROP: estallido ámbar de la lámpara, polvo 3D y órbita lenta de cámara. En cada kick la ventana alterna noches de luna, lluvia y amaneceres dorados, y el reloj gira. El boceto se multiplica en planos, piezas y prototipos que se juntan en una escultura geométrica dorada. Sus grietas se intensifican | Filtro abierto. Cortes de luz y micro-zoom en los kicks fuertes, garabatos de lápiz y destellos |
+| 16–22 s | La misma mesa fría con los 3 en sus móviles. Él cruza brillando, sereno, hacia una puerta bañada en luz dorada. Ellos bajan los móviles y lo miran irse. Textos en el beat: `NO DISCUTAS EN LA MESA.` / `TRABAJA EN LA OSCURIDAD.` | Pasos y cierre en la puerta |
+
+El golpe real del drop en el MP3 está en 19.32 s (6.32 s del video), unos 70 ms después del 6.25 s pedido. Todo el corte visual se sincroniza con ese golpe real. Mezcla: ganancia lineal de -9.4 dB, -12.5 LUFS integrado y pico de -4.9 dBFS.
+
+```bash
+cd piloto_08
+npm install
+python3 audio.py
+node render.cjs --stills 0.6,5.9,6.6,12.5,19.6 --safe
+node render.cjs                       # -> output/piloto_08_lampara_oscuridad_es.mp4
+```
