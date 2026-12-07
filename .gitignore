@@ -98,6 +98,8 @@ output/*
 !output/preview_s3_e09_es.jpg
 !output/s3_e10_ultimo_vagon_es.mp4
 !output/preview_s3_e10_es.jpg
+!output/s4_e01_espejo_no_miente_es.mp4
+!output/preview_s4_e01_es.jpg
 
 # Temporales de build del piloto (frames, segmentos, audio intermedio)
 piloto_01/build/
@@ -132,6 +134,7 @@ s3_e07/build/
 s3_e08/build/
 s3_e09/build/
 s3_e10/build/
+s4_e01/build/
 *.mkv
 *.wav
 package-lock.json.bak

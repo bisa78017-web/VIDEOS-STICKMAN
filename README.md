@@ -1198,3 +1198,45 @@ node render.cjs --stills 0.5,2.4,5.8,6.9,8.3,9.0,10.3,13.5,16.3,20.5 --safe
 node render.cjs                       # -> output/s3_e10_ultimo_vagon_es.mp4
 python3 qc.py                         # ffprobe + RMS por segundo + output/preview_s3_e10_es.jpg
 ```
+
+
+## 36. Temporada 4 · E01: EL ESPEJO NO MIENTE — formato narrado cinematográfico (español, 100 % original) (`s4_e01/`)
+
+Video vertical de exactamente 65.8 s (`output/s4_e01_espejo_no_miente_es.mp4`). Arranca la temporada 4: guion narrado (`voces_t4/s4_e01_voz.mp3`), subtítulos editoriales sincronizados palabra a palabra y el estilo de siempre (stickman 2D de tinta kintsugi en escenas 3D, Noir Ámbar con contraste azul frío).
+
+Un stickman sentado en el borde de la cama, de noche, se dice sus excusas (`CANSADO`, `NO ES EL MOMENTO`, `EL LUNES`). Camina de perfil hasta un espejo de pie y, dentro del reflejo, duda entre una cuesta luminosa y un sofá con la luz del celular: se deja caer. Grietas oscuras recorren el vidrio y su pecho. En «Escúchame bien» el oro kintsugi se enciende; en «Todo eso se puede romper» rompe el espejo de un golpe. El calendario se deshace en polvo de oro que forma en sus manos el bloque `DÍA 1`, lo coloca en el suelo y, en «Levántate», cruza el umbral hacia un amanecer ámbar gigante. Cierre: `DÍA 1` + `HOY EMPIEZA TU DÍA UNO.`
+
+- **subtítulos:** `voz_palabras.json` guarda la transcripción de la voz con el tiempo de cada palabra; `audio.py` arma 41 bloques de 3 a 6 palabras (palabra clave en oro ámbar) y comprueba que cubren todas las palabras en orden. Van en la franja inferior segura (`bottom >= 300 px`) sobre un degradado oscuro, con tildes, `¿` y `Ñ`;
+- **entornos ricos con capas (regla 7):**
+  - dormitorio: ventana con lluvia animada sobre una ciudad nocturna, cortinas, cama con manta y almohada, mesita con lámpara fría, estantería con libros, alfombra, reloj de pared con segundero, calendario viejo, espejo monolítico con marco 3D;
+  - bifurcación dentro del reflejo: suelo rocoso, cuesta empinada con rocas y luz fría en la cima, escarpes, cartel de dos flechas, sofá con brazos y cojín, mesita y celular que se enciende;
+  - terraza al amanecer: losas de piedra, balaustrada con farolas, macetas, ciudad y montañas, nubes, bruma cálida, sol con rayos y motas de oro;
+- **de perfil (regla 8):** las dos caminatas (al espejo y hacia el umbral) y la del reflejo hacia el sofá se ven de lado, con la cámara a 3°–20° del frente; el dolly final acompaña de perfil y el sol queda en la dirección de la marcha;
+- **cero clipping (regla 9):**
+  - sentado en la cama y en el sofá, el plano del personaje se adelanta hacia la cámara (`pull` 0.62 y 0.85 m) y los pies apoyan en el suelo;
+  - el golpe llega al cristal con IK (el reflejo devuelve el golpe en el mismo punto);
+  - los fragmentos 3D caen con gravedad y quedan planos sobre el suelo, y se deshacen en polvo antes de que aparezca el bloque;
+  - el bloque va detrás del plano de las manos y se apoya exactamente en el suelo (50.5 s);
+  - las siluetas de amigos y familia van por un carril trasero, sin cruzarse con él;
+- validación de la mezcla en `audio.py` y sobre el MP4 en `qc.py`.
+
+| Tiempo | Imagen | Audio |
+|---|---|---|
+| 0–11.7 s | Sentado en el borde de la cama, encogido y respirando; mira la lluvia, niega con la cabeza; cada excusa aparece como etiqueta fría flotante junto a un gesto | «Dime la verdad… que el lunes empiezas en serio». Tictac nocturno y lluvia |
+| 11.7–19.7 s | Se levanta y camina de perfil al espejo; siluetas frías de amigos y familia aparecen y se desvanecen. Cara a cara con su reflejo, con las etiquetas alrededor; la cámara entra en el cristal | «Le mientes a tus amigos… cada noche en el espejo». Pasos, zumbido frío del espejo (15 s) |
+| 19.7–30.5 s | Dentro del reflejo: bifurcación azul. Mira la cuesta luminosa, el celular se enciende en el sofá (24 s), duda, da medio paso hacia la cuesta… y se deja caer en el sofá (29.1 s) | «Cada vez que algo se pone difícil… eliges rendirte». Clic del celular, sub-bass (29.2 s) |
+| 30.5–40.4 s | De vuelta al espejo: grietas oscuras recorren el vidrio y su pecho, se lleva la mano al pecho y baja la mirada | «Y sabes perfectamente lo que duele eso… tu propia palabra» |
+| 40.5–44.5 s | EL QUIEBRE: levanta la cabeza, el oro se enciende, carga el puño y golpea el espejo en 42.0 s: estallido 3D de vidrio con destello dorado, las etiquetas se rompen y la puerta se disuelve en luz ámbar | «Escúchame bien. Todo eso se puede romper hoy mismo». Golpe + estallido de cristal (42.0 s) |
+| 44.5–53.8 s | El calendario se deshace en oro, el polvo viaja a sus manos y forma el bloque `DÍA 1`; se arrodilla y lo coloca en el suelo (50.5 s), lo mira y sonríe | «No necesitas un año nuevo… aunque sea pequeña». Polvo dorado, golpe de piedra y oro (50.5 s) |
+| 53.8–65.8 s | «Levántate»: se pone erguido y camina de perfil por el umbral hacia el amanecer gigante (dolly continuo). Cierre `DÍA 1` + `HOY EMPIEZA TU DÍA UNO.` | «Levántate… si hoy empieza tu día uno». Pasos y brisa cálida (57–65 s); la música sube a −16 dB al final y se apaga |
+
+Mezcla: voz −14.5 LUFS (compresión 3:1, paso-alto 80 Hz); música −26.3..−27.2 dB bajo la voz, −20.0..−22.1 dB en pausas, −16.1 dB en el último segundo; la voz queda 7.8..10.4 dB por encima de la música; MP4 −14.3 LUFS integrados, pico −0.8 dBFS. Los tiempos de Whisper se ajustan al arranque real de la voz (energía): «Levántate» llega en 53.81 s y «Sígueme» en 61.54 s.
+
+```bash
+cd s4_e01
+npm install
+python3 audio.py                      # voz -14.5 LUFS, ducking, SFX y subtítulos (falla si algo no cumple)
+node render.cjs --stills 1,13,17,21,29.6,38,42.2,50.8,58,65.5 --safe
+node render.cjs                       # -> output/s4_e01_espejo_no_miente_es.mp4
+python3 qc.py                         # ffprobe + mezcla narrada + output/preview_s4_e01_es.jpg
+```
