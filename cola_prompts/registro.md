@@ -8,3 +8,4 @@
 | 2026-12-07 02:50 | 10_yo_del_futuro.md | OK: output/piloto_10_yo_del_futuro_es.mp4 (23 s, 1080x1920, -12.5 LUFS, drop real 9.60 s) | 7e5fc3a |
 | 2026-12-07 03:38 | 11_tormenta_remo.md | OK: output/piloto_11_tormenta_remo_es.mp4 (21.0 s, 1080x1920, -12.6 LUFS, drop real 9.40 s, golpe 16.90 s) | a9ecf31 |
 | 2026-12-07 04:31 | 12_s2_e01_raices_vs_aplausos.md | OK: output/s2_e01_raices_vs_aplausos_es.mp4 (22 s, 1080x1920, -11.5 LUFS post-drop, intro -22.4 dB, salto +12.6 dB; drop real 8.105 s, POP 7.75 s) + preview_s2_e01_es.jpg | 70394e2 |
+| 2026-12-07 04:44 | 13_s2_e02_jaula_de_oro.md | OK: output/s2_e02_jaula_de_oro_es.mp4 (22 s, 1080x1920, -11.3 LUFS post-drop, intro -25.1 dB, salto +14.1 dB; drop/CLANG real 6.985 s) + preview_s2_e02_es.jpg | 60656da |
