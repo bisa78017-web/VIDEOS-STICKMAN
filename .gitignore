@@ -106,6 +106,8 @@ output/*
 !output/preview_s4_e03_es.jpg
 !output/s4_e04_torpe_te_pasa_encima_es.mp4
 !output/preview_s4_e04_es.jpg
+!output/s4_e05_historias_no_son_rectas_es.mp4
+!output/preview_s4_e05_es.jpg
 
 # Temporales de build del piloto (frames, segmentos, audio intermedio)
 piloto_01/build/
@@ -144,6 +146,7 @@ s4_e01/build/
 s4_e02/build/
 s4_e03/build/
 s4_e04/build/
+s4_e05/build/
 *.mkv
 *.wav
 package-lock.json.bak
