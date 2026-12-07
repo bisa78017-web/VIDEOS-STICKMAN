@@ -1240,3 +1240,57 @@ node render.cjs --stills 1,13,17,21,29.6,38,42.2,50.8,58,65.5 --safe
 node render.cjs                       # -> output/s4_e01_espejo_no_miente_es.mp4
 python3 qc.py                         # ffprobe + mezcla narrada + output/preview_s4_e01_es.jpg
 ```
+
+## 37. Temporada 4 · E02: NADIE PAGA TU ARRIENDO — formato narrado cinematográfico (español, 100 % original) (`s4_e02/`)
+
+Video vertical de exactamente 65.8 s (`output/s4_e02_nadie_paga_arriendo_es.mp4`). Segundo episodio de la temporada 4: guion narrado (`voces_t4/s4_e02_voz.mp3`), subtítulos editoriales sincronizados palabra a palabra y el estilo de siempre (stickman 2D de tinta kintsugi en escenas 3D, Noir Ámbar con contraste azul frío).
+
+En una sala de reuniones azul, siluetas frías opinan alrededor de una mesa larga (burbujas `PERMISO`, `APLAUSOS`). En «No porque los odies» se van de perfil por los lados y lo dejan solo bajo un foco. Siguen tres planos rápidos:
+1. la factura luminosa `ARRIENDO` cae frente a él;
+2. carga solo el bloque `DEUDAS` sobre el hombro;
+3. a las `05:00` (24 h) sólo él apaga la alarma y se levanta de la cama.
+
+Todos opinan: «SÉ REALISTA», «NO FUNCIONA», «BUSCA ALGO SEGURO» llegan desde los lados. Después aparecen:
+- el crítico, inmóvil en un sofá azul polvoriento bajo el cartel `10 AÑOS IGUAL` (junto a una caja `PROYECTO` sin abrir);
+- una silueta hundida hasta los hombros en agua oscura, que le da indicaciones mientras él observa firme desde el muelle.
+
+En «Apaga el ruido» apaga el celular: **POWER OFF** con destello dorado, las opiniones se apagan y caen, y se encienden sus grietas kintsugi. Al amanecer construye solo un puente dorado (un bloque por golpe). En «Los que de verdad valen la pena» dos siluetas cálidas quedan a su lado, mientras la multitud mira desde la sombra. Termina con un dolly-out continuo hasta `SIN PERMISO` + `CONSTRÚYELO SOLO.`
+
+- **subtítulos:** `voz_palabras.json` guarda la transcripción con el tiempo de cada palabra. `audio.py` cuadra cada frase con el arranque real de la voz, arma 42 bloques de 3 a 6 palabras (palabra clave en oro ámbar) y comprueba que cubren todas las palabras en orden. Las cifras se escriben en letra: «CINCO», «DIEZ AÑOS».
+- **entornos ricos con capas (regla 7):**
+  - sala de reuniones: ventanales con persianas sobre la ciudad, pizarra con `MI PLAN` tachado, lámparas colgantes, foco con cono de luz, portátiles, vasos, sillas y plantas;
+  - dormitorio de la lluvia: despertador digital `05:00`;
+  - sala del crítico: sofá con polvo, telaraña en la lámpara, TV que parpadea, persiana cerrada, reloj parado y periódicos viejos;
+  - muelle nocturno: tablones, pilotes y farol frío, olas animadas, ondas alrededor de la silueta, reflejo de luna, estrellas y orilla lejana;
+  - amanecer: meseta de piedra, cañón con bruma, puente dorado con barandilla y pilares, montañas, nubes y sol con rayos;
+- **de perfil (regla 8):** todas las caminatas se ven de lado, con la cámara frontal o a ~20° (siluetas que se van, bloque `DEUDAS`, dormitorio, muelle y puente);
+- **cero clipping (regla 9):**
+  - la mesa lleva faldón y las siluetas están detrás de su borde;
+  - sentados en cama y sofá, el plano se adelanta hacia la cámara (`pull` 0.62 y 0.85 m);
+  - el bloque `DEUDAS` va detrás del plano del personaje y lo sujetan sus manos (IK);
+  - el agua opaca corta a la silueta en la superficie;
+  - cada bloque del puente encaja antes de que él lo pise.
+- **mezcla:** se valida en `audio.py` y sobre el MP4 en `qc.py`.
+
+| Tiempo | Imagen | Audio |
+|---|---|---|
+| 0–8.8 s | Mesa larga azul: siluetas gesticulando, él encogido en el centro; burbujas `PERMISO` y `APLAUSOS` | «Deja de escuchar a tus amigos… aplauda tus planes». Murmullo lejano |
+| 8.8–14.0 s | Las siluetas se van de perfil por los lados; se queda solo bajo el foco y mira la luz | «No porque los odies… vivir tu vida por ti» |
+| 14.0–18.3 s | La factura `ARRIENDO` cae frente a él (14.3 s); carga solo el bloque `DEUDAS` | Factura sobre la mesa, pasos pesados |
+| 18.3–23.0 s | Dormitorio a las `05:00`: alarma, la apaga, se frota la cara, se levanta y camina de perfil | Alarma suave (18.4 s) |
+| 23.0–29.5 s | Burbujas frías llegan desde los lados; se cubre | «Pero todos, absolutamente todos…». Pops de burbujas |
+| 29.5–40.9 s | El crítico del sofá polvoriento señala; `PROYECTO` sin abrir; `10 AÑOS IGUAL` se ilumina | «Mira bien quién te aconseja… lleva diez años en el mismo lugar» |
+| 40.9–44.5 s | Muelle nocturno: la silueta que se ahoga le da indicaciones; él firme | «No aprendas a nadar…». Chapoteo (41.3 s) |
+| 44.5–52.0 s | Las opiniones giran alrededor; apaga el celular → POWER OFF, burbujas al suelo, oro kintsugi | «No creyeron en ti… Apaga el ruido». Clic eléctrico (50.55 s) |
+| 52.0–65.8 s | Amanecer: construye solo el puente dorado; dos leales a su lado; la multitud mira; «Sígueme» y dolly-out | Golpes dorados 52–59 s; la música sube a −16 dB al final |
+
+Mezcla: voz −14.5 LUFS (compresión 3:1, paso-alto 80 Hz); música (tramo 12.0–77.8 s) −26.3..−26.9 dB bajo la voz, −20.2..−21.4 dB en las pausas, −16.6 dB en el último segundo y fade-out final; la voz queda 7.8..10.2 dB por encima de la música; SFX −18..−21 dB; MP4 −14.0 LUFS integrados, pico −0.6 dBFS.
+
+```bash
+cd s4_e02
+npm install
+python3 audio.py                      # voz -14.5 LUFS, ducking, SFX y subtítulos (falla si algo no cumple)
+node render.cjs --stills 1,14.8,17,19.2,28.5,35.5,41.4,50.8,56.8,65.5 --safe
+node render.cjs                       # -> output/s4_e02_nadie_paga_arriendo_es.mp4
+python3 qc.py                         # ffprobe + mezcla narrada + output/preview_s4_e02_es.jpg
+```
