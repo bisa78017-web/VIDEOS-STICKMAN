@@ -299,3 +299,31 @@ python3 audio.py
 node render.cjs --stills 3,6.6,8.5,9.6,13,19 --safe
 node render.cjs                       # -> output/piloto_11_tormenta_remo_es.mp4
 ```
+
+## 15. Piloto 12: EL RELOJ DE ARENA (español, 100 % original) (`piloto_12/`)
+
+Video vertical de exactamente 22 s (`output/piloto_12_reloj_arena_es.mp4`). Es el primer piloto que no parte de ningún video de `videos virales/`: historia, escenario y composición son propios, con la firma de la serie (Noir Ámbar, grietas kintsugi, stickman de tinta a 12 fps sobre 3D a 30 fps).
+
+| Tiempo | Imagen | Audio (`01 - Mockingbird (Slowed Edit)`, de 0.0 a 22.0 s) |
+|---|---|---|
+| 0–5.0 s | Sala 3D oscura con un reloj de arena gigante de cristal lleno de arena dorada brillante. En primer plano, él encorvado frente a una pantalla vertical flotante de luz azul fría. En cada *swipe* (1.5, 2.8 y 4.0 s) salen corazones y estrellas azules que se apagan en 0.5 s, y el chorro del reloj se acelera y vacía el bulbo superior. Texto: `NO ESTÁS PERDIENDO DINERO.` | Intro íntimo (≈ −32 dB), arena cayendo, *swipes* suaves y pulsos digitales fríos al apagarse los likes |
+| 5.0–6.0 s | Levanta la cabeza hacia el reloj: arriba ya casi no queda nada, solo un hilo de oro | Arena fina |
+| 6.0–7.985 s | Primer plano frente a la pantalla. Sus grietas se encienden en pecho y brazos y aprieta el puño. Golpe seco real en 7.70 s: el puñetazo raja la pantalla | Latidos, inspiración y cristal que se raja en 7.70 s |
+| 7.985–9.0 s | Drop real (7.985 s): la pantalla estalla en fragmentos azules que se vuelven oro, se disuelve el bulbo inferior y la sala se baña en ámbar. Venas de oro kintsugi se abren por el suelo. Corre al reloj | Estallido de cristal, golpe grave, brillo y pasos |
+| 9.0–13.8 s | No intenta detener la arena: mete las manos bajo el chorro. Atrapa un puñado cada 2 pulsos (9.34, 10.11, 10.88, 11.65, 12.41 y 13.18 s) y, en el pulso siguiente, ese puñado vuela y se solidifica en oro. Así se levantan tres bloques en escalera, el arco del puente, su tablero con tirantes de luz y un gran arco-portal | Arena que se derrama y un golpe con campana en cada pieza |
+| 13.8–22 s | Tras el micro-respiro (13.81–14.14 s), *zoom-out* lento desde 14.14 s. Cae el último grano y el bulbo superior queda vacío, pero no hay arena perdida: el suelo entero brilla con venas de oro, junto a la obra construida, bajo un amanecer ámbar abierto. Él, erguido y en paz. Textos en el beat: `NO PUEDES DETENER EL TIEMPO.` (14.34 s) / `PERO SÍ ELEGIR` + `EN QUÉ SE CONVIERTE.` (17.41 s) | Ola cálida, brillo y el tic del último grano |
+
+Los tiempos se midieron sobre el MP3:
+- El golpe seco previo cae en 7.70 s y el drop real en 7.985 s, dentro de la ventana pedida de 7.5–8.0 s. El puñetazo va en 7.70 s y el estallido en 7.985 s.
+- El micro-respiro va de 13.81 a 14.14 s, con el golpe en 14.14 s.
+- El pulso es de 0.3845 s.
+
+Mezcla: el track ya llega a −9.9 LUFS. Para que el conjunto quede en −12.5 LUFS hace falta una ganancia lineal única de −2.7 dB, en lugar de los +3 dB del guion. Es una ganancia sin compresión, así que el salto intro → drop se mantiene: ≈ +19 dB de media y más de +30 dB entre el valle de 7.68 s y el golpe de 8.0 s. Pico final de −1.1 dBFS.
+
+```bash
+cd piloto_12
+npm install
+python3 audio.py
+node render.cjs --stills 1.6,5.6,7.8,8.1,12,19 --safe
+node render.cjs                       # -> output/piloto_12_reloj_arena_es.mp4
+```
