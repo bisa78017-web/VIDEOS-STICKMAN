@@ -53,6 +53,8 @@ output/*
 !output/preview_piloto_09_es.jpg
 !output/piloto_10_yo_del_futuro_es.mp4
 !output/preview_piloto_10_es.jpg
+!output/piloto_11_tormenta_remo_es.mp4
+!output/preview_piloto_11_es.jpg
 
 # Temporales de build del piloto (frames, segmentos, audio intermedio)
 piloto_01/build/
@@ -65,6 +67,7 @@ piloto_07/build/
 piloto_08/build/
 piloto_09/build/
 piloto_10/build/
+piloto_11/build/
 *.mkv
 *.wav
 package-lock.json.bak

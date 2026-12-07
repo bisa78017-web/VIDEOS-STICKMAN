@@ -272,3 +272,30 @@ python3 audio.py
 node render.cjs --stills 2.6,8.1,9.8,12.5,19 --safe
 node render.cjs                       # -> output/piloto_10_yo_del_futuro_es.mp4
 ```
+
+## 14. Piloto 11: LA TORMENTA Y EL REMO (español) (`piloto_11/`)
+
+Video vertical de exactamente 21 s (`output/piloto_11_tormenta_remo_es.mp4`). De la referencia (`rise.of.within/03 - 616K - One picked up an oar`) solo se toma la estética: bote de madera sobre olas oscuras bajo un foco volumétrico. No hay pantalla dividida, ni pareja, ni casa.
+
+| Tiempo | Imagen | Audio (`02 - Dark Discipline Beat`, de 0.0 a 21.0 s) |
+|---|---|---|
+| 0–4.8 s | Océano nocturno 3D con lluvia fría y un foco volumétrico sobre el bote. Él rema solo. Al fondo pasa rápido una lancha blanca con neón azul, llena de siluetas grises mirando el móvil, y gira para alejarse de las nubes negras. Delante se levanta la ola gigante. Texto: `TODOS BUSCAN UN MAR EN CALMA.` | Lluvia fuerte, mar picado, madera que cruje y chapoteo de cada remada |
+| 4.8–7.0 s | La ola golpea (5.0 s) y levanta el bote unos 45°. Rema desesperado y el remo se parte en 6.5 s: la pala sale volando | Golpe de ola y crujido seco de madera astillada en 6.5 s |
+| 7.0–8.95 s | Primer plano con el horizonte inclinado: cae sobre las tablas mojadas y mira las dos mitades. Sus grietas se encienden en el pecho y los brazos. Junta las piezas y las suelda con una línea de oro kintsugi entre chispas, y hunde el remo en el agua | Golpe contra la madera, respiración, brillo que sube y siseo dorado de la soldadura |
+| 8.95–10.2 s | Drop real (9.40 s): destello dorado y sacudida. El bote rompe de frente la cresta de la ola en espuma dorada, con una explosión de chispas | Golpe de agua y brillo |
+| 10.2–16.9 s | Cada remada cae en el beat (cada 2 pulsos de 0.4685 s) y deja ondas concéntricas doradas sobre el agua negra. Las nubes se abren y la luz pasa de azul frío a ámbar, con el sol reflejado en el mar | Chapoteos y campanitas suaves en cada remada |
+| 16.9–21 s | Tras el micro-respiro del track (16.47–16.90 s), plano general elevado que sube despacio. Atrás, en la niebla azul fría, la lancha parada y apagada, que nunca cruzó la tormenta. Delante, el bote avanza sereno sobre agua dorada hacia el amanecer. Textos en el beat: `EL MAR NUNCA SE CALMÓ.` (16.9 s) / `TÚ APRENDISTE A NAVEGARLO.` (18.78 s) | Ola de calidez, chapoteos suaves y fade-out entre 20.5 y 21.0 s |
+
+Los tiempos se midieron sobre el MP3. El drop real está en 9.40 s (se pidió entre 9.0 y 9.5 s) y el golpe tras el micro-respiro, en 16.90 s. Toda la imagen va con los golpes reales.
+
+El mar es un shader propio con la altura calculada igual en GLSL y en JS, para que el bote flote sobre la misma ola que se ve. El stickman y el remo se dibujan en lienzos 2D montados como planos dentro y fuera del casco, así que la borda los tapa de forma natural.
+
+Mezcla: ganancia lineal única de +1.7 dB, sin compresión, así que el salto de dinámica del drop se mantiene. Resultado: -12.5 LUFS integrado y pico de -1.2 dBFS.
+
+```bash
+cd piloto_11
+npm install
+python3 audio.py
+node render.cjs --stills 3,6.6,8.5,9.6,13,19 --safe
+node render.cjs                       # -> output/piloto_11_tormenta_remo_es.mp4
+```
