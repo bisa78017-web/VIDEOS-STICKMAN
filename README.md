@@ -402,3 +402,42 @@ node render.cjs --stills 0.8,6.3,7.4,12.9,18.5 --safe
 node render.cjs                       # -> output/s2_e02_jaula_de_oro_es.mp4
 python3 qc.py                         # ffprobe + RMS por segundo + output/preview_s2_e02_es.jpg
 ```
+
+## 18. Temporada 2 · E03: EL ESPEJO QUE MIENTE (español, 100 % original) (`s2_e03/`)
+
+Video vertical de exactamente 22 s (`output/s2_e03_espejo_que_deforma_es.mp4`). Usa las mismas 6 reglas T2:
+- clamp de textos a 90/150/190/280 px;
+- degradado detrás del texto;
+- stickmen en planos 3D con oclusión real: los cristales que caen delante lo tapan y los de atrás quedan detrás;
+- *rim-light* hielo en el cuarto frío y oro después del golpe;
+- micro-actuación;
+- validación del audio en `audio.py` y sobre el MP4 en `qc.py`.
+
+| Tiempo | Imagen | Audio (`01 - Mockingbird (Slowed Edit) [Ref 1]`, de 0.0 a 22.0 s) |
+|---|---|---|
+| 0–5.2 s | Cuarto frío azul-gris. El stickman kintsugi frente a un espejo monolítico gigante (vetas de brillo y filo luminoso) que llena el fondo. Su reflejo es DIMINUTO (la mitad de su tamaño), encorvado, gris y agrietado. Estira la mano dudando y el reflejo se encoge aún más del miedo. Texto: `LA MENTE SIEMPRE TE HACE` / `VER MÁS PEQUEÑO.` | Intro nativo (+3 dB uniformes), latido calmo y cristal que vibra |
+| 5.2–7.7 s | Plano de perfil cercano: mira hacia abajo, luego sus manos. El oro se enciende del pecho al puño (5.9–6.7 s), cierra el puño, lo carga (6.8–7.5 s) y golpea | Encendido metálico, inhalación |
+| 7.7 s | Golpe seco real de la pista: el puño impacta, el cristal se raja en telaraña desde el punto de impacto, con flash dorado y chispas | Grieta de cristal |
+| 7.985–13.3 s | Drop real: el espejo estalla en 720 cristales 3D que caen en cámara lenta (×0.5) y reflejan destellos dorados. Detrás no había pared: hay una catedral/horizonte ámbar con columnas, arcos ojivales, sol bajo y rayos volumétricos. Él cruza el marco vacío (10.1 s en adelante) pisando el cristal que brilla en el suelo | Estallido + boom, lluvia de cristales, ola cálida, pisadas sobre cristal |
+| 13.3–14.14 s | Micro-respiro natural: la luz baja un poco y la cámara gira detrás de él y sube | Respiro nativo (−16 dB) + exhalación |
+| 14.14–22 s | En el golpe, su sombra se proyecta detrás de él en el suelo: GIGANTE y DORADA (lo contrario del reflejo diminuto). Camina sereno con *dolly* constante. Textos en el beat: `NO ERAS PEQUEÑO.` (14.545 s) y `SOLO MIRABAS EN` / `EL ESPEJO EQUIVOCADO.` (17.595 s) | Ola cálida, pasos serenos, brillo en cada texto |
+
+Medido sobre el MP3:
+- El golpe seco real cae en **7.70 s** y el drop real en **7.985 s**, no en 7.5 s. El impacto del puño va en 7.70 y el estallido en 7.985.
+- El micro-respiro nativo va de 13.32 a 14.14 s.
+
+Mezcla:
+- +3 dB uniformes, como pide el guion.
+- La pista tiene huecos nativos post-drop (~−15 dB en los segundos 10, 16 y 19). Para cumplir la regla 6 se aplica una nivelación lenta (ventana de 0.5 s, máx. +8/−5 dB) que no toca el micro-respiro.
+- Resultado medido sobre el MP4: intro en −27.7 dB, salto de +17.3 dB en el drop y post-drop entre −10.5 y −12.4 dB RMS por segundo, excluyendo el micro-respiro (−16.2 dB).
+- Esta pista es brillante y mide ~1 dB más en LUFS que en RMS: −9.7 LUFS post-drop. Para quedar en −11/−12 LUFS habría que salir del rango RMS de la regla 6, y se priorizó la regla 6.
+- Pico: −0.6 dBFS con `alimiter`.
+
+```bash
+cd s2_e03
+npm install
+python3 audio.py                      # valida la regla 6 (falla si no se cumple)
+node render.cjs --stills 1,6.6,7.8,9.6,15,19.5 --safe
+node render.cjs                       # -> output/s2_e03_espejo_que_deforma_es.mp4
+python3 qc.py                         # ffprobe + RMS por segundo + output/preview_s2_e03_es.jpg
+```
