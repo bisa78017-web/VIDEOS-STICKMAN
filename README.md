@@ -1507,3 +1507,69 @@ node render.cjs --stills 3,9.9,20.5,23.2,28,38.5,44,52.8,55.5,64,71,79
 node render.cjs                       # -> output/s4_e06_cementerio_del_talento_es.mp4
 python3 qc.py                         # ffprobe + mezcla + SFX clave + output/preview_s4_e06_es.jpg
 ```
+
+## 42. Temporada 4 · E07: ACTÚA COMO QUIERES SER — formato narrado cinematográfico (español, 100 % original) (`s4_e07/`)
+
+Video vertical de exactamente 74.5 s (`output/s4_e07_actua_como_quieres_ser_es.mp4`). Séptimo episodio de la temporada 4: guion narrado (`voces_t4/s4_e07_voz.mp3`, 73.48 s) sobre el instrumental 28 (tramo 0.0–74.5 s), subtítulos editoriales sincronizados palabra a palabra y el estilo de siempre (stickman 2D de tinta kintsugi a 12 fps sobre escenas 3D a 30 fps, Noir Ámbar con contraste azul frío).
+
+El hilo conductor es **el holograma TÚ MAÑANA**: la misma figura, erguida y serena, dibujada en luz dorada punteada. Es una trama de puntos que recorta el trazo, con líneas de barrido y un brillo aditivo, y se vuelve sólida al fundirse.
+
+Diez decorados 3D:
+1. **Dormitorio de noche (0–10.6 s).** Azul frío. Él, encorvado (`TÚ HOY`), frente a su holograma (`TÚ MAÑANA`) a contraluz del ventanal con la ciudad. Se va irguiendo como él.
+2. **El mismo dormitorio al alba (10.6–21.3 s).** Sentado al pie de la cama, medio dormido; detrás, su holograma sentado y despierto.
+   - El despertador `06:00` de la mesita parpadea en rojo y él lo apaga de un toque (18.16 s).
+   - Se levanta de inmediato, de perfil, a la vez que el holograma.
+3. **Cuatro micro-escenas por corte seco:**
+   - **Gimnasio (21.3 s).** Press de mancuernas bajo un foco cálido, frente al holograma, que va un instante por delante.
+   - **Cocina (23.5 s).** Voltea el celular de la pantalla azul (99+): cae boca abajo y se apaga (24.36 s).
+   - **Calle al atardecer (26.05 s).** Camina de perfil junto a una persona cálida y deja atrás pantallas azules (`♥ 99+`, `1 VIDEO MÁS`, `NOTIFICACIONES (37)`, `SCROLL`) y siluetas mirando el celular.
+   - **Escritorio nocturno (28.75 s).** Trabaja con la lámpara ámbar mientras sus grietas kintsugi se encienden.
+4. **El estudio de los bloques (33.5–41 s).** Una pantalla de teléfono gigante marca `$0 · 0 RESULTADOS · PROGRESO 0%`. Él se agacha a la pila y asienta cinco bloques dorados, uno sobre otro, cada 1.3 s. Cada bloque sale de la pila y aterriza exactamente sobre el anterior.
+5. **Sala de mármol (41–51 s).** Entra de perfil (3/4) con los hombros erguidos por una gran puerta luminosa: columnas, arañas, cuadros y alfombra roja.
+   - Una caja de mudanza se vuelca desde lo alto de una pila y cae delante de él (47.0 s).
+   - No entra en pánico: respira, se agacha, la levanta y la deja en una consola.
+6. **Galería del alba (51–62.1 s).** Ventanales con haces de luz. El holograma camina delante con sus mismos pasos y, paso a paso, se acerca hasta superponerse a él.
+7. **El mirador al amanecer (62.1–74.5 s).** Balaustrada, olivos, la ciudad a sus pies y las montañas.
+   - En «deje de ser un ensayo» (66.18 s) el holograma se solidifica dentro de él con un destello dorado kintsugi.
+   - Sigue caminando de perfil hacia el sol, con un dolly-out continuo hasta el final.
+
+- **subtítulos:** 52 bloques de 1 a 6 palabras (palabra clave en oro ámbar), cuadrados con el arranque real de la voz y dentro de los márgenes seguros. La voz dice «a las 6»: el subtítulo pone `A LAS SEIS,`. El reloj `06:00` es 3D, de formato 24 h, y queda entero dentro del cuadro.
+- **entornos ricos con capas (regla 7):**
+  - dormitorio: ventanal con ciudad, cortinas, cama, mesita con despertador, estantería, cuadros, armario, escritorio, planta, alfombra y lámpara de pie;
+  - gimnasio: espejo, racks de mancuernas, barra en soporte, banco, kettlebells y cartel `DISCIPLINA`;
+  - cocina: encimera, armarios, ventana de la mañana, nevera, lámpara colgante, taza y plato;
+  - calle: fachadas, farolas, café con toldo y pantallas;
+  - estudio: columnas de hormigón, pedestales y focos;
+  - sala y galería de mármol;
+  - mirador con ciudad, montañas, nubes y polvo dorado.
+- **de perfil (regla 8):** todas las caminatas (calle, sala de mármol, galería y mirador) se ven de lado o a 3/4. La cámara nunca pasa por detrás.
+- **cero clipping (regla 9):**
+  - La mesita queda detrás de la cama, así el holograma sentado y de pie no la atraviesa.
+  - Sentado en la cama y en el taburete, el plano se adelanta (`pull`) y los pies quedan en el suelo.
+  - La mano va al despertador y al celular, y las manos van a cada bloque y a la caja.
+  - Revisado con recortes a resolución completa: cama (13 s), bloques (36.8 s) y caja (48.2–50 s).
+- **mezcla:** se valida en `audio.py` y sobre el MP4 en `qc.py`.
+  - SFX a −18.5..−21 dB: alarma digital apagada de un toque (17.61–18.16 s), celular bloqueándose boca abajo (24.36 s), teclado/lápiz en silencio (29.0–33.2 s), pasos firmes en mármol (desde 41.3 s), la caja que cae (47.0 s) y resonancia dorada en la fusión (66.18 s).
+  - Bloques que se asientan y pasos suaves, a −25..−28 dB.
+  - La música sube en las pausas clave y se vuelve más cálida desde «Porque aquí está el secreto» (51.2 s). Termina con un fade-out de 73.2 a 74.5 s.
+
+| Tiempo | Imagen | Audio |
+|---|---|---|
+| 0–10.6 s | Dormitorio de noche: `TÚ HOY` frente al holograma `TÚ MAÑANA` | — |
+| 10.6–21.3 s | Alba: despertador `06:00`, lo apaga de un toque y se levanta con su holograma | Alarma + toque (18.16 s) |
+| 21.3–33.5 s | Gimnasio, celular boca abajo, calle con persona cálida, escritorio nocturno | Celular (24.36 s), teclado (29.0 s) |
+| 33.5–41 s | Pantalla gigante `$0`; cinco bloques dorados, uno tras otro | Bloques que se asientan |
+| 41–51 s | Entra por la gran puerta de la sala de mármol; la caja cae y la recoge sereno | Pasos en mármol (41.3 s), caja (47.0 s) |
+| 51–62.1 s | Galería del alba: el holograma se acerca paso a paso | Música más cálida desde 51.2 s |
+| 62.1–74.5 s | Mirador: fusión dorada (66.18 s), camina hacia el sol, dolly-out | Resonancia dorada; fade-out 73.2–74.5 s |
+
+Mezcla: MP4 −14.5 LUFS integrados, pico real −1.9 dBFS; voz −14.5 LUFS. La voz queda entre 8.2 y 9.5 dB sobre la música en cada frase. Música bajo la voz −27.9..−25.6 dB; pausas clave −20.6..−19.4 dB; último segundo −16.6 dB. Picos de los SFX clave: celular 24.36 s, caja 47.00 s y resonancia dorada 66.33 s. Audio codificado con `-aac_coder fast`.
+
+```bash
+cd s4_e07
+npm install
+python3 audio.py                      # voz -14.5 LUFS, ducking, SFX y subtítulos (falla si algo no cumple)
+node render.cjs --stills 5,13,18.2,22,24.2,27,31,38.6,44,49.4,56,67
+node render.cjs                       # -> output/s4_e07_actua_como_quieres_ser_es.mp4
+python3 qc.py                         # ffprobe + mezcla + SFX clave + output/preview_s4_e07_es.jpg
+```
