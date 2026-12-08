@@ -38,3 +38,4 @@
 | 2026-12-08 09:09 UTC | 40_s4_e09_precio_del_silencio.md | OK: output/s4_e09_precio_del_silencio_es.mp4 (79.6 s, -14.2 LUFS, QC OK) | d19b486 |
 | 2026-12-08 10:14 UTC | 41_s4_e10_dia_no_rendirte.md | OK: output/s4_e10_dia_no_rendirte_es.mp4 (81.3 s, -12.8 LUFS, QC OK) | e9d356d |
 | 2026-12-08 11:13 UTC | 42_s5_e01_deja_de_pedir_permiso.md | OK: output/s5_e01_deja_de_pedir_permiso_es.mp4 (49.5 s, -13.0 LUFS, QC OK) | ced3ab6 |
+| 2026-12-08 12:06 UTC | 43_s5_e02_suelta_esa_pantalla.md | OK: output/s5_e02_suelta_esa_pantalla_es.mp4 (47.4 s, -12.5 LUFS, QC OK) | d322ec3 |
