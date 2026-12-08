@@ -34,3 +34,4 @@
 | 2026-12-08 00:03 | 36_s4_e05_historias_no_son_rectas.md | OK: output/s4_e05_historias_no_son_rectas_es.mp4 (81.3 s, 5 escenas 3D: valle con lluvia, libro que pasa página, zigzag en la montaña, calle 06:00 con reflejo, cima ámbar; -13.9 LUFS / -1.9 dBFS, voz ≥7.9 dB sobre música) + preview | e88b943 |
 | 2026-12-08 06:22 | 37_s4_e06_cementerio_del_talento.md | OK: output/s4_e06_cementerio_del_talento_es.mp4 (81.2 s, -14.2 LUFS, QC OK) | e0124af |
 | 2026-12-08 07:11 | 38_s4_e07_actua_como_quieres_ser.md | OK: output/s4_e07_actua_como_quieres_ser_es.mp4 (74.5 s, -14.5 LUFS, QC OK) | a7373ed |
+| 2026-12-08 08:12 UTC | 39_s4_e08_nadie_viene_a_salvarte.md | OK: output/s4_e08_nadie_viene_a_salvarte_es.mp4 (78.8 s, -13.2 LUFS, QC OK) | c90bd5a |
