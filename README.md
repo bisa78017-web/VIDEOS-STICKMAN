@@ -2360,3 +2360,70 @@ node render.cjs --stills 2,9,16,20.5,26,30.6,34.5,39.5,42.6,49,56,61.2,64.5
 node render.cjs                       # -> output/s5_e09_jugando_a_la_oficina_es.mp4
 python3 qc.py                         # ffprobe + mezcla + SFX clave + output/preview_s5_e09_es.jpg
 ```
+
+## 55. Temporada 5 · E10: ¿«NO TENGO TIEMPO»? ¡ABRE TIEMPO EN PANTALLA! — GRAN FINAL T5 PUNK, formato narrado de alto voltaje (español, 100 % original) (`s5_e10/`)
+
+- **Archivos:**
+  - Vídeo: `output/s5_e10_tiempo_en_pantalla_es.mp4` (67.4 s, 1080x1920, 30 fps; stickman a 12 fps).
+  - Hoja de contacto (6x2): `output/preview_s5_e10_es.jpg`.
+- **Voz:** `voces_t5/s5_e10_voz.mp3` (66.09 s) a −14 LUFS, pico real ≤ −0.8 dBFS.
+- **Música:** «40 - Humans Are Such Easy Prey - Perturbator» [T5 Punk], en dos tramos.
+  - Tensión cyberpunk desde el primer cuadro (desde el segundo 32.03 del archivo).
+  - Silencio seco de 11.98 a 12.60 s: la pantalla de Tiempo en Pantalla se queda cargando `?:??`.
+  - La entrada brutal del tema (44.66 s del archivo) cae exacta en el golpe nuclear `4 HRS / DÍA` (12.63 s).
+  - Segundo tramo desde el segundo 1.99 del archivo a partir de 42.2 s: la elevación heroica vuelve a entrar en 42.67 s, con «una hora sagrada».
+  - La voz queda siempre 7.8–9.0 dB por encima de la música; pausas −16.3..−15.8 dB; silencio seco a −40 dB; último segundo −11.9 dB.
+- **Paleta:** negro total `#07070B`, rojo alarma `#FF1E27`, amarillo eléctrico `#FFE600`, violeta neón `#9D4EDD`, papel crema `#F5F0E8` y oro kintsugi `#FFB703`.
+- **Tipografía póster:**
+  - Bloques de 2–4 palabras en mayúsculas ultra negras, con claves en rojo, amarillo o violeta.
+  - Burlas en serif cursiva entre comillas: «No tengo tiempo...», «ocupadísimo» (tachado en rojo), «no encuentras».
+  - Marcadores `[ ¡POBRECITO! ]`, `[ RESPETO: 0 ]` y `[ PRUEBA EN VIVO ]`.
+  - Contadores: `4 HRS / DÍA → 1,460 HRS / AÑO → 60 DÍAS ENTEROS`, la lista de la hora sagrada (`01:00 · HORA SAGRADA`, `✓ SIN CELULAR`, `✓ SIN RUIDO`, `✓ SIN NEGOCIAR`) y `n / 365 HORAS`.
+  - Título final: `1 HORA SAGRADA AL DÍA` / `CIERRA ESTA APP · CONSTRUYE`, en amarillo sobre barra roja.
+  - Los subtítulos van arriba o abajo, nunca sobre la cabeza, los contadores ni el título final (regla 12b).
+- **Decorados 3D:**
+  - **Departamento de noche:** ventana a la ciudad, neón, sofá, televisor encendido y el reloj `23:47`.
+  - **Celular 3D en primer plano:** la interfaz cambia en vivo (inicio → Ajustes → TIEMPO EN PANTALLA cargando → feed → la app se cierra en `HORA SAGRADA 1:00:00`). Un dedo 2D toca la pantalla sin taparla.
+  - **Vacío del algoritmo:**
+    - Suelo de rejilla, plataforma con anillo y el ojo gigante con iris pulsante, cables y columnas de datos.
+    - 60 hojas de calendario que vuelan en llamas.
+    - Tres pantallas enormes (series, chismes, peleas) y el cofre `[ 00:00 — TU FUTURO ]`.
+  - **Campo de la hora sagrada:**
+    - Reloj monumental `01:00`, escritorio con `PLAN · DÍA 1`, taburete y la caja negra `MODO AVIÓN` con candado y resplandor rojo.
+    - 365 bloques que levantan tres monumentos: FÍSICO (115), NEGOCIO (126) y HABILIDAD (124).
+    - Farolas y montañas al fondo.
+  - **Azotea al amanecer:** barandilla, tanque, antena, 70 torres con ventanas encendidas y el disco del sol.
+- **Pósters 2D:**
+  - Crema: los cuatro sellos `TRABAJO`, `CANSANCIO`, `TRÁFICO` y `EL UNIVERSO` caen sobre él, teatralmente dramático.
+  - Rojo nuclear: cinta de peligro, barras y `4 HRS / DÍA`.
+  - Amarillo: las pantallas estallan en vidrios y él queda en pose de victoria entre las grietas.
+- **Física y cámara (reglas 7–9):**
+  - El celular queda delante del actor; la mano que toca nunca atraviesa la pantalla.
+  - Hipnotizado frente al ojo y las pantallas, sin cruzar la plataforma.
+  - Sentado de verdad en el taburete, con los brazos sobre el escritorio.
+  - Camina de perfil entre los monumentos mientras los bloques suben uno a uno.
+  - Planos de perfil o 3/4, nunca desde atrás; temblor en cada golpe.
+
+| Tiempo | Imagen | Audio |
+|---|---|---|
+| 0–6.6 s | Póster crema: cuatro sellos, «No tengo tiempo...», `[ ¡POBRECITO! ]` | Sellos (2.92 / 3.6 / 4.24 / 4.88 s) |
+| 6.6–12.63 s | Departamento: `[ PRUEBA EN VIVO ]`, saca el celular → Ajustes → Tiempo en Pantalla cargando | Toques, alarma, silencio seco (11.98–12.60 s) |
+| 12.63–14.58 s | Póster rojo nuclear `4 HRS / DÍA` | Drop, contador |
+| 14.58–25.1 s | El ojo del algoritmo: `1,460 HRS / AÑO → 60 DÍAS ENTEROS`, 60 hojas en llamas, «ocupadísimo» tachado | Hojas en fuego, algoritmo, tachón (23.39 s) |
+| 25.1–39.76 s | Las tres pantallas y el cofre `[ 00:00 — TU FUTURO ]`; `[ RESPETO: 0 ]` | Mentirte, pantallas, latido |
+| 39.76–42.66 s | Póster amarillo: los vidrios estallan, pose de victoria | Cristales (39.96 s) |
+| 42.66–48.3 s | Reloj `01:00`, caja `MODO AVIÓN`, lista `✓ SIN CELULAR / RUIDO / NEGOCIAR` | Reloj, candado |
+| 48.3–55.45 s | 365 bloques: FÍSICO / NEGOCIO / HABILIDAD, `n / 365 HORAS` | Bloques (48.75 s, 16 golpes) |
+| 55.45–62.2 s | El feed se cierra: `HORA SAGRADA 1:00:00` | App cerrada (59.94 s) |
+| 62.2–67.4 s | Azotea al amanecer; `1 HORA SAGRADA AL DÍA` / `CIERRA ESTA APP · CONSTRUYE` | Golpe final (66.2 s) |
+
+**Mezcla (QC sobre el MP4):** −13.6 LUFS integrados, pico −3.1 dBFS, voz (stem) −14.0 LUFS; música bajo la voz −28.4..−23.9 dB; SFX clave en 12.64 / 40.03 / 59.97 / 66.22 s (eventos 12.63 / 39.96 / 59.94 / 66.2). Tamaño 86.0 MB.
+
+```bash
+cd s5_e10
+npm install
+python3 audio.py                      # voz -14 LUFS, música con silencio seco, SFX y subtítulos (falla si algo no cumple)
+node render.cjs --stills 3.5,9.3,13.2,18,23.8,28.5,32.5,36.6,40.5,45,52.2,60.1,64.5
+node render.cjs                       # -> output/s5_e10_tiempo_en_pantalla_es.mp4
+python3 qc.py                         # ffprobe + mezcla + SFX clave + output/preview_s5_e10_es.jpg
+```
