@@ -1403,3 +1403,59 @@ node render.cjs --stills 3,8.2,16.5,26.8,34,40.6,42.3,52,63.9,76 --safe
 node render.cjs                       # -> output/s4_e04_torpe_te_pasa_encima_es.mp4
 python3 qc.py                         # ffprobe + mezcla + golpes CHING + output/preview_s4_e04_es.jpg
 ```
+
+## 40. Temporada 4 · E05: LAS HISTORIAS NO SON RECTAS — formato narrado cinematográfico (español, 100 % original) (`s4_e05/`)
+
+Video vertical de exactamente 81.3 s (`output/s4_e05_historias_no_son_rectas_es.mp4`). Quinto episodio de la temporada 4: guion narrado (`voces_t4/s4_e05_voz.mp3`, 80.32 s), subtítulos editoriales sincronizados palabra a palabra y el estilo de siempre (stickman 2D de tinta kintsugi a 12 fps sobre escenas 3D a 30 fps, Noir Ámbar con contraste azul frío).
+
+Cinco escenas, cada una con su propio decorado 3D:
+1. **Valle nocturno con lluvia (0–17.2 s).** Camina de perfil por un camino mojado, con las manos cerradas sobre una chispa dorada en el pecho. Detrás hay unas gradas vacías bajo focos apagados. En «nadie lo ve / nadie aplaude» la cámara sube hasta el marcador LED colgado del techo: `0 APLAUSOS`.
+2. **El libro gigante (17.2–37.7 s).** Un libro de cuero con esquinas de oro flota sobre un suelo brillante con anillos de luz y páginas sueltas.
+   - La página izquierda, gris, escribe `FÁCIL — FIN` en «ninguna» (26.44 s).
+   - En 27.66 s una página gruesa se curva y pasa de verdad (geometría deformable de 40 segmentos, con anverso y reverso). Debajo aparecen las páginas doradas: `CAPÍTULO 7 · LA TORMENTA`, `CAPÍTULO 12 · LAS CICATRICES` y `CAPÍTULO 20 · EL ASCENSO`, con un zigzag y «CONTINUARÁ…».
+3. **La montaña en zigzag (37.7–51.95 s).** Vista lateral de una ladera de noche.
+   - Una línea recta discontinua azul («una línea recta hacia arriba») se rompe en pedazos en «así» y deja ver el sendero real en zigzag, que se ilumina tramo a tramo.
+   - Sube pisando cada tramo («subes», 42.81 s), resbala desde la primera cima y cae de rodillas en el pequeño valle («caes», 43.85 s).
+   - Se sacude un polvo dorado («te sacudes», 45.36 s) y sube hasta una cima más alta («más alto que antes»), mientras todo el sendero arde en oro.
+4. **Calle al alba, 06:00 (51.95–66.6 s).** Calle con fachadas, panadería encendida, persianas, balcones, bicicleta, banco y un reloj LED `06:00`.
+   - El suelo mojado refleja de verdad: debajo del suelo semitransparente hay una copia espejada del decorado.
+   - Él camina de perfil y en el agua se refleja su yo futuro dorado, con ondas en cada pisada.
+   - En «mañana» (62.0 s) el oro sube desde el reflejo y le envuelve el cuerpo.
+5. **Cima al amanecer (66.6–81.3 s).** Cima con mar de nubes doradas, montañas lejanas, mojón de piedras y sendero de oro. Camina de perfil hasta el borde y respira mirando el horizonte, con un dolly-out lento y continuo. Cierra con el rótulo `GUARDA ESTE VIDEO.`
+
+- **subtítulos:** 40 bloques de 3 a 6 palabras (palabra clave en oro ámbar), cuadrados con el arranque real de la voz y dentro de los márgenes seguros (izq. ≥ 90, der. ≥ 150, arriba ≥ 190, abajo ≥ 300 px). Whisper oye «espere» y «quiere»; los subtítulos usan «ESPERES» y «QUIERES», que es lo que dice la voz. Los encuadres dejan los pies del personaje por encima de la banda de subtítulos.
+- **entornos ricos con capas (regla 7):**
+  - valle: gradas con asientos, pasillos, barandilla y techo, torres de focos, marcador LED, farolas, charcos, hierba, alambrada, lluvia y niebla;
+  - libro: cubiertas de cuero, suelo brillante, anillos de luz, columnas de luz y páginas sueltas flotando;
+  - montaña: ladera extruida, pared de fondo, tres capas de montañas lejanas, pinos, rocas, estrellas y bandera dorada en lo alto;
+  - calle: fachadas con ventanas, panadería, balcones, macetas, bicicleta, banco, farolas, reloj y torre lejana con luz roja, todo reflejado en el suelo;
+  - cima: rocas, hierba, mojón, mar de nubes, conos lejanos, sol con rayos y polvo dorado.
+- **de perfil (regla 8):** todas las caminatas (valle, montaña, calle y cima) se ven de lado o a 3/4; nunca camina de espaldas a la cámara.
+- **cero clipping (regla 9):** los pies se colocan con eventos de pisada sobre el perfil real del suelo (`walkPlan`/`listPlan` + IK de piernas).
+  - En el zigzag cada pisada cae sobre su tramo, incluidos los rellanos de las cimas y del valle.
+  - La rodilla y el pie se apoyan en el rellano del valle al caer.
+  - En la calle el reflejo nace exactamente en los pies.
+  - En la cima las rocas quedan fuera de la línea por la que camina.
+  - Revisado con recortes a resolución completa: zigzag (42.5 / 44.3 / 48.5 s), suelo mojado (58 s) y cima (69.5 s).
+- **mezcla:** se valida en `audio.py` y sobre el MP4 en `qc.py`.
+  - SFX a −19.5..−21.5 dB: lluvia (0–16.8 s), página gruesa (27.66 s), caída (43.43 s; el golpe de rodillas suena en «caes», 43.85 s), sacudida de polvo (45.36 s), pasos en el agua desde 56.6 s y brisa cálida (69–81.3 s).
+  - La música sube a ~−19 dB en las pausas emocionales y en el cierre (76–81.3 s), y termina con un fade-out de 79.8 a 81.3 s.
+
+| Tiempo | Imagen | Audio |
+|---|---|---|
+| 0–17.2 s | Valle nocturno con lluvia: camina de perfil protegiendo la chispa; gradas vacías y marcador `0 APLAUSOS` | Lluvia (0–16.8 s) |
+| 17.2–37.7 s | Libro gigante: `FÁCIL — FIN` (26.44 s) y la página que pasa a los capítulos dorados | Página gruesa (27.66 s) |
+| 37.7–51.95 s | Montaña: la recta se rompe, el zigzag se enciende; sube, cae de rodillas, se sacude y sube más alto | Caída (43.85 s), polvo (45.36 s) |
+| 51.95–66.6 s | Calle 06:00 con suelo mojado: el reflejo dorado del yo futuro sube y le envuelve | Pasos en el agua desde 56.6 s |
+| 66.6–81.3 s | Cima ámbar con nubes de oro: respira mirando el horizonte, dolly-out; `GUARDA ESTE VIDEO.` | Brisa cálida (69–81.3 s); fade-out 79.8–81.3 s |
+
+Mezcla: MP4 −13.9 LUFS integrados, pico real −1.9 dBFS; voz −14.5 LUFS. La voz queda entre 7.9 y 11.2 dB sobre la música en cada frase. Música bajo la voz −28.9..−24.3 dB; pausas emocionales −19.2..−18.2 dB. Picos de los SFX clave: página 28.14 s (la página suena mientras se curva desde 27.66 s), caída 43.86 s y polvo 45.37 s. El audio se codifica con `-aac_coder fast`: el codificador AAC por defecto metía un pico suelto de +1.1 dBFS en 50.0 s.
+
+```bash
+cd s4_e05
+npm install
+python3 audio.py                      # voz -14.5 LUFS, ducking, SFX y subtítulos (falla si algo no cumple)
+node render.cjs --stills 3,11,19,26.8,28.8,39,44.3,48.5,58,64.8,75
+node render.cjs                       # -> output/s4_e05_historias_no_son_rectas_es.mp4
+python3 qc.py                         # ffprobe + mezcla + SFX clave + output/preview_s4_e05_es.jpg
+```
