@@ -359,7 +359,7 @@ let SUNRISE = null, HILL_CLOCK = null;
   for (let x = 92; x < 146; x += 2) { rod(HILL_G, railM, V3(x, hillY(x) + 0.5, -1.15), V3(x + 2, hillY(x + 2) + 0.5, -1.15), 0.05, 6); }
   for (const x of [94, 106, 118, 130, 142]) { const y = hillY(x); rod(HILL_G, stdM('#30343e', { metalness: 0.6 }), V3(x, y, -1.6), V3(x, y + 4.2, -1.6), 0.06, 8); rod(HILL_G, stdM('#30343e', { metalness: 0.6 }), V3(x, y + 4.2, -1.6), V3(x + 0.6, y + 4.25, -1.2), 0.04, 6); LAMPS.push(glowSprite(HILL_G, x + 0.6, y + 4.1, -1.15, 1.8, '#bfe0ff', 0.7)); }
   // reloj de la parada de bus: 05:30
-  const cx = 104.6, cy = hillY(cx); rod(HILL_G, stdM('#30343e'), V3(cx, cy, -1.9), V3(cx, cy + 2.6, -1.9), 0.05, 8);
+  const cx = 103.3, cy = hillY(cx); rod(HILL_G, stdM('#30343e'), V3(cx, cy, -1.9), V3(cx, cy + 2.6, -1.9), 0.05, 8);
   HILL_CLOCK = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.36), basic(col('#ffffff'), { map: ledTex([['05:30', 512, 192, 300]], 1024, 384, '245,255,0') })); HILL_CLOCK.position.set(cx, cy + 2.75, -1.88); HILL_G.add(HILL_CLOCK);
   box(HILL_G, stdM('#08080e'), cx - 0.5, cx + 0.5, cy + 2.55, cy + 2.95, -1.92, -1.9);
   // árboles oscuros y ciudad dormida abajo
@@ -947,7 +947,7 @@ const pp = (a, b, u) => a.clone().lerp(b, u);
 function crackOn(m, x, t0, t, k) {
   const y = hillY(x), ang = Math.atan2(hillY(x + 0.2) - hillY(x - 0.2), 0.4);
   m.position.set(x, y + 0.012, 0.02 + 0.08 * Math.sin(k * 2.1)); m.rotation.set(-Math.PI / 2, 0, k * 1.3); m.rotateOnWorldAxis(V3(0, 0, 1), ang);
-  const s = 0.5 + 0.6 * smooth(prog(t, t0, t0 + 0.25)); m.scale.setScalar(s);
+  const s = 0.8 + 0.7 * smooth(prog(t, t0, t0 + 0.25)); m.scale.setScalar(s);
   m.material.opacity = t >= t0 ? 0.55 + 0.45 * pulse(t, t0, 0.5) : 0;
 }
 function updateWorld(t, set) {
@@ -1141,6 +1141,18 @@ function stampMark(x, y, s, rot, a, txt = 'SIN GANAS') {
 function playTile(x, y, s, c, rot = 0) {
   ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s); ctx.fillStyle = c; rrect(ctx, -40, -28, 80, 56, 10); ctx.fill();
   ctx.fillStyle = c === PK.fire ? PK.coal : PK.cream; ctx.beginPath(); ctx.moveTo(-10, -14); ctx.lineTo(16, 0); ctx.lineTo(-10, 14); ctx.closePath(); ctx.fill(); ctx.restore();
+}
+function badge(txt, x, y, rot, crossed, t0, t, fr, sc = 1) {
+  const a = prog(t, t0, t0 + 0.05); if (a <= 0) return null;
+  const pop = 1 + 0.4 * (1 - easeOut(prog(t, t0, t0 + 0.12)));
+  ctx.save(); ctx.translate(x + jit(fr, 3, 2.5), y + jit(fr, 4, 2.5)); ctx.rotate(rot + jit(fr, 5, 0.006)); ctx.scale(pop * sc, pop * sc); ctx.globalAlpha = a;
+  ctx.font = `900 58px ${SANS}`; ctx.letterSpacing = '3px'; const w = ctx.measureText(txt).width + 60, h = 96;
+  if (crossed) { ctx.strokeStyle = PK.mag; ctx.lineWidth = 9; ctx.strokeRect(-w / 2, -h / 2, w, h); ctx.fillStyle = PK.mag; }
+  else { ctx.fillStyle = PK.coal; ctx.fillRect(-w / 2, -h / 2, w, h); ctx.strokeStyle = PK.cream; ctx.lineWidth = 4; ctx.strokeRect(-w / 2 + 9, -h / 2 + 9, w - 18, h - 18); ctx.fillStyle = PK.cream; }
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(txt, 0, 4);
+  if (false && crossed) { const u = easeOut(prog(t, t0 + 0.15, t0 + 0.35)); ctx.strokeStyle = PK.red; ctx.lineWidth = 16; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-w / 2 - 10, 18); ctx.lineTo(-w / 2 - 10 + (w + 20) * u, -14); ctx.stroke(); }
+  ctx.restore();
+  return [x - w / 2 * sc, y - h / 2 * sc, x + w / 2 * sc, y + h / 2 * sc];
 }
 function poster(t, set, fr) {
   ctx.save();

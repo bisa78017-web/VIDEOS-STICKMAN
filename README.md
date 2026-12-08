@@ -2229,3 +2229,62 @@ node render.cjs --stills 1.6,6.5,11.2,14.0,17.5,21.0,26.3,31.5,36.0,45.0,55.0,66
 node render.cjs                       # -> output/s5_e07_hambre_aplasta_talento_es.mp4
 python3 qc.py                         # ffprobe + mezcla + SFX clave + output/preview_s5_e07_es.jpg
 ```
+
+
+## 53. Temporada 5 · E08: ¿«SIN MOTIVACIÓN»? ¡ERES ADICTO A VER VIDEOS! — T5 PUNK, formato narrado de alto voltaje (español, 100 % original) (`s5_e08/`)
+
+- **Archivos:**
+  - Vídeo: `output/s5_e08_sin_motivacion_videos_es.mp4` (64.7 s, 1080x1920, 30 fps; stickman a 12 fps).
+  - Hoja de contacto (6x2): `output/preview_s5_e08_es.jpg`.
+- **Voz:** `voces_t5/s5_e08_voz.mp3` (63.50 s) a −14 LUFS, pico real ≤ −0.8 dBFS.
+- **Música:** «38 - Andromeda» [T5 Punk], en dos tramos empalmados.
+  - **Tramo A** (archivo 15.03 s en adelante): la batería del rock-synth entra a tope en el primer cuadro.
+  - **Tramo B** (desde 27.80 s del vídeo): tras el silencio seco de 27.90–28.50 s, el puente quieto del tema suena bajo «Exacto.», y la entrada brutal cae exacta en el drop de 29.89 s.
+  - La voz queda siempre 7.8–9.1 dB por encima de la música; pausas −17.2..−15.8 dB; silencio seco a −40 dB; último segundo −12.2 dB.
+- **Paleta:** negro profundo `#08080E`, fucsia eléctrico `#FF007F`, amarillo ácido `#F5FF00`, cian neón `#00E5FF`, crema `#F4EFEA`, oro kintsugi `#FFB703`.
+- **Tipografía póster:**
+  - Bloques de 2–4 palabras en mayúsculas ultra negras, con claves en fucsia, amarillo o cian.
+  - Burlas en serif cursiva entre comillas: «genio», «mañana la rompo», «te iban a cambiar la vida».
+  - Marcadores `[ HECHO: 0 ]`, `[ GANAS: 0 ]` y `[ 147 = 0 ]`.
+  - Los subtítulos van arriba o abajo, nunca sobre la cabeza, las piernas, el temporizador, la balanza ni el título final (regla 12b).
+- **Decorados 3D:**
+  - **Cuarto a las 02:00:** cama con manta revuelta, tira LED fucsia, luz cian bajo la cama, reloj digital `02:00` en la pared, ventana con la ciudad de noche, pósters irónicos `DREAM BIG` / `NO PAIN NO GAIN`, mesita con lámpara cian y latas, estantería, escritorio con el portátil en `MOTIVACIÓN ▶`, colchoneta y mancuernas sin usar.
+  - **Cuesta al amanecer bajo la lluvia (05:30):** carretera mojada en subida, guardarraíl, farolas frías, reloj de parada `05:30`, árboles oscuros, la ciudad dormida abajo, niebla y lluvia inclinada.
+  - **Cierre:** la misma cresta con el sol saliendo en oro.
+- **Pósters 2D:**
+  - Calendario crema con todos los días pasados sellados `SIN GANAS`; él se encoge de hombros.
+  - ¡CERO HECHO! en fucsia, con papel tapiz `0 HECHO` y la cubeta de palomitas de `ENTRETENIMIENTO`.
+  - Balanza de «Guardados»: los videos caen al platillo, el contador vuela 20 → 50 → 147 y `APLICADOS: 0` no pesa nada.
+  - `EXACTO.`: negro seco, la mirada fija.
+  - Monitor amarillo ácido: el pulso sube a `SUBIDÓN` y se aplana en `0 PASOS`, mientras él corre en una caminadora sin moverse.
+  - 3 · 2 · 1 a pantalla completa en fucsia, cian y amarillo ácido.
+- **Física y cámara (reglas 7–9):**
+  - Sentado al borde de la cama (plano adelantado, sin atravesar el colchón), con el celular en la mano; cada «siguiente» es un swipe que saca un holograma y lanza el anterior.
+  - Cuesta arriba de perfil contra el viento: cada pisada enciende una grieta kintsugi oro/fucsia en el asfalto, con chispas.
+  - Suelta el celular, que cae boca abajo, y arranca sentadillas torpes (HORRIBLE); desde los 52 s se vuelven limpias y se enciende en oro (ACCIÓN → GANAS).
+  - ¡MUÉVETE!: sale disparado de perfil por la cresta hacia el sol.
+  - Planos de perfil o 3/4, nunca desde atrás; temblor en cada golpe.
+
+| Tiempo | Imagen | Audio |
+|---|---|---|
+| 0–5.1 s | Calendario `SIN GANAS`; se encoge de hombros | Sellos |
+| 5.1–13.22 s | Cuarto 02:00: en la cama con el celular, hologramas en cada swipe, `[ HECHO: 0 ]` | Swipes (6.7–12.1 s) |
+| 13.22–18.5 s | ¡CERO HECHO! fucsia, palomitas de ENTRETENIMIENTO | Golpe (13.27 s) |
+| 18.5–28.45 s | Balanza de Guardados 20 → 50 → 147; `APLICADOS: 0` | Notificaciones, chicharra |
+| 28.45–29.89 s | `EXACTO.` | Silencio seco (27.90–28.50 s) |
+| 29.89–36.45 s | Drop: monitor SUBIDÓN → 0 PASOS, caminadora | Drop, pitidos y línea plana |
+| 36.45–45.72 s | Cuesta bajo la lluvia, 05:30, grietas kintsugi; `[ GANAS: 0 ]` | Lluvia, pisadas, golpe en «ganan» |
+| 45.72–57.72 s | Temporizador 05:00; suelta el celular; sentadillas HORRIBLE → ACCIÓN → GANAS | Campanilla, sentadillas, destello dorado |
+| 57.72–59.62 s | 3 · 2 · 1 a pantalla completa | Tres golpes secos |
+| 59.62–64.7 s | Carrera hacia el sol; `REGLA DE 5 MINUTOS` / `¡MUÉVETE HOY!` | Explosión (59.65 s), golpe final (63.45 s) |
+
+**Mezcla (QC sobre el MP4):** −12.7 LUFS integrados, pico −2.3 dBFS, voz (stem) −14.0 LUFS; música bajo la voz −27.9..−24.6 dB; SFX clave en 13.35 / 29.91 / 59.73 / 63.47 s (eventos 13.27 / 29.89 / 59.65 / 63.45). Tamaño 86.7 MB.
+
+```bash
+cd s5_e08
+npm install
+python3 audio.py                      # voz -14 LUFS, música empalmada con silencio seco, SFX y subtítulos (falla si algo no cumple)
+node render.cjs --stills 1.5,9.5,14,21,25.5,28.9,33,37.5,43,50.5,57,62
+node render.cjs                       # -> output/s5_e08_sin_motivacion_videos_es.mp4
+python3 qc.py                         # ffprobe + mezcla + SFX clave + output/preview_s5_e08_es.jpg
+```
