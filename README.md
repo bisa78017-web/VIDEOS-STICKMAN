@@ -2088,3 +2088,76 @@ node render.cjs --stills 1,5,10.5,13,15,17.3,21.5,28.4,30.6,34.5,36.7,43.2
 node render.cjs                       # -> output/s5_e05_traguen_cada_duda_es.mp4
 python3 qc.py                         # ffprobe + mezcla + SFX clave + output/preview_s5_e05_es.jpg
 ```
+
+## 51. Temporada 5 · E06: ¿«ESTUDIANDO»? ¡ESO ES COLOREAR, GENIO! — T5 PUNK, formato narrado de alto voltaje (español, 100 % original) (`s5_e06/`)
+
+- **Archivos:**
+  - Vídeo: `output/s5_e06_eso_es_colorear_es.mp4` (65.3 s, 1080x1920, 30 fps; stickman a 12 fps).
+  - Hoja de contacto (6x2): `output/preview_s5_e06_es.jpg`.
+- **Voz:** `voces_t5/s5_e06_voz.mp3` (64.11 s) a −14 LUFS, pico real ≤ −0.8 dBFS.
+- **Música:** «36 - Le Perv» [T5 Punk], en dos tramos empalmados (rejilla de 120 bpm intacta).
+  - **Tramo A** (archivo 18.00 s en adelante): el synth-punk entra a tope desde el primer cuadro.
+  - **Tramo B** (desde 38.92 s del vídeo): el final quieto del intro llena la pausa, y la entrada brutal del tema cae exacta en el drop de 40.00 s («Y no eres tonto»).
+  - La voz queda siempre 8.2–9.0 dB por encima.
+  - Pausas −15.9..−17.8 dB.
+  - Silencio seco a −40 dB entre 23.80 y 25.00 s (tras «¡Ya!»).
+  - Último segundo −12 dB.
+- **Paleta:** carbón `#090A0E`, crema `#F5F0E8`, rojo `#EC1D16`, amarillo neón `#F9FF00`, turquesa `#00E5D1`, oro `#FFB703` (más rosa resaltador `#FF3EA5`).
+- **Tipografía póster:**
+  - Bloques de 2–4 palabras en mayúsculas ultra negras, con claves en rojo, amarillo o turquesa.
+  - Sobre crema, las claves amarillas se marcan con una franja de resaltador.
+  - Burlas en serif cursiva entre comillas: «estudiando», «Picasso», «genio».
+  - Insignias `[ 3 HORAS = 0 ]`, `[ 3 HORAS SENTADO ]`, `[ EXAMEN ]` y `[ 25:00 · SIN CELULAR ]`.
+  - Los subtítulos van arriba o abajo, nunca sobre las tarjetas centrales, la cabeza o las piernas (regla 12b).
+- **Decorados 3D (cuarto de estudio nocturno):**
+  - Ventana con la ciudad de noche, estante de libros, pósters `FOCUS` y `LUNES · EXAMEN`, reloj de pared a las 3 y alfombra.
+  - Escritorio con flexo turquesa, latas, tazas y papeles.
+  - Versión «aesthetic»: aro de luz turquesa, tarjeta de playlist lo-fi, apuntes de cinco colores, plantita y tira LED rosa/turquesa.
+  - Puerta lateral al pasillo iluminado, con el cartel `NO MOLESTAR`.
+  - Escritorio limpio: temporizador circular 25:00 que corre y una hoja que se llena con lo que recuerda.
+- **Pósters 2D:**
+  - Reloj crema/rojo girando a lo loco (`03:00 AM`).
+  - Cortes secos LIBRO (crema) / CELULAR (negro, pantalla turquesa) en cada palabra, y la X negra sobre rojo de ¡ESO NO ES ESTUDIAR!.
+  - `CAPÍTULO 4`: el resaltador cubre toda la página, que acaba enmarcada como «Picasso», y saltan los bloques [C][O][L][O][R][E][A][R].
+  - Plano detalle de los ojos cerrados con el anillo rojo de cuenta atrás 3·2·1.
+  - Crema vacía con «…» durante el silencio, y la cabeza vacía con ojos en blanco y hojas en blanco que se van.
+  - LEER ≠ APRENDER (ojo sobre el libro contra cerebro encendido) y la tarjeta `PREGUNTA 1 · ¿Qué sabes?`.
+  - El cerebro con engranajes que se encienden en el drop, notas musicales que cruzan, aceleran en «funciona» y se apagan con «zzz» en «nunca lo obligas».
+  - El mismo cerebro en llamas sobre rojo: ¡PONLO A TRABAJAR!.
+  - La hoja de lo que recuerda, con los huecos marcados en rojo y `ESTUDIA ESTO`.
+  - Cierre negro/rojo: sentado de verdad, libro abierto, temporizador corriendo y el celular saliendo del cuadro.
+- **Física y cámara (reglas 7–9):**
+  - El celular va en su mano; el resaltador se levanta y se estampa contra la mesa con chispas amarillas.
+  - El examen cae girando y barre el escritorio bonito: aro, playlist, apuntes, plantita y celular salen en parábola con gravedad.
+  - Camina de perfil hacia la puerta, lanza el celular al pasillo y la puerta se cierra de golpe.
+  - Al estar sentado, su plano se adelanta para que el escritorio no lo atraviese.
+  - Planos de perfil o 3/4, nunca desde atrás; temblor en cada golpe.
+
+| Tiempo | Imagen | Audio |
+|---|---|---|
+| 0–3.5 s | Póster crema: reloj rojo girando a lo loco, `03:00 AM` | Reloj acelerado |
+| 3.5–6.6 s | Cuarto nocturno: encorvado con el celular, libro abierto que ni mira; `[ 3 HORAS = 0 ]` | Sello, golpe en «fraude» |
+| 6.6–12.95 s | LIBRO / CELULAR corte a corte; X negra sobre rojo | Golpes secos en cada palabra |
+| 12.95–18.84 s | Página subrayada entera, enmarcada «Picasso»; bloques COLOREAR | Resaltador frenético, pops de letras |
+| 18.84–20.5 s | Levanta el marcador y lo estampa contra la mesa (flash amarillo) | Golpe del marcador |
+| 20.5–23.8 s | Plano detalle: ojos cerrados, anillo rojo 3·2·1 | Tic-tac rápido |
+| 23.8–25.0 s | Crema vacía, «…» | Silencio seco (−40 dB) |
+| 25.0–29.73 s | Cabeza vacía y hojas en blanco; LEER ≠ APRENDER | Hojas |
+| 29.73–37.95 s | Escritorio «aesthetic»; el examen cae y lo barre todo | Caída del examen (33.0 s) |
+| 37.95–40.0 s | `PREGUNTA 1 · ¿Qué sabes?` | — |
+| 40.0–49.85 s | Drop: cerebro con engranajes; se apaga; en llamas ¡PONLO A TRABAJAR! | Engranajes, llamarada |
+| 49.85–51.0 s | Lanza el celular al pasillo; la puerta se cierra | Puerta (50.5 s) |
+| 51.0–54.78 s | Escritorio limpio: 25:00, cierra el libro y escribe | Temporizador, lápiz |
+| 54.78–57.4 s | La hoja de lo que recuerda, huecos en rojo, `ESTUDIA ESTO` | — |
+| 57.4–65.3 s | Sentado de verdad; `LIBRO ABIERTO` / `CELULAR AFUERA · ¡YA!` | Golpe final (64.25 s) |
+
+**Mezcla (QC sobre el MP4):** voz −14.0 LUFS; música bajo la voz −24.9..−26.7 dB (la voz 8.2–9.0 dB por encima); mezcla −13.2 LUFS, pico real −2.9 dBFS (limitador con sobremuestreo 4x para que el AAC no rebase); SFX clave en su sitio (marcador 19.33 s, examen 33.01 s, golpe final 64.27 s).
+
+```bash
+cd s5_e06
+npm install
+python3 audio.py                      # voz -14 LUFS, música empalmada con silencio seco, SFX y subtítulos (falla si algo no cumple)
+node render.cjs --stills 1.5,4.6,9.4,15.5,19.6,22.6,26,31,33.4,44.5,50.3,62
+node render.cjs                       # -> output/s5_e06_eso_es_colorear_es.mp4
+python3 qc.py                         # ffprobe + mezcla + SFX clave + output/preview_s5_e06_es.jpg
+```

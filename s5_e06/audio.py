@@ -1401,7 +1401,7 @@ def main():
     write_wav(os.path.join(BUILD, 'stem_musica.wav'), m)
     write_wav(os.path.join(BUILD, 'stem_sfx.wav'), np.stack([fx, fx], 1))
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', os.path.join(BUILD, 'audio_mix_raw.wav'), '-af',
-                    'alimiter=limit=0.70:attack=2:release=60:level=false', '-c:a', 'pcm_s16le', os.path.join(BUILD, 'audio_final.wav')], check=True)
+                    'aresample=192000,alimiter=limit=0.62:attack=1:release=60:level=false,aresample=48000', '-c:a', 'pcm_s16le', os.path.join(BUILD, 'audio_final.wav')], check=True)
     mix_lufs, mix_peak = measure(os.path.join(BUILD, 'audio_final.wav'))
 
     # ---- validación
