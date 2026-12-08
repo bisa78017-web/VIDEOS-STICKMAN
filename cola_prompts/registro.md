@@ -31,3 +31,4 @@
 | 2026-12-07 21:15 | 33_s4_e02_nadie_paga_arriendo.md | OK — S4E02 «Nadie paga tu arriendo» 65.8 s, narrado T4 (sala de reuniones, 05:00, sofá 10 AÑOS IGUAL, muelle, POWER OFF 50.55 s, puente dorado), voz −14.5 LUFS, MP4 −14.0 LUFS / −0.6 dBFS | d2799a8 |
 | 2026-12-07 22:07 | 34_s4_e03_precio_del_promedio.md | OK: output/s4_e03_precio_del_promedio_es.mp4 (79.8 s, -14.4 LUFS, voz ≥8 dB sobre música) + preview | 765e3db |
 | 2026-12-07 23:02 | 35_s4_e04_torpe_te_pasa_encima.md | OK: output/s4_e04_torpe_te_pasa_encima_es.mp4 (78.5 s, split-screen 3D, -14.3 LUFS, voz ≥8.2 dB sobre música, 3 CHING en 60.54/62.16/63.87 s) + preview | a469b72 |
+| 2026-12-08 00:03 | 36_s4_e05_historias_no_son_rectas.md | OK: output/s4_e05_historias_no_son_rectas_es.mp4 (81.3 s, 5 escenas 3D: valle con lluvia, libro que pasa página, zigzag en la montaña, calle 06:00 con reflejo, cima ámbar; -13.9 LUFS / -1.9 dBFS, voz ≥7.9 dB sobre música) + preview | e88b943 |
