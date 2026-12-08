@@ -1625,3 +1625,14 @@ Siete planos por fundido corto:
 | 47.2–58 s | La lluvia amaina, el pecho se enciende; se levanta (53.1 s) | Música en crecida desde 47.4 s |
 | 58–67.1 s | Sus manos abiertas con venas doradas | Latido (58.1–66.0 s) |
 | 67.1–78.8 s | Recoge y enciende la linterna (70.3 s); alba; camina de perfil, dolly-out | Click-whoosh; pasos; fade-out 77.5–78.8 s |
+
+Mezcla: MP4 −13.2 LUFS integrados, pico real −0.9 dBFS; voz −14.5 LUFS. La voz queda entre 8.2 y 9.4 dB sobre la música en cada frase. Música bajo la voz −29.1..−25.4 dB; pausas clave −20.1..−19.8 dB; último segundo −15.4 dB. Picos de los SFX clave: golpe sub 5.44 s, apoyo al levantarse 53.46 s y linterna 70.30 s. Audio codificado con `-aac_coder fast`.
+
+```bash
+cd s4_e08
+npm install
+python3 audio.py                      # voz -14.5 LUFS, ducking, SFX y subtítulos (falla si algo no cumple)
+node render.cjs --stills 3,9.5,14,19,30,44,50,55,62,69,71.5,77
+node render.cjs                       # -> output/s4_e08_nadie_viene_a_salvarte_es.mp4
+python3 qc.py                         # ffprobe + mezcla + SFX clave + output/preview_s4_e08_es.jpg
+```
