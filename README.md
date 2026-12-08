@@ -1781,3 +1781,59 @@ node render.cjs --stills 4,9.5,14,18,23,32.5,36.5,44,56,62.5,68,79
 node render.cjs                       # -> output/s4_e10_dia_no_rendirte_es.mp4
 python3 qc.py                         # ffprobe + mezcla + SFX clave + output/preview_s4_e10_es.jpg
 ```
+
+## 46. Temporada 5 · E01: ¡DEJA DE PEDIR PERMISO! — estreno T5 PUNK, formato narrado de alto voltaje (español, 100 % original) (`s5_e01/`)
+
+- **Archivos:**
+  - Vídeo: `output/s5_e01_deja_de_pedir_permiso_es.mp4` (49.5 s, 1080x1920, 30 fps; stickman a 12 fps).
+  - Hoja de contacto (6x2): `output/preview_s5_e01_es.jpg`.
+- **Voz:** `voces_t5/s5_e01_voz.mp3` (48.26 s) a −14 LUFS, compresión 3:1, pico real ≤ −0.8 dBFS.
+- **Música:** «The Rebel Path» (cello), desde 155.42 s para que el regreso del tema caiga en el drop de 31.1 s.
+  - Bajo la voz −23.4..−26.2 dB; la voz queda siempre 7.5–8.7 dB por encima.
+  - Pausas y clímax −15.8..−17.3 dB.
+  - Silencio seco a −40 dB entre 30.40 y 31.05 s (recoge el martillo).
+  - Último segundo −12.1 dB.
+- **Paleta punk:** carbón `#0A0A0C`, crema `#F4EFEA`, rojo `#EC1D16`, amarillo `#FFD600`, ámbar `#FF9E00`, cobalto `#2E6BFF`.
+- **Tipografía póster (estilo @liesyoutell2):**
+  - Inter Display Black en bloques de 2–4 palabras que golpean (escala 1.4 → 1 en 0.1 s), claves en rojo o amarillo, sin contorno negro sucio.
+  - Serif itálica (Liberation Serif) entre comillas para las excusas; en la cápsula van en tarjetas crema con icono (aplausos, nube con flecha, sello verde APROBADO) que se acumulan.
+  - Insignias `[ PERMISO ]`, `[ SIN EXCUSA ]` y `[ ADORNO EDUCADO ]` (tachada), inclinadas ±2° con microvibración.
+  - La zona del texto cambia en cada plano y se elige sola para no tapar nunca una cabeza (regla 12), siempre dentro de la zona segura.
+- **Decorados 3D:**
+  - Taller industrial con neón cobalto, vigas en I, focos amarillos colgantes, banco de trabajo, bidones y palés.
+  - La cápsula-molde de cemento y vidrio grueso, con grietas que se acumulan con cada golpe.
+  - Calendario «TU VIDA» que arde.
+  - Puerta de acero gigante con bisagras que salen volando.
+  - Pasillo de jaulas con pasarela elevada: los grises miran desde arriba con ojos almendrados rojos y amarillos.
+  - Ciudad nocturna de neón: asfalto mojado, charcos, farolas y cables.
+- **Física y contactos (regla 9):**
+  - El puño toca el vidrio en cada golpe.
+  - La cara del martillo toca el vidrio exactamente en cada martillazo, con el swing dentro de la cápsula.
+  - 46 fragmentos de vidrio y cemento en carriles que no se cruzan ni caen en la línea por la que camina.
+  - La planta del pie se clava en la puerta en el instante de la patada; la puerta cae sobre su canto y queda plana, y él camina por encima.
+
+| Tiempo | Imagen | Audio |
+|---|---|---|
+| 0–8.3 s | Plano detalle del puño contra el vidrio de la cápsula; plano medio entre barrotes; 3/4 a través del vidrio; tarjetas de excusas | Puñetazos en el vidrio |
+| 8.3–10.0 s | Póster rojo ¡DESPIERTA!, grito y onda expansiva | Whoosh de póster |
+| 10.0–19.47 s | Pasillo de jaulas: camina encorvado de perfil con el cartel `[ PERMISO ]`; contrapicado de los que miran; primer plano | Pasos |
+| 19.47–23.8 s | Póster crema: reloj rojo que corre hacia atrás, reverencia | Reloj al revés |
+| 23.8–27.4 s | Plano detalle: los ojos se encienden en amarillo | — |
+| 27.4–30.4 s | Reloj de paletas 20 → 30 → 45 → 60 sobre el calendario que arde; ¡NADA! | Calendario ardiendo |
+| 30.4–31.1 s | Silencio seco: recoge el martillo, chispas ámbar | Silencio (−40 dB) |
+| 31.1–36.86 s | Drop: grietas de oro, martillazos; plano detalle del impacto | Subbajo y golpes |
+| 36.86–38.75 s | ¡RÓMPELO!: estalla el molde, destello crema de 3 fotogramas, sale | Martillazo de cemento y vidrio |
+| 38.75–42.95 s | ¡TÍRALA ABAJO!: patada frontal de perfil, cae la puerta, explosión de luz; camina por encima | Puerta derribada |
+| 42.95–45.1 s | Póster amarillo/negro con ondas de sonido y el sello tachado | Ondas de ruido |
+| 45.1–49.5 s | Travelling lateral por la ciudad de neón; clava el martillo; `SIN PERMISO` / `TOMA LO TUYO HOY` | Golpe final (48.3 s) |
+
+Mezcla: MP4 −13.0 LUFS integrados, pico real −0.8 dBFS; voz −14.0 LUFS. La voz queda entre 8.0 y 8.3 dB sobre la música en cada frase. Picos de los SFX clave: martillazo 36.91 s, patada 39.48 s y golpe final 48.33 s.
+
+```bash
+cd s5_e01
+npm install
+python3 audio.py                      # voz -14 LUFS, música punk con silencio seco, SFX y subtítulos (falla si algo no cumple)
+node render.cjs --stills 1.3,6.5,9,14,21.5,25.5,28.8,32.3,36.95,39.5,44,48.8
+node render.cjs                       # -> output/s5_e01_deja_de_pedir_permiso_es.mp4
+python3 qc.py                         # ffprobe + mezcla + SFX clave + output/preview_s5_e01_es.jpg
+```
