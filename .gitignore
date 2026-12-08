@@ -118,6 +118,8 @@ output/*
 !output/preview_s4_e09_es.jpg
 !output/s4_e10_dia_no_rendirte_es.mp4
 !output/preview_s4_e10_es.jpg
+!output/s5_e01_deja_de_pedir_permiso_es.mp4
+!output/preview_s5_e01_es.jpg
 
 # Temporales de build del piloto (frames, segmentos, audio intermedio)
 piloto_01/build/
@@ -162,6 +164,7 @@ s4_e07/build/
 s4_e08/build/
 s4_e09/build/
 s4_e10/build/
+s5_e01/build/
 *.mkv
 *.wav
 package-lock.json.bak
