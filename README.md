@@ -1895,3 +1895,71 @@ node render.cjs --stills 1,7,11,14.5,17.5,22.6,25.5,28,31,31.6,35.4,37,38.8,40,4
 node render.cjs                       # -> output/s5_e02_suelta_esa_pantalla_es.mp4
 python3 qc.py                         # ffprobe + mezcla + SFX clave + output/preview_s5_e02_es.jpg
 ```
+
+## 48. Temporada 5 · E03: ¡QUE TE DUELA, PERO NO TE RINDAS! — T5 PUNK, formato narrado de alto voltaje (español, 100 % original) (`s5_e03/`)
+
+- **Archivos:**
+  - Vídeo: `output/s5_e03_que_te_duela_es.mp4` (46.2 s, 1080x1920, 30 fps; stickman a 12 fps).
+  - Hoja de contacto (6x2): `output/preview_s5_e03_es.jpg`.
+- **Voz:** `voces_t5/s5_e03_voz.mp3` (44.92 s) a −14 LUFS, con las respiraciones agitadas intactas y pico real ≤ −0.8 dBFS.
+- **Música:** «33 - Turbo Killer» [T5 Punk], desde 19.60 s.
+  - El intro contenido crece bajo la tormenta.
+  - La entrada salvaje del tema (39.23 s del archivo) cae exacta en el drop de 19.63 s.
+  - Bajo la voz −23.8..−29.3 dB; la voz queda siempre 8.2–9.1 dB por encima.
+  - Pausas −15.6..−17 dB.
+  - Silencio seco a −40 dB entre 19.00 y 19.58 s (plano detalle de los ojos ardiendo).
+  - Último segundo −12 dB.
+- **Paleta:** obsidiana `#09090B`, rojo sangre `#E51C23`, naranja forja `#FF6B00`, crema `#F6F1EA`, oro `#FFC300`, azul tormenta `#2855FF`.
+- **Tipografía póster (estilo @liesyoutell2):**
+  - Bloques de 1–4 palabras en mayúsculas ultra negras que golpean con micro-temblor; claves en rojo, azul o naranja.
+  - Sello crema en serif itálica con «una excusa bonita».
+  - Medidor `[ RESISTENCIA: 1% ]` rojo parpadeando que sube en la forja y estalla en `[ OVERDRIVE ]` dorado con el grito.
+  - Insignia `[ SIN NEGOCIAR ]`.
+  - El texto nunca tapa una cabeza y siempre queda dentro de la zona segura.
+- **Decorados 3D:**
+  - Pista industrial bajo tormenta azul: asfalto mojado con carriles y charcos, contenedores, valla de malla, farolas de sodio, bidones, tuberías y torre de focos.
+  - Lluvia inclinada, salpicaduras y relámpagos.
+  - Muro de acero de 91 placas remachadas con franja de peligro.
+  - Cama gigante con la almohada boxeadora (guantes rojos, guiño a la referencia).
+  - Forja con horno incandescente, yunque, cadenas, pilares con antorchas y suelo con canales de metal fundido.
+  - Burbujas `[ PARA YA ]` `[ RÍNDETE ]` `[ NO PUEDES ]`… orbitando al héroe.
+- **Pósters 2D:**
+  - Flash crema ¡BIEN!.
+  - Planos detalle de piernas con rayos, sien palpitando y manos en el asfalto.
+  - Rojo ¡PERFECTO! con ondas.
+  - Ojos ardiendo en naranja.
+  - Diagonal naranja/negro con yunque y chispas.
+  - Tarjeta FÁCIL = CUALQUIERA tachada en rojo y tarjeta negra CÓMODO = 0 VALOR partida en dos.
+  - Crema/rojo ¡LEVÁNTATE!.
+- **Física y cámara (reglas 7–9):**
+  - Los que se rinden caminan de perfil con pisadas reales.
+  - La carrera es de perfil con cámara lateral, y el puño toca el muro exactamente en el impacto (40.75 s).
+  - Las placas del centro salen volando hacia el cielo de fuego (contraplano desde el otro lado, de frente 3/4) y caen en el suelo como escombros.
+  - La cámara nunca queda detrás del muro; temblor en cada golpe.
+
+| Tiempo | Imagen | Audio |
+|---|---|---|
+| 0–1.94 s | Tormenta: una rodilla en el asfalto mojado, jadeando; `[ RESISTENCIA: 1% ]` | Lluvia, trueno |
+| 1.94–3.02 s | Flash crema ¡BIEN!, mirada feroz | Whoosh + golpe |
+| 3.02–7.7 s | Planos detalle: piernas con rayos, sien palpitando, manos en el asfalto | Latidos |
+| 7.7–9.62 s | Levanta la mirada; póster rojo ¡PERFECTO! con temblor brutal | Golpe |
+| 9.62–19.0 s | Los demás dan media vuelta y caminan de perfil hacia la cama gigante; sello «una excusa bonita»; él se queda solo frente al muro | Lluvia, truenos, sello |
+| 19.0–19.6 s | Silencio: sus ojos se encienden en naranja forja | Silencio (−40 dB) |
+| 19.6–20.87 s | Drop: ¡QUE DUELA!, yunque y chispas | Yunque |
+| 20.87–24.08 s | La forja: meteoros incandescentes lo golpean, las grietas kintsugi se encienden | Impactos |
+| 24.08–29.28 s | FÁCIL = CUALQUIERA (tachado) → CÓMODO = 0 VALOR (partida) | Tachón, tarjeta rota |
+| 29.28–37.49 s | Las burbujas de rendición lo rodean; se inclina y GRITA: onda dorada que las revienta; `[ OVERDRIVE ]` | Susurros, onda expansiva |
+| 37.49–39.75 s | ¡LEVÁNTATE! (crema/rojo); se sacude polvo de oro | Remate, polvo |
+| 39.75–41.73 s | Carrera de perfil, puñetazo: el muro se agrieta en rojo y revienta hacia el cielo de fuego | Muro de acero reventado |
+| 41.73–46.2 s | De pie entre los escombros con aura dorada; `QUE DUELA TODO` / `MENOS RENDIRTE` | Golpe final (44.75 s) |
+
+Mezcla: MP4 −11.7 LUFS integrados, pico real −0.8 dBFS; voz −14.0 LUFS. La voz queda 8.1–9.0 dB sobre la música en cada frase. Picos de los SFX clave: yunque del drop 19.63 s, muro reventado 40.82 s y golpe final 44.77 s.
+
+```bash
+cd s5_e03
+npm install
+python3 audio.py                      # voz -14 LUFS, música con silencio seco, SFX y subtítulos (falla si algo no cumple)
+node render.cjs --stills 1,2.5,9.2,11,17,19.3,20.2,22.3,28.6,36.3,41.3,45.5
+node render.cjs                       # -> output/s5_e03_que_te_duela_es.mp4
+python3 qc.py                         # ffprobe + mezcla + SFX clave + output/preview_s5_e03_es.jpg
+```
