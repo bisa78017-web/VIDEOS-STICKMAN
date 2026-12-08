@@ -41,3 +41,4 @@
 | 2026-12-08 12:06 UTC | 43_s5_e02_suelta_esa_pantalla.md | OK: output/s5_e02_suelta_esa_pantalla_es.mp4 (47.4 s, -12.5 LUFS, QC OK) | d322ec3 |
 | 2026-12-08 12:58 UTC | 44_s5_e03_que_te_duela.md | OK: output/s5_e03_que_te_duela_es.mp4 (46.2 s, -11.7 LUFS, QC OK) | 675a840 |
 | 2026-12-08 13:53 UTC | 45_s5_e04_tiempo_te_pasa_encima.md | OK: output/s5_e04_tiempo_te_pasa_encima_es.mp4 (39.3 s, -12.7 LUFS, QC OK) | b3a1095 |
+| 2026-12-08 14:34 UTC | 46_s5_e05_traguen_cada_duda.md | OK: output/s5_e05_traguen_cada_duda_es.mp4 (43.8 s, -13.1 LUFS, QC OK) | ad149f7 |
