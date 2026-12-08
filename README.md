@@ -1573,3 +1573,55 @@ node render.cjs --stills 5,13,18.2,22,24.2,27,31,38.6,44,49.4,56,67
 node render.cjs                       # -> output/s4_e07_actua_como_quieres_ser_es.mp4
 python3 qc.py                         # ffprobe + mezcla + SFX clave + output/preview_s4_e07_es.jpg
 ```
+
+## 43. Temporada 4 · E08: NADIE VIENE A SALVARTE — formato narrado cinematográfico (español, 100 % original) (`s4_e08/`)
+
+Video vertical de exactamente 78.8 s (`output/s4_e08_nadie_viene_a_salvarte_es.mp4`). Octavo episodio de la temporada 4: guion narrado (`voces_t4/s4_e08_voz.mp3`, 77.78 s) sobre el instrumental 30 (tramo 25.0–103.8 s), subtítulos editoriales sincronizados palabra a palabra y el estilo de siempre (stickman 2D de tinta kintsugi a 12 fps sobre escenas 3D a 30 fps, Noir Ámbar con contraste azul frío).
+
+Un solo decorado en capas, una parada de autobús de madrugada bajo la lluvia:
+- marquesina de chapa con cristal trasero, fluorescente y letrero LED `PRÓXIMO --:--`;
+- panel `LÍNEA 0 · SIN SERVICIO`, poste `BUS` y papelera;
+- banco de madera y el gran reloj de estación en el cristal;
+- acera de losas mojadas con charcos que reflejan las farolas frías, bordillo y carretera vacía con su línea discontinua;
+- valla y edificios oscuros con pocas ventanas;
+- a la derecha, un camino de losas entre rocas y hierba que se abre al horizonte del alba.
+
+Siete planos por fundido corto:
+1. **La parada (0–7.6 s).** Sentado en el banco, mira la acera vacía. Con el golpe sub de «Nadie viene a salvarte» (5.3 s) el fluorescente parpadea y la cámara tiembla.
+2. **Los espejismos (7.6–21.7 s).** Sobre la calzada aparecen en azul frío:
+   - un dado y billetes `$ 1000` flotando (8.4 s);
+   - una silueta punteada que le tiende la mano (12.1 s);
+   - el letrero LED `LUNES PERFECTO` (17.4 s).
+   
+   Cada uno se deshace en humo azul que sube; el último, antes, parpadea y se apaga. Él levanta la cabeza con cada uno y la vuelve a bajar.
+3. **El reloj (21.7–40.9 s).** Encorvado, codos en las rodillas, con el gran reloj detrás. De 27.7 a 39.7 s el minutero se acelera hasta girar sin piedad y luego frena.
+4. **Primer plano (40.9–47.2 s).** La cabeza hundida, solo, bajo la lluvia.
+5. **«Pero» (47.2–58 s).** La lluvia amaina, el cielo se aclara un poco y las grietas kintsugi de su pecho se encienden en ámbar. Al decir «significa» (53.1 s) se levanta del banco y se sacude el agua fría.
+6. **Sus manos (58–67.1 s).** Primer plano de sus propias manos abiertas frente a la cara, con venas doradas que brillan, sobre un latido tranquilo.
+7. **La linterna (67.1–78.8 s).** Se agacha y toma del asa la linterna que estaba apagada en el suelo. Al decir «Enciende» (70.3 s) un destello ámbar inunda la estación:
+   - la lluvia se seca;
+   - los charcos y el cielo pasan al alba;
+   - el sol se abre a la derecha.
+   
+   Camina de perfil por el camino de piedra con la luz en la mano mientras la cámara hace un dolly-out continuo.
+
+- **cero clipping (regla 9):**
+  - Sentado, el plano se adelanta (`pull`) y los pies quedan apoyados en el suelo delante del banco (IK de piernas).
+  - Al levantarse, los pies pasan a su sitio de pie; en el agachado, la mano derecha va al asa real de la linterna 3D, que desde ese instante se dibuja en su mano.
+  - Bajo la marquesina no llueve.
+  - Revisado con recortes a resolución completa: banco (3 s y 52 s), mano en la linterna (69 s) y la marcha (73.5 s).
+- **regla 8:** la única caminata es de perfil o 3/4 hacia la derecha; nunca de espaldas.
+- **mezcla:** se valida en `audio.py` y sobre el MP4 en `qc.py`.
+  - SFX a −18.5..−21.5 dB: lluvia nocturna sobre chapa y asfalto (0–46 s), golpe sub-bass seco (5.3 s), tictac de reloj que se acelera (27.7–39.7 s), latido tranquilo (58.1–66.0 s) y el CLICK-WHOOSH cálido de la linterna (70.3 s).
+  - El apoyo al levantarse y los pasos en el camino, a −27..−28 dB.
+  - La música sube en las pausas clave (tras «salvarte», «faltan», «fácil», «esperarte» y «decisión») y desde «Pero» (47.4 s) crece en una rampa larga hasta la linterna y el cierre. Termina con un fade-out de 77.5 a 78.8 s.
+
+| Tiempo | Imagen | Audio |
+|---|---|---|
+| 0–7.6 s | Parada nocturna bajo la lluvia; el fluorescente parpadea | Lluvia; golpe sub (5.3 s) |
+| 7.6–21.7 s | Espejismos azules: suerte, persona mágica, `LUNES PERFECTO`; se deshacen en humo | Lluvia |
+| 21.7–40.9 s | Encorvado; el gran reloj gira cada vez más rápido | Tictac acelerado (27.7–39.7 s) |
+| 40.9–47.2 s | Primer plano, cabeza hundida | Lluvia; pausa tras «esperarte» |
+| 47.2–58 s | La lluvia amaina, el pecho se enciende; se levanta (53.1 s) | Música en crecida desde 47.4 s |
+| 58–67.1 s | Sus manos abiertas con venas doradas | Latido (58.1–66.0 s) |
+| 67.1–78.8 s | Recoge y enciende la linterna (70.3 s); alba; camina de perfil, dolly-out | Click-whoosh; pasos; fade-out 77.5–78.8 s |
