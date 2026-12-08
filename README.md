@@ -1673,3 +1673,23 @@ Siete planos:
   - SFX a −18.5..−21 dB: aplausos huecos con burbujas que se apagan rápido (11.1–22 s), combustible que se vacía (28.1 s), cierre seco de la puerta (47.6 s), hojas del calendario (58.6–66 s) y resonancia cálida majestuosa al revelar la obra (66.9 s).
   - Pasos suaves a −28 dB.
   - La música sube en las pausas clave y crece desde «Guarda toda esa energía» (58.8 s). Termina con un fade-out de 78.2 a 79.6 s.
+
+| Tiempo | Imagen | Audio |
+|---|---|---|
+| 0–23.65 s | Mesa azul: cuenta el plan; chispas → estrellas azules; `FUEGO 100% → 15%` | Aplausos huecos (11.1–22 s) |
+| 23.65–33.2 s | Escritorio nocturno, hoja en blanco; `FUEGO 5%`; cabeza sobre la mesa | Combustible vaciándose (28.1 s) |
+| 33.2–46.7 s | Máscaras amables; las sombras se ríen al darse la vuelta; se levanta | Pausa tras «abandonas» |
+| 46.7–58.45 s | Cierra la puerta del taller, celular boca abajo, guarda la luz | `CLACK` (47.6 s) |
+| 58.45–66.55 s | Time-lapse `MES 1 → MES 6`, esculpe la obra dorada; `FUEGO 100%` | Hojas del calendario |
+| 66.55–79.6 s | Abre las puertas: los de la mesa miran en silencio; sereno de perfil, dolly-out | Resonancia (66.9 s); fade-out 78.2–79.6 s |
+
+Mezcla: MP4 −14.2 LUFS integrados, pico real −1.6 dBFS; voz −14.5 LUFS. La voz queda entre 8.1 y 9.8 dB sobre la música en cada frase. Música bajo la voz −26.6..−24.7 dB; pausas clave −21.8..−19.4 dB; último segundo −18.5 dB. Picos de los SFX clave: combustible 28.52 s, puerta 47.60 s y resonancia de la obra 67.35 s. Audio codificado con `-aac_coder fast`.
+
+```bash
+cd s4_e09
+npm install
+python3 audio.py                      # voz -14.5 LUFS, ducking, SFX y subtítulos (falla si algo no cumple)
+node render.cjs --stills 4,12,18,26,31,38,42.5,47.3,55,61,64.5,77
+node render.cjs                       # -> output/s4_e09_precio_del_silencio_es.mp4
+python3 qc.py                         # ffprobe + mezcla + SFX clave + output/preview_s4_e09_es.jpg
+```
