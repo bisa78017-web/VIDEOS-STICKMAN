@@ -48,7 +48,7 @@ SUBS = [
     'A LA OBSESIÓN NO LE IMPORTA', 'QUIÉN ESTÉ *MIRANDO*.',
     '¿*ORGULLO*? TU ORGULLO', 'PREFIERE *FRACASAR* SOLO', 'ANTES QUE PEDIR *AYUDA*', 'O VOLVER A EMPEZAR DESDE *CERO*.',
     'LA OBSESIÓN HACE', 'LO QUE *HAGA FALTA*', 'PARA *APRENDER* Y *AVANZAR*.',
-    'LOS OBSESIONADOS NO ESPERAN SENTIRSE *MOTIVADOS*.', 'NO ESPERAN UN *PLAN PERFECTO*.',
+    'LOS *OBSESIONADOS*', 'NO ESPERAN SENTIRSE *MOTIVADOS*.', 'NO ESPERAN UN *PLAN PERFECTO*.',
     'NO ESPERAN QUE NADIE', 'CREA EN *ELLOS*.',
     'LO HACEN INCLUSO CUANDO', 'EL MUNDO ENTERO LES DICE', 'QUE ESTÁN *PERDIENDO EL TIEMPO*.',
     'PIERDEN *FIESTAS*.', 'PIERDEN HORAS DE *SUEÑO*.', 'Y *SIGUEN*.',
@@ -69,7 +69,7 @@ FIRE = 55.8
 SUB_PULSE = (72.0, 80.0)
 EMO_AFTER = ['obsesion', 'gota', 'mirando', 'avanzar', 'ellos']      # pausas clave: la música respira
 # pasos (instante de la primera pisada, periodo, número de pisadas); la imagen apoya los pies en estos mismos tiempos
-STEPS = dict(cem=[19.45, 0.52, 6], street=[40.55, 0.56, 23], slope=[57.6, 0.64, 15], peak=[67.9, 0.6, 7])
+STEPS = dict(cem=[17.9, 0.52, 9], wall=[32.9, 0.45, 8], street=[40.55, 0.56, 23], slope=[57.6, 0.64, 15], peak=[67.9, 0.6, 7])
 rng = np.random.default_rng(31)
 
 
@@ -1124,6 +1124,13 @@ def sub_pulse(dur, period=1.0):
     return (out + drone) * np.clip(t / 0.3, 0, 1) * np.clip((dur - t) / 0.6, 0, 1)
 
 
+def anvil_tink():
+    """Martillazo en el yunque: golpe metálico agudo y corto."""
+    n = int(0.5 * SR); t = t_axis(n)
+    metal = sum(g * np.sin(2 * np.pi * f * t + rng.random() * 6) * np.exp(-t / d) for f, g, d in [(1180, 1.0, 0.09), (2730, 0.6, 0.06), (4120, 0.35, 0.04), (620, 0.4, 0.05)])
+    return room(metal + noise_band(n, 2000, 8000) * np.exp(-t / 0.006) * 0.5, 0.2, 0.3)
+
+
 def foot_times(name):
     t0, per, cnt = STEPS[name]
     return [t0 + per * k for k in range(cnt)]
@@ -1217,6 +1224,12 @@ def main():
     add('pulso_subbass', sub_pulse(SUB_PULSE[1] - SUB_PULSE[0]), SUB_PULSE[0], -20.0)
     for p in foot_times('cem'):
         put(fx, at_level(soft_step(0.8), -28.0), p)
+    SHOP0 = 54.2                                                        # martillazos en el yunque (mismo ritmo que la imagen)
+    k = 1
+    while SHOP0 + 0.5 * k < 57.0:
+        put(fx, at_level(anvil_tink(), -27.0), SHOP0 + 0.5 * k); k += 1
+    for p in foot_times('wall'):
+        put(fx, at_level(soft_step(0.8), -28.5), p)
     for p in foot_times('street'):
         put(fx, at_level(soft_step(0.8), -28.5), p)
     for p in foot_times('slope'):

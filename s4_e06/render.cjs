@@ -1,5 +1,5 @@
 // Render cuadro a cuadro: Chromium headless (Playwright) -> JPEG -> FFmpeg (H.264 + AAC).
-//   node render.cjs                       video completo -> ../output/s4_e05_historias_no_son_rectas_es.mp4
+//   node render.cjs                       video completo -> ../output/s4_e06_cementerio_del_talento_es.mp4
 //   node render.cjs --stills 1,8,13.5     PNGs sueltos en build/stills/ (para revisar rápido)
 //   node render.cjs --safe ...            dibuja la guía de zonas seguras de TikTok
 //   node render.cjs --workers 3           cuántos Chromium en paralelo (por defecto 3)
@@ -13,7 +13,7 @@ const HERE = __dirname;
 const ROOT = path.dirname(HERE);
 const BUILD = path.join(HERE, 'build');
 const OUT_DIR = path.join(ROOT, 'output');
-const OUT = path.join(OUT_DIR, 's4_e05_historias_no_son_rectas_es.mp4');
+const OUT = path.join(OUT_DIR, 's4_e06_cementerio_del_talento_es.mp4');
 
 const args = process.argv.slice(2);
 const opt = (name, def) => { const i = args.indexOf('--' + name); return i < 0 ? def : (args[i + 1] && !args[i + 1].startsWith('--') ? args[i + 1] : true); };
