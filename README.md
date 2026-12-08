@@ -1837,3 +1837,61 @@ node render.cjs --stills 1.3,6.5,9,14,21.5,25.5,28.8,32.3,36.95,39.5,44,48.8
 node render.cjs                       # -> output/s5_e01_deja_de_pedir_permiso_es.mp4
 python3 qc.py                         # ffprobe + mezcla + SFX clave + output/preview_s5_e01_es.jpg
 ```
+
+## 47. Temporada 5 · E02: ¡SUELTA ESA PANTALLA! — T5 PUNK, formato narrado de alto voltaje (español, 100 % original) (`s5_e02/`)
+
+- **Archivos:**
+  - Vídeo: `output/s5_e02_suelta_esa_pantalla_es.mp4` (47.4 s, 1080x1920, 30 fps; stickman a 12 fps).
+  - Hoja de contacto (6x2): `output/preview_s5_e02_es.jpg`.
+- **Voz:** `voces_t5/s5_e02_voz.mp3` (46.19 s) a −14 LUFS, pico real ≤ −0.8 dBFS.
+- **Música:** «32 - Opr» [T5 Punk], desde 106.52 s para que el drop caiga en 31.38 s.
+  - Bajo la voz −23..−25 dB; la voz queda siempre 7.9–8.3 dB por encima.
+  - Pausas −17 dB.
+  - Silencio seco a −40 dB entre 30.82 y 31.34 s (el puño se cierra sobre el cable).
+  - Último segundo −12 dB.
+- **Paleta:** negro `#07080D`, cian `#00E5FF`, magenta `#FF006E`, crema `#F4EFEA`, fuego `#FF5E00`, oro `#FFC300`.
+- **Tipografía póster (estilo @liesyoutell2):**
+  - Bloques de 2–4 palabras en mayúsculas ultra negras; claves en magenta, cian o naranja.
+  - Serif itálica entre comillas para la excusa «no tienes tiempo».
+  - Insignias `[ 03:00 HRS SCROLL ]`, `[ ❚❚ EN PAUSA ]` (parpadea sobre la cabeza), `[ 6" ]`, `[ 15 SEGUNDOS ]` y `[ EXCUSAS ]`.
+  - El texto nunca tapa una cabeza y siempre queda dentro de la zona segura.
+- **Decorados:**
+  - Cuarto oscuro con rejilla de neón cian, sofá, 7 pantallas flotantes con feed animado y tres pantallas gigantes (entrenan / construyen / VIVEN).
+  - Cables brillantes que lo atan al sofá.
+  - Teléfono monumental de 6" que estalla en 40 fragmentos de vidrio cian con chispas naranjas.
+  - Marco de pantalla gigante que él cruza de un salto, de perfil, hacia un amanecer naranja con camino, árboles y rocas.
+  - Escenario con LED, truss, telones, 7 focos naranja/magenta/cian y público en silueta.
+- **Pósters 2D:**
+  - Ojo con el feed reflejado en la pupila.
+  - Correa digital desde un teléfono gigante (magenta).
+  - Balanza: el trofeo SUEÑOS sale volando y la tarjeta `00:15` la desploma (crema).
+  - Máquina de excusas que imprime «No tengo tiempo.» y el ticket que arde (negro).
+  - Puño con venas kintsugi.
+  - SUDOR REAL / GOLPES REALES / RESULTADOS REALES (crema, magenta, naranja).
+- **Cámara:** caminatas de perfil o 3/4, con la cámara de lado, nunca por detrás; temblor en cada golpe; dos planos detalle (ojo y puño).
+
+| Tiempo | Imagen | Audio |
+|---|---|---|
+| 0–2.6 s | Plano detalle del ojo con el feed en la pupila, zoom-out | Zumbido de pantallas |
+| 2.6–13.62 s | Cuarto oscuro: hundido en el sofá entre pantallas; las tres pantallas gigantes; `[ ❚❚ EN PAUSA ]` | Zumbido, notificaciones |
+| 13.62–15.5 s | Póster magenta: correa desde el teléfono, ¡TE ESTÁN DOMESTICANDO! | Whoosh, zap |
+| 15.5–20.3 s | Teléfono monumental de 6" brillando en cian | Zumbido |
+| 20.3–23.3 s | Póster crema: la balanza, SUEÑOS → `[00:15]` | Caída de la balanza |
+| 23.3–26.5 s | La máquina imprime «No tengo tiempo.» con sello `[ EXCUSAS ]` | Impresora |
+| 26.5–30.78 s | Negro: el ticket arde; ¡SÍ TIENES TIEMPO! | Fuego |
+| 30.78–31.38 s | Silencio: el puño se cierra sobre el cable, venas naranjas | Silencio (−40 dB) |
+| 31.38–35.75 s | Drop: estrella el teléfono (vidrio cian, chispas, temblor); corre y salta a través de la pantalla | Vidrio, marco roto |
+| 35.75–38.2 s | Amanecer naranja: aterriza y camina de perfil | Pasos |
+| 38.2–42.35 s | SUDOR REAL / GOLPES REALES / RESULTADOS REALES | Golpes |
+| 42.35–47.4 s | Escenario con focos; brazos abiertos con aura kintsugi; `DEJA DE MIRAR` / `SÉ EL ESPECTÁCULO` | Golpe final (46.2 s) |
+
+Mezcla: MP4 −12.5 LUFS integrados, pico real −0.8 dBFS; voz −14.0 LUFS. La voz queda 8.0 dB sobre la música en cada frase (música −23.2..−25.7 dB bajo la voz). Picos de los SFX clave: chispazo del puño 30.89 s (pegado al estallido del teléfono de 31.4 s), salto a través de la pantalla 35.65 s y golpe final 46.21 s.
+
+```bash
+cd s5_e02
+npm install
+python3 audio.py                      # voz -14 LUFS, música con silencio seco, SFX y subtítulos (falla si algo no cumple)
+node render.cjs --stills 1,7,11,14.5,17.5,22.6,25.5,28,31,31.6,35.4,37,38.8,40,41.5,46.8
+node render.cjs                       # -> output/s5_e02_suelta_esa_pantalla_es.mp4
+python3 qc.py                         # ffprobe + mezcla + SFX clave + output/preview_s5_e02_es.jpg
+```

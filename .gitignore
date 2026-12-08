@@ -169,3 +169,5 @@ s5_e01/build/
 *.wav
 package-lock.json.bak
 s5_e02/build/
+!output/s5_e02_suelta_esa_pantalla_es.mp4
+!output/preview_s5_e02_es.jpg
