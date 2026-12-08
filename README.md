@@ -2288,3 +2288,75 @@ node render.cjs --stills 1.5,9.5,14,21,25.5,28.9,33,37.5,43,50.5,57,62
 node render.cjs                       # -> output/s5_e08_sin_motivacion_videos_es.mp4
 python3 qc.py                         # ffprobe + mezcla + SFX clave + output/preview_s5_e08_es.jpg
 ```
+
+## 54. Temporada 5 · E09: ¿«ESTOY PLANEANDO»? ¡ESTÁS JUGANDO A LA OFICINA! — T5 PUNK, formato narrado de alto voltaje (español, 100 % original) (`s5_e09/`)
+
+- **Archivos:**
+  - Vídeo: `output/s5_e09_jugando_a_la_oficina_es.mp4` (68.9 s, 1080x1920, 30 fps; stickman a 12 fps).
+  - Hoja de contacto (6x2): `output/preview_s5_e09_es.jpg`.
+- **Voz:** `voces_t5/s5_e09_voz.mp3` (67.73 s) a −14 LUFS, pico real ≤ −0.8 dBFS.
+- **Música:** «39 - Roller Mobster» [T5 Punk], un solo tramo desde el segundo 14.79 del archivo.
+  - El synthwave agresivo entra a tope en el primer cuadro.
+  - Silencio seco de 30.25 a 30.98 s: la pared de papel se agrieta en naranja.
+  - La entrada brutal del tema (45.80 s del archivo) cae exacta en el drop de ¡DESPIERTA! (31.01 s).
+  - La voz queda siempre 7.8–9.5 dB por encima de la música; pausas −17.4..−15.6 dB; silencio seco a −40 dB; último segundo −12.0 dB.
+- **Paleta:** carbón `#08090E`, azul cobalto eléctrico `#1B5CFF`, naranja peligro `#FF5500`, lima neón `#B8FF00`, crema `#F4EFEA`, oro kintsugi `#FFC300`.
+- **Tipografía póster:**
+  - Bloques de 2–4 palabras en mayúsculas ultra negras, con claves en naranja, lima o cobalto.
+  - Burlas en serif cursiva entre comillas: «planeando», «maestro», «genio», «estoy investigando».
+  - Marcadores `[ BORRADORES: 0 ]`, `[ MIEDO AL RIDÍCULO ]` y `[ JUGANDO A LA OFICINA ]`.
+  - Contadores: `#1 → #10 PUBLICADO` y `+2 AÑOS DE VENTAJA`, `INTENTO #1 → #100`, `TUTORIALES ABIERTOS: 10 → 0`, reloj `48:00:00`, `VERSIÓN 1 · FEA` y `ROUND 1`.
+  - Los subtítulos van arriba o abajo, nunca sobre la cabeza, los contadores ni el título final (regla 12b).
+- **Decorados 3D:**
+  - **Oficina cobalto:**
+    - Pizarra gigante `PLAN MAESTRO v14`, con flechas y post-its, y calendario `6 MESES`.
+    - Ventana a la ciudad, fluorescentes y estantería de carpetas de colores.
+    - Escritorio con la hoja en blanco, el portátil en un tutorial y libretas nuevas sin abrir; silla y planta.
+    - La pared de papel crema «Estoy investigando...», donde se esconde.
+  - **Pista industrial:** hormigón, líneas lima con marcas de metros, vigas de acero, lámparas de sodio, contenedores y el cartel `PUBLICA · FALLA · REPITE`.
+  - **Escalera monumental:**
+    - El peldaño #1 es tosco, chueco y humeante.
+    - Los demás pasan del gris al oro: `#10`, `#50`, `#100`.
+    - Columnas con focos.
+  - **Ring de boxeo:** lona `48 H · VERSIÓN 1`, cuerdas cobalto/naranja/lima, tres reflectores de color, público en sombra y humo.
+- **Pósters 2D:**
+  - La pila: TUTORIAL, LIBRETA y CALENDARIO caen uno tras otro mientras él la señala orgulloso.
+  - Fondo cobalto: escritorio de juguete, corbata de papel, la torre de bloques `IMPERIO` que se tambalea, el sello `[ JUGANDO A LA OFICINA ]` y la corona de papel con «genio».
+  - La biblioteca holográfica de todo el conocimiento (`INFO: 100%`) se encoge hasta caber en el celular.
+  - ¡DESPIERTA! en naranja, con el despertador gigante que salta.
+  - Tres «A» casi iguales bajo la lupa (`v1`, `v2`, `v37`) y `PUBLICADOS: 0`.
+  - El bloque lima tosco `FEO PUBLICADO = REAL` aplasta en pedazos al bloque gris `PERFECTO EN TU CABEZA = 0`; él sube encima.
+- **Física y cámara (reglas 7–9):**
+  - Detrás de la pared de papel solo asoman sus ojos, sin atravesarla.
+  - El novato lima corre de perfil por la pista, tropieza dos veces, se levanta y sigue.
+  - El héroe pisa firme el peldaño #1 (humo y chispas naranjas) y sube de perfil: cada peldaño se enciende y las venas kintsugi crecen.
+  - Las diez ventanas de tutoriales giran a su alrededor, siempre delante de él, y se cierran una a una a manotazos.
+  - En el ring: primer plano de la guardia, la campana, el golpe con «subido» y los brazos en alto.
+  - Planos de perfil o 3/4, nunca desde atrás; temblor en cada golpe.
+
+| Tiempo | Imagen | Audio |
+|---|---|---|
+| 0–6.3 s | Oficina: pizarra `PLAN MAESTRO v14`, `[ BORRADORES: 0 ]` | Sello (4.60 s) |
+| 6.3–13.7 s | La pila de TUTORIAL / LIBRETA / CALENDARIO | Cortes secos en cada objeto |
+| 13.7–18.45 s | Escritorio de juguete, torre `IMPERIO`, `[ JUGANDO A LA OFICINA ]` | Sello (16.52 s) |
+| 18.45–22.9 s | Biblioteca holográfica → celular, `INFO: 100%` | Barrido |
+| 22.9–31.01 s | Escondido tras «Estoy investigando...»; `[ MIEDO AL RIDÍCULO ]`; la grieta naranja | Hojas, silencio seco (30.25–30.98 s), grieta |
+| 31.01–32.35 s | ¡DESPIERTA! naranja con el despertador | Drop, alarma |
+| 32.35–38.0 s | El novato en la pista: `#1 → #10 PUBLICADO`, tropiezos, `+2 AÑOS DE VENTAJA` | Zancadas y tropiezos |
+| 38.0–40.95 s | Tres «A» bajo la lupa, `PUBLICADOS: 0` | Clics de tipografía |
+| 40.95–44.35 s | FEO PUBLICADO aplasta a PERFECTO EN TU CABEZA | Bloque (42.14 s) |
+| 44.35–53.35 s | Escalera: peldaño #1 humeante → `INTENTO #100` en oro | Pasos en cada peldaño |
+| 53.35–59.6 s | Las diez ventanas se cierran; `48:00:00`, `VERSIÓN 1 · FEA` | Ventanas, temporizador |
+| 59.6–62.4 s | Ring: primer plano de la guardia, `ROUND 1` | Campana (61.0 s) |
+| 62.4–68.9 s | El golpe y los brazos en alto; `48 HORAS · VERSIÓN 1` / `¡SUBE AL RING HOY!` | Golpe (63.76 s), golpe final (67.95 s) |
+
+**Mezcla (QC sobre el MP4):** −13.2 LUFS integrados, pico −3.0 dBFS, voz (stem) −14.0 LUFS; música bajo la voz −27.7..−23.8 dB; SFX clave en 31.09 / 42.15 / 61.34 / 67.97 s (eventos 31.01 / 42.14 / 61.0 / 67.95). Tamaño 91.2 MB.
+
+```bash
+cd s5_e09
+npm install
+python3 audio.py                      # voz -14 LUFS, música con silencio seco, SFX y subtítulos (falla si algo no cumple)
+node render.cjs --stills 2,9,16,20.5,26,30.6,34.5,39.5,42.6,49,56,61.2,64.5
+node render.cjs                       # -> output/s5_e09_jugando_a_la_oficina_es.mp4
+python3 qc.py                         # ffprobe + mezcla + SFX clave + output/preview_s5_e09_es.jpg
+```
