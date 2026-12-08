@@ -1693,3 +1693,91 @@ node render.cjs --stills 4,12,18,26,31,38,42.5,47.3,55,61,64.5,77
 node render.cjs                       # -> output/s4_e09_precio_del_silencio_es.mp4
 python3 qc.py                         # ffprobe + mezcla + SFX clave + output/preview_s4_e09_es.jpg
 ```
+
+## 45. Temporada 4 · E10 (GRAN FINAL): EL DÍA QUE DECIDISTE NO RENDIRTE — formato narrado cinematográfico (español, 100 % original) (`s4_e10/`)
+
+Video vertical de exactamente 81.3 s (`output/s4_e10_dia_no_rendirte_es.mp4`). Episodio final de la temporada 4: guion narrado (`voces_t4/s4_e10_voz.mp3`, 80.25 s) sobre el instrumental 27 (tramo 0.0–81.3 s), subtítulos editoriales sincronizados palabra a palabra y el estilo de siempre (stickman 2D de tinta kintsugi a 12 fps sobre escenas 3D a 30 fps, Noir Ámbar con contraste azul frío).
+
+El hilo conductor son **las grietas**: doradas y tenues al principio (el que mira atrás ya es Kintsugi), oscuras en los recuerdos y bajo la lluvia, y llenándose de **oro líquido** en el clímax (40.1–47.9 s).
+
+Cuatro decorados 3D en capas:
+- **El puente monumental sobre el mar de nubes:**
+  - tablero de losas con camino central;
+  - tímpanos con arcos rebajados y dovelas, y pilas con tajamar que se hunden en las nubes;
+  - pretil trasero con paneles y farolas cada 4 m, y bordillo bajo delante (nunca tapa los pies);
+  - dos torres-puerta con ventanas encendidas y estandarte, y estatuas guardianas con lanza;
+  - mar de nubes en capas a distintas alturas, cordilleras lejanas y cielo por escena (crepúsculo, tormenta, oro, amanecer).
+- **El escritorio nocturno bajo la lluvia:** flexo apagado, corcho de bocetos, estantería, regueros de lluvia que corren por el cristal y la ciudad detrás.
+- **El pasillo de las tres puertas:**
+  - tres huecos reales con habitaciones cálidas detrás (301, 303, 305) y luz que se derrama en el suelo;
+  - fluorescentes fríos, tuberías, extintor, banco de espera, cartel `SALIDA` y ventana con lluvia.
+- **El dormitorio de noche:** la cama con almohadas, mesita con despertador `03:14`, ventanal con la luna y la ciudad, estantería, armario, escritorio, planta y alfombra.
+
+Ocho planos:
+1. **El puente al crepúsculo (0–11.75 s).** Camina despacio de perfil; se detiene y mira atrás por encima del hombro, sereno («noche», 8.1–10.7 s), y vuelve a mirar al frente.
+2. **Recuerdo 1, el escritorio (11.75–16.2 s).** Sentado (`pull`) en luz azul fría, agotado. Con «pecho apretado» apoya la cabeza sobre la mesa.
+3. **Recuerdo 2, las puertas (16.2–19.95 s).** Las tres puertas se cierran una tras otra (16.92, 17.72 y 18.5 s). Su luz cálida se apaga, la cámara tiembla un poco y él se encoge con cada golpe.
+4. **Recuerdo 3, la cama (19.95–25.95 s).** Acostado boca arriba sobre la manta, mirando el techo bajo la luna.
+5. **La tormenta en el puente (25.95–37.72 s).**
+   - Pasos pesados de perfil bajo la lluvia.
+   - Cae de rodillas sobre la piedra (31.6 s), con un golpe y un temblor de cámara.
+   - Las grietas oscuras le cruzan el cuerpo con «te rompiste por dentro».
+   - Con «volviste a intentarlo» apoya la mano en la piedra y se levanta (35.9–37.2 s).
+6. **El clímax Kintsugi (37.72–51.17 s).**
+   - Primer plano. A los 40.1 s entra un destello dorado y cada grieta se llena de oro líquido brillante.
+   - Las motas de oro suben y la lluvia se seca (42.3–45.1 s).
+   - El cielo pasa de tormenta azul a oro y el grading de frío a ámbar.
+   - Se mira el brazo dorado y luego se yergue con orgullo tranquilo («fuerte», «sereno»).
+7. **El corredor de fuego (51.17–61.32 s).**
+   - Camina de perfil, con paso majestuoso, bajo cuatro arcos de brasas, entre braseros y ascuas en el suelo.
+   - Lo ven en 3/4 por delante, nunca por detrás.
+   - Las ascuas doradas suben; la luz del fuego titila y lo ilumina más.
+   - Cruza el arco central a los 55.9 s, con el sonido de fuego y viento.
+8. **El mirador del amanecer (61.32–81.3 s).**
+   - Llega a la terraza redonda del extremo del puente: rosa de los vientos dorada en el suelo, balaustrada solo por detrás.
+   - Delante, un amanecer cósmico ámbar gigantesco: sol enorme con rayos, mar de nubes doradas, cordilleras y polvo de oro.
+   - Respira hondo (61.84 s) y mira el camino recorrido («Mira todo lo que ya sobreviviste»). Después gira de perfil hacia el horizonte, completamente dorado.
+   - Dolly-out majestuoso y continuo hasta el final.
+   - Cierre editorial `EL MEJOR CAPÍTULO / EMPIEZA HOY.` en la zona segura superior, desde «bajarte».
+
+- **cero clipping (regla 9):**
+  - Sentado en el taburete con `pull`, los pies en el suelo con IK y las manos sobre el tablero.
+  - Acostado: el plano 2D gira −90° sobre la cadera y apoya en el colchón, con la cabeza en la almohada.
+  - La rodilla y el pie se apoyan en la piedra con la altura calculada por la pose (`supportDepth`); la mano va a la piedra con IK.
+  - Revisado con recortes a resolución completa en el escritorio (15.5 s), la cama (23 s), la rodilla (32.5 s), la mano en la piedra (35.7 s), al levantarse (36.6 s), en el corredor (53 y 57 s) y en el mirador (62.5 s).
+- **reglas 3, 4 y 8:**
+  - Rim-light azul hielo en los recuerdos nocturnos y la tormenta; rim dorado frente al sol.
+  - Las farolas, los arcos y el pretil respetan la profundidad real.
+  - Todas las caminatas son de perfil o en 3/4 por delante.
+- **mezcla:** se valida en `audio.py` y sobre el MP4 en `qc.py`.
+  - SFX a −19..−21.5 dB:
+    - brisa de altura (0–11.6 s);
+    - lluvia fina en el escritorio (11.75–16.35 s);
+    - tres puertas que se cierran (16.92 / 17.72 / 18.5 s);
+    - lluvia sobre el puente (26.05–44.45 s);
+    - rodilla contra la piedra (31.6 s);
+    - latido calmo con resonancia dorada del Kintsugi (40.1–49.3 s);
+    - fuego y viento en el arco (55.3–58.5 s);
+    - respiración profunda con brisa luminosa y polvo de oro en la cumbre (61.3–81.3 s).
+  - Pasos suaves a −28 dB.
+  - Piano íntimo bajo la voz; sube en las pausas clave (tras «todo», «esfuerzo», «igual», «traicionarte» y «bajarte») y crece en un crescendo largo desde «Pero escúchame bien» (38.1 s). Fade-out de 79.5 a 81.3 s.
+
+| Tiempo | Imagen | Audio |
+|---|---|---|
+| 0–11.75 s | Puente sobre las nubes al crepúsculo; camina de perfil y mira atrás | Brisa de altura |
+| 11.75–25.95 s | Recuerdos azules: escritorio bajo la lluvia, tres puertas que se cierran, cama mirando el techo | Lluvia fina; tres puertas (16.9–18.5 s) |
+| 25.95–37.72 s | Tormenta en el puente: cae de rodillas, grietas oscuras, se levanta | Lluvia; rodilla (31.6 s) |
+| 37.72–51.17 s | Primer plano: las grietas se llenan de oro líquido; la lluvia se seca | Latido y resonancia dorada; empieza el crescendo |
+| 51.17–61.32 s | Corredor de arcos de brasas, de perfil | Fuego y viento en el arco (55.9 s) |
+| 61.32–81.3 s | Mirador del amanecer cósmico: respira, mira atrás, perfil al horizonte; dolly-out; `EL MEJOR CAPÍTULO EMPIEZA HOY.` | Respiración y brisa luminosa; fade-out 79.5–81.3 s |
+
+Mezcla: MP4 −12.8 LUFS integrados, pico real −1.6 dBFS; voz −14.5 LUFS. La voz queda entre 8.2 y 11.2 dB sobre la música en cada frase. Música bajo la voz −27.5..−25.0 dB; pausas clave −19.9..−19.0 dB; último segundo −18.1 dB. Picos de los SFX clave: primera puerta 16.98 s, rodilla 31.63 s y arco de brasas 56.47 s.
+
+```bash
+cd s4_e10
+npm install
+python3 audio.py                      # voz -14.5 LUFS, ducking, SFX y subtítulos (falla si algo no cumple)
+node render.cjs --stills 4,9.5,14,18,23,32.5,36.5,44,56,62.5,68,79
+node render.cjs                       # -> output/s4_e10_dia_no_rendirte_es.mp4
+python3 qc.py                         # ffprobe + mezcla + SFX clave + output/preview_s4_e10_es.jpg
+```
