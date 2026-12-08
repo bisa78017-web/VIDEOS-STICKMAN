@@ -1,3 +1,2032 @@
+# VIDEOS-STICKMAN — Recursos para Edits de Motivación Stickman
+
+Colección de audios para edits (`beats edit/`) y videos virales de referencia (`videos virales/`) del nicho **stickman motivación / dark psychology / disciplina**.
+
+## Estructura del repositorio
+
+```text
+.
+├── beats edit/              # 12 audios MP3 para edits (slowed, dark ambient, disciplina, emocional)
+└── videos virales/
+    ├── drleonkessel/        # Top 6 videos más virales de @drleonkessel (1080x1920 MP4)
+    └── rise.of.within/      # Top 4 videos más virales de @rise.of.within (1080x1920 MP4)
+```
+
+## 1. Beats para Edits (`beats edit/`)
+
+Basados en el estilo de `@getnorthrn`, `@animpact.en` y `@smarterchoicevs`:
+
+1. `01 - Mockingbird (Slowed Edit) [Ref 1].mp3` — Emocional / slowed & reverb (ref. `@getnorthrn`)
+2. `02 - Dark Discipline Beat - Stargeeks [Ref 2].mp3` — Beat oscuro viral de disciplina (ref. `@getnorthrn`)
+3. `03 - DOOMTEKK (Slowed) - Vincce.mp3` — Dark phonk / electrónico slowed
+4. `04 - MESMERIZED (Mega Slowed) - AKINATA.mp3` — Atmosférico mega-slowed oscuro
+5. `05 - BEHEMOTH (Slowed & Reverbed) - CHIEF DORO.mp3` — Slowed & reverbed disciplina / obsesión
+6. `06 - SUPREME (Super Slowed) - HZXK.mp3` — Mindset / gym super slowed
+7. `07 - LOST ASTRONAUT (Slowed) - PINKY SMASH.mp3` — Atmosférico oscuro slowed
+8. `08 - Apathetic - Lxzt.mp3` — Psicología oscura / emocional
+9. `09 - ECLIPSER (Super Slowed) - PINKY SMASH.mp3` — Motivación / hábitos super slowed
+10. `10 - byebye.wav - SXCREDMANE.mp3` — Edit beat oscuro / superación
+11. `11 - UNDERJUMP (Slowed) - NILXRO.mp3` — Viral slowed beat para edits
+12. `12 - discipline - HELLBLADE.mp3` — Dark motivational beat slowed
+
+## 2. Videos Virales de Referencia (`videos virales/`)
+
+### `@drleonkessel` — Top 6 más virales
+1. `01 - 5.4M - Orgueil carburant.mp4` (5.4M vistas)
+2. `02 - 5.0M - Ne laisse pas les autres choisir ton chemin.mp4` (5.0M vistas)
+3. `03 - 3.4M - Remember who clapped when you fell.mp4` (3.4M vistas)
+4. `04 - 3.1M - Personne n est juste troisieme.mp4` (3.1M vistas)
+5. `05 - 2.5M - Talent Motivation Obsession.mp4` (2.5M vistas)
+6. `06 - 2.2M - Motivation vs Discipline.mp4` (2.2M vistas)
+
+### `@rise.of.within` — Top 4 más virales
+1. `01 - 2.4M - Leaving the crowd.mp4` (2.4M vistas)
+2. `02 - 1.4M - Being dropped was the foundation.mp4` (1.4M vistas)
+3. `03 - 616K - One picked up an oar.mp4` (616.4K vistas)
+4. `04 - 461K - Life hits every house.mp4` (461.4K vistas)
+
+## 3. Motor de animación 2D (`tools/stickman/`)
+
+Genera videos verticales 1080x1920 en el estilo de las referencias, con código (Python + skia + ffmpeg).
+
+- `engine.py`: stickman articulado (poses, caminar, remar), luces, glow, desenfoque de profundidad, lluvia, textos tipo máquina de escribir, cajas de diálogo y render a MP4.
+- `scenes.py`: 7 escenas de prueba (aula, podio, tres focos, el vacío, escaleras con lluvia, roca y bote en pantalla dividida).
+- `showcase.py`: renderiza las escenas y las une con un beat.
+
+```bash
+apt-get install -y libegl1 libgl1   # dependencias de skia en Linux
+pip install -r tools/stickman/requirements.txt
+cd tools/stickman
+python3 showcase.py --stills 3.0    # un PNG por escena (rápido)
+python3 showcase.py                 # videos en output/prueba_estilos/
+```
+
+## 4. Piloto 01: THE EMPTY CROWD (`piloto_01/`)
+
+Video vertical de 24 s: stickman 2D de tinta (animado a 12 fps) sobre un estadio 3D en Three.js (cámara a 30 fps), con estética noir ámbar y grietas kintsugi doradas.
+
+- `audio.py`: genera los SFX (zumbido del reflector, latido que se acelera, paso en cemento a los 13.5 s y corte seco), detecta el drop de LOST ASTRONAUT, lo pone en el segundo 14.5 y normaliza la mezcla a -14 LUFS. También escribe `build/timeline.json`.
+- `scene.html` + `scene.js`: la escena (gradas, multitud fantasma, luces, polvo, stickman 2D, textos dentro de las zonas seguras de TikTok).
+- `render.cjs`: renderiza cada cuadro con Playwright/Chromium (WebGL por SwiftShader) y lo codifica con FFmpeg.
+
+```bash
+cd piloto_01
+npm install
+python3 audio.py                      # audio + timeline
+node render.cjs --stills 1,13.5,17    # cuadros sueltos en build/stills/
+node render.cjs                       # -> output/piloto_01_empty_crowd.mp4
+```
+
+## 5. Piloto 02: NADIE ESTABA MIRANDO (híbrido, español) (`piloto_02/`)
+
+Video vertical de exactamente 22 s en español (`output/piloto_02_hibrido_es.mp4`). Conserva la misma estética que el piloto 01: noir ámbar, kintsugi dorado y personajes a 12 fps sobre una cámara a 30 fps. Esta vez la historia se entiende sin sonido y el audio está montado como un edit.
+
+| Tiempo | Imagen | Audio |
+|---|---|---|
+| 0–6 s | Intenta alcanzar el micrófono y retrocede. Siluetas enormes con ojos brillantes lo señalan. Texto: `TODOS TE ESTÁN MIRANDO.` | Lowpass a 650 Hz y latido |
+| 6–7.97 s | Plano cercano: levanta la cabeza, se encienden las grietas doradas, da un paso firme y agarra el micrófono | Bajón natural, paso y mano en el micrófono; corte limpio en 7.86 s |
+| 7.97–11.4 s | Destello dorado y micro-shake. Se encienden las luces, las siluetas se vuelven polvo dorado y las gradas quedan vacías | DROP sin filtro |
+| 11.4–14.3 s | Plano cerrado de dos personas mirando su celular | |
+| 14.3–17.9 s | El único sin celular, con halo ámbar, se levanta, aplaude y asiente. Texto: `EL ÚNICO QUE CREYÓ.` | Aplausos en los bombos |
+| 17.9–22 s | El héroe lo mira, se pone la mano en el pecho, inclina la cabeza y vuelve al micrófono. Textos: `NADIE ESTABA MIRANDO.` / `EXCEPTO QUIEN SÍ IMPORTABA.` | Textos en el beat |
+
+- `audio.py`: toma LOST ASTRONAUT de 100.0 a 122.0 s, sintetiza los SFX, detecta el golpe real (107.968 s del MP3) y los bombos (flujo de graves), y normaliza a -13 LUFS con ganancia lineal sin limitador. Escribe `build/timeline.json`.
+- `scene.js`: los cortes de plano se ajustan al bombo más cercano. Cada bombo principal hace un zoom punch de 1.8 % y un destello kintsugi.
+- `render.cjs`: igual que en el piloto 01 (`--stills`, `--safe`, `--workers`).
+
+```bash
+cd piloto_02
+npm install
+python3 audio.py
+node render.cjs --stills 1,12.5,19.3 --safe
+node render.cjs                       # -> output/piloto_02_hibrido_es.mp4
+```
+
+## 6. Piloto 03: EL CAMINO PROPIO (español) (`piloto_03/`)
+
+Video vertical de exactamente 22 s (`output/piloto_03_camino_propio_es.mp4`), con la misma marca: noir ámbar, kintsugi dorado y stickman a 12 fps sobre 3D a 30 fps. De la referencia (`02 - 5.0M - Ne laisse pas les autres choisir ton chemin`) se toma solo la escala: una carretera elevada sobre el abismo y un plano aéreo final. La autopista es un ANILLO cerrado desde el primer cuadro, así que la toma aérea revela el bucle sin explicarlo.
+
+| Tiempo | Imagen | Audio (MESMERIZED 80-102 s) |
+|---|---|---|
+| 0–4.1 s | Plano elevado: autopista con bordes azul frío, ~225 siluetas encorvadas sobre pantallas azules. Él camina entre ellas, se detiene y gira hacia la izquierda. Texto: `EL CAMINO FÁCIL YA ESTÁ HECHO.` | Lowpass a 750 Hz, multitud marchando un paso por pulso y viento |
+| 4.1–6.98 s | Sale de la fila hacia el borde: abismo con polvo y un resplandor ámbar lejano. Plano del pie en el borde: duda y retrocede medio paso. Las grietas doradas se encienden | Breakdown (83–86.8 s), respiración y pie que se levanta; corte casi seco en 6.8 s |
+| 6.98–14.5 s | En el golpe da el paso al vacío: destello, impacto y un bloque de piedra y oro aparece bajo su pie. Un bloque nuevo en cada paso (8.73 / 10.46 / 12.17 / 13.88 s) | DROP (86.98 s) sin filtro, piedra y metal en cada bloque |
+| 14.5–22 s | La grúa sube: el anillo completo con la multitud dando vueltas y el puente dorado saliendo recto hacia el horizonte ámbar. Una silueta sale del círculo y camina 2 bloques detrás de él. Textos: `EL TUYO NO EXISTE.` / `SE CONSTRUYE AL CAMINAR.` | Pasos cada 2 bombos, textos en el beat |
+
+```bash
+cd piloto_03
+npm install
+python3 audio.py
+node render.cjs --stills 1,5.7,7.05,21.7 --safe
+node render.cjs                       # -> output/piloto_03_camino_propio_es.mp4
+```
+
+## 7. Piloto 04: EL PLAN PERFECTO (español) (`piloto_04/`)
+
+Video vertical de exactamente 22 s (`output/piloto_04_plan_perfecto_es.mp4`), con la misma marca: noir ámbar, kintsugi dorado y stickman a 12 fps sobre 3D a 30 fps. De la referencia (`06 - 2.2M - Motivation vs Discipline`) se toma solo la composición: 3 carriles paralelos bajo 3 focos con reflejo en el suelo (piso `Reflector` y reflejo 2D difuminado de cada personaje).
+
+| Tiempo | Imagen | Audio (HELLBLADE 41-63 s) |
+|---|---|---|
+| 0–5.5 s | Tres carriles. `PERFECCIÓN` (foco azul frío) mide un plano con regla, borra y vuelve a medir. `MAÑANA` (gris azulado) sentado mirando el celular. `ACCIÓN` (ámbar tenue) apila el bloque #1 chueco; la pila se tambalea y se le cae encima, y se le abren grietas doradas. Los otros dos niegan con la cabeza. Texto: `EL PLAN PERFECTO NO CONSTRUYE NADA.` | Lowpass de 700 Hz que se abre hasta 6.5 s; lápiz, goma y regla (carril 1), piedra, derrumbe y escombros (carril 3) |
+| 5.5–8.25 s | Zoom al carril 3: se sacude el polvo, coloca el bloque #2, tiembla y se agrieta. En 8.0 s sus grietas se encienden y sueldan el bloque en oro | Respiro seco de la pista (8.0–8.25 s) con la soldadura |
+| 8.25–16.6 s | Destello e impacto en el golpe (8.255 s). Un bloque por bombo, cada vez más rápido; la cámara sube en contrapicado con la torre dorada. Contador #4 → #21 → #83 → #100 en ~16.3 s | DROP (49.255 s del MP3) abierto, golpe de piedra en cada bombo fuerte |
+| 16.6–22 s | Plano abierto: la torre sale por arriba. `MAÑANA` sigue en el celular; `PERFECCIÓN` sigue con su plano cubierto de telarañas, en 0, mirando hacia arriba. Textos en 2 golpes: `MEJOR UN INTENTO HORRIBLE HOY` / `QUE UN PLAN PERFECTO NUNCA.` | Drop, textos en el beat |
+
+Mezcla: -12.5 LUFS integrado, pico -1.5 dBFS. La saturación suave (tanh) se aplica solo al bus de efectos; la música no pasa por ella.
+
+```bash
+cd piloto_04
+npm install
+python3 audio.py
+node render.cjs --stills 1,3.8,8.1,17.5 --safe
+node render.cjs                       # -> output/piloto_04_plan_perfecto_es.mp4
+```
+
+## 8. Piloto 05: LO QUE COSTÓ (español) (`piloto_05/`)
+
+Video vertical de exactamente 23.9 s (`output/piloto_05_lo_que_costo_es.mp4`), con la misma marca: noir ámbar, kintsugi dorado y stickman a 12 fps sobre 3D a 30 fps. De la referencia (`04 - 3.1M - Personne n est juste troisieme`) se toma solo el recurso narrativo: flashback y regreso a la escena inicial con luz nueva (de frío a amanecer ámbar). No hay podio ni gimnasio.
+
+| Tiempo | Imagen | Audio (pista completa de `02 - 5.0M - Ne laisse pas...`) |
+|---|---|---|
+| 0–4.0 s | Umbral de piedra con luz neutra sobre piso espejado. El "intacto" cruza sin esfuerzo. Él llega tarde, encorvado, y levanta la barbilla. El observador se toca la muñeca y señala el reloj. Texto: `TE JUZGAN POR CUÁNTO TARDASTE.` | Intro (~-30 dB), pasos ligeros y pasos arrastrados, tic del reloj, toques en la muñeca |
+| 4.0–8.0 s | Zoom al pecho y flashback azul frío. Arriba, el otro camina por un camino plano y limpio. Abajo, él sube una ladera con una roca enorme a la espalda. El suelo se agrieta y se rompe, y cae al pozo con grietas oscuras | Corazón, pasos sobre grava, crujidos, derrumbe, caída |
+| 8.0–9.9 s | Fondo del pozo en penumbra, con la roca encima. Se mira las manos. En 9.2 s apoya la mano firme en la piedra, mira hacia arriba y se enciende la primera chispa dorada en su pecho | Caída casi a silencio de la pista, respiración y mano contra la piedra |
+| 10.0–17.0 s | DROP: destello de oro e impacto. Tres planos cortados en el beat: rompe la roca (12.45 s), escala mientras el oro llena sus heridas (14.8 s) y sale a un amanecer ámbar gigante con polvo dorado | Drop natural (+20.8 dB), estallido de piedra y agarres en el pulso (128 BPM) |
+| 17.0–23.9 s | Corte al MISMO encuadre del segundo 0, ahora inundado de luz ámbar. El "intacto" se ve pálido y plano. Él cruza el umbral a pasos firmes en el beat, a contraluz, con las grietas doradas brillando. El observador baja la mano. Textos: `NO SABEN DESDE DÓNDE EMPEZASTE.` / `NI LO QUE TE COSTÓ LLEGAR.` | Micro-respiro natural (17.15–17.6 s), pasos firmes |
+
+Mezcla: ganancia lineal uniforme de +4.3 dB, sin compresor. Resultado: -12.6 LUFS integrado (drop 10–17 s: -10.6 LUFS) y pico de -1.6 dBFS. La saturación suave se aplica solo al bus de SFX.
+
+```bash
+cd piloto_05
+npm install
+python3 audio.py
+node render.cjs --stills 1.8,6.5,9.6,10.9,16.3,23.5 --safe
+node render.cjs                       # -> output/piloto_05_lo_que_costo_es.mp4
+```
+
+## 9. Piloto 06: EL MISMO GOLPE (español, pantalla dividida) (`piloto_06/`)
+
+Video vertical de exactamente 23 s (`output/piloto_06_mismo_golpe_es.mp4`) en pantalla dividida horizontal 50/50, con una línea fina en el centro. Los dos paneles tienen el mismo barranco y el mismo encuadre: pendiente a la derecha, pared a la izquierda y foco cenital. De la referencia (`04 - 461K - Life hits every house`) se toma solo el formato. Cada panel es un render 3D propio, con su cámara y su viewport, y lleva encima el stickman de tinta a 12 fps.
+
+| Tiempo | ARRIBA: `ESCAPAR` (azul gris frío, lluvia) | ABAJO: `ENFRENTAR` (carbón que pasa a ámbar) | Audio (`09 - ECLIPSER`, de 12.0 a 35.0 s) |
+|---|---|---|---|
+| 0–5 s | Una roca gigante baja rodando. Él entra en pánico, se da la vuelta y huye | La misma roca. Él se planta y la frena con las manos y el hombro. Texto sobre la línea: `EL MISMO PROBLEMA.` | Lowpass de 750 Hz que se abre hasta 7 s, roca rodando y temblor |
+| 5–8.95 s | La roca se clava y bloquea la única salida. Él queda agachado contra la pared, bajo la lluvia | El peso lo empuja casi de rodillas y aparecen grietas kintsugi. A los 8.5 s se encienden en oro y alza el puño | Respiro natural (8.75–8.98 s) y piedra crujiendo |
+| 9.0–17.5 s | La roca sigue entera. Él se sienta derrotado y no se mueve | 9.00 s: destello y golpe, la roca se parte en bloques con vetas de oro. En cada beat jala un bloque y sube: escalera kintsugi hacia el amanecer | Drop (21.0 s del MP3) e impacto de piedra rota. Los bloques caen en los kicks (130.7 BPM) |
+| 17.5–23 s | Sigue agachado frente a la roca, en penumbra azul | En la cima, erguido y brillando frente a un horizonte ámbar gigante. Texto en 2 golpes: `LO QUE TE APLASTA` / `ES EL MATERIAL PARA SUBIR.` | Pista abierta |
+
+Mezcla: ganancia lineal uniforme de -8.3 dB. Resultado: -12.5 LUFS integrado y pico de -3.9 dBFS. El RMS de 25 ms cae a -33 dB en 8.975 s y salta a -13 dB en 9.000 s.
+
+```bash
+cd piloto_06
+npm install
+python3 audio.py
+node render.cjs --stills 3,6.5,8.8,9.05,14.6,20 --safe
+node render.cjs                       # -> output/piloto_06_mismo_golpe_es.mp4
+```
+
+## 10. Piloto 07: EL ENEMIGO EN LA CUERDA (español, plot twist) (`piloto_07/`)
+
+Video vertical de exactamente 22 s (`output/piloto_07_enemigo_cuerda_es.mp4`). De la referencia (`02 - 1.4M - Being dropped was the foundation`) se toma solo la composición vertical: pared de acantilado de perfil, abismo y cuerda desde el borde. La historia y los elementos son propios.
+
+| Tiempo | Imagen | Audio (`11 - UNDERJUMP`, de 58.0 a 80.0 s) |
+|---|---|---|
+| 0–4.8 s | Trepa por la cuerda en un acantilado carbón con resplandor ámbar arriba. Una silueta encapuchada de ojos azul frío aparece en el borde, se agacha y corta la cuerda en 3.5 s. Él cae golpeándose contra la pared, con chispas y grietas nuevas. Texto: `SIEMPRE HAY ALGUIEN FRENÁNDOTE.` | Lowpass de 800 Hz. Viento del abismo, cuerda que se tensa en cada agarre, corte seco en 3.5 s y golpes |
+| 4.8–7.25 s | Contrapicado más cercano: cuelga de una mano de la roca, con la cuerda deshilachada, y mira a la silueta. Entre 6.0 y 7.0 s se encienden las grietas, apoya los pies en la pared y se encoge | Bajón natural del track (mínimo hacia 5.75 s), manos en la piedra y respiración tensa. El filtro se abre del todo justo en el drop |
+| 7.25–11.5 s | DROP: destello dorado y temblor. Se impulsa en oro y aterriza firme en la cima (7.99 s, en el beat). La cámara gira a plano medio mientras él avanza en el beat y le arranca la capucha de un tirón (11.05 s) | Impacto dorado, aterrizaje en piedra, pasos y tela arrancada |
+| 11.5–15.5 s | Debajo de la capucha está él mismo: la misma silueta en espejo, de sombra azul gris, con las mismas grietas pero apagadas. Inclina la cabeza y la sombra lo copia al mismo tiempo. Etiqueta: `TÚ MISMO.` | Brillo frío en el gesto del espejo |
+| 15.5–22 s | Abre los puños y le tiende la mano. La sombra duda, apoya su mano y se disuelve en polvo dorado que entra en su pecho. Sus grietas se encienden al máximo frente al amanecer. Textos en el beat: `EL ENEMIGO NUNCA ESTUVO AFUERA.` / `PERO TAMPOCO EL HÉROE.` | Campanada al tocarse, granos dorados y golpe grave en la fusión (19.2 s) |
+
+Mezcla: la música anterior al drop va 3 dB por debajo y después hay una ganancia lineal de -7.7 dB, sin compresor. Resultado: -12.6 LUFS integrado y pico de -3.6 dBFS. El RMS de 25 ms pasa de -20 dB (7.20 s) a -10 dB (7.25 s).
+
+```bash
+cd piloto_07
+npm install
+python3 audio.py
+node render.cjs --stills 3.3,6.9,7.35,11.1,13,18.4 --safe
+node render.cjs                       # -> output/piloto_07_enemigo_cuerda_es.mp4
+```
+
+## 11. Piloto 08: LA LÁMPARA EN LA OSCURIDAD (español) (`piloto_08/`)
+
+Video vertical de exactamente 22 s (`output/piloto_08_lampara_oscuridad_es.mp4`). De la referencia (`01 - 5.4M - Orgueil carburant`) solo se toman el escritorio nocturno con lámpara cálida y el reloj de pared. No hay escuela, exámenes, ecuaciones ni etiquetas.
+
+| Tiempo | Imagen | Audio (`05 - BEHEMOTH (Slowed & Reverbed)`, de 13.0 a 35.0 s) |
+|---|---|---|
+| 0–4.5 s | Mesa fría bajo una lámpara azul. Deja un boceto y 3 siluetas se ríen, niegan con la cabeza y vuelven a sus móviles azules. Él recoge la hoja, la arruga, se le encienden grietas débiles y se va. Texto: `SE RÍEN CUANDO APENAS EMPIEZAS.` | Lowpass de 750 Hz. Murmullos, risas lejanas, papel que se apoya y se arruga |
+| 4.5–6.32 s | Cuarto a oscuras: escritorio, lámpara apagada, ventana nocturna. Se sienta y su mano busca el interruptor del cable. CLIC en 6.05 s | Silencio nativo del track (5.81–6.32 s). Solo suena el clic seco |
+| 6.32–16 s | DROP: estallido ámbar de la lámpara, polvo 3D y órbita lenta de cámara. En cada kick la ventana alterna noches de luna, lluvia y amaneceres dorados, y el reloj gira. El boceto se multiplica en planos, piezas y prototipos que se juntan en una escultura geométrica dorada. Sus grietas se intensifican | Filtro abierto. Cortes de luz y micro-zoom en los kicks fuertes, garabatos de lápiz y destellos |
+| 16–22 s | La misma mesa fría con los 3 en sus móviles. Él cruza brillando, sereno, hacia una puerta bañada en luz dorada. Ellos bajan los móviles y lo miran irse. Textos en el beat: `NO DISCUTAS EN LA MESA.` / `TRABAJA EN LA OSCURIDAD.` | Pasos y cierre en la puerta |
+
+El golpe real del drop en el MP3 está en 19.32 s (6.32 s del video), unos 70 ms después del 6.25 s pedido. Todo el corte visual se sincroniza con ese golpe real. Mezcla: ganancia lineal de -9.4 dB, -12.5 LUFS integrado y pico de -4.9 dBFS.
+
+```bash
+cd piloto_08
+npm install
+python3 audio.py
+node render.cjs --stills 0.6,5.9,6.6,12.5,19.6 --safe
+node render.cjs                       # -> output/piloto_08_lampara_oscuridad_es.mp4
+```
+
+## 12. Piloto 09: SOLTAR EL PESO (español) (`piloto_09/`)
+
+Video vertical de exactamente 22 s (`output/piloto_09_soltar_peso_es.mp4`). De la referencia (`05 - 2.5M - Talent Motivation Obsession`) solo se toma el escenario: barras horizontales sobre el abismo, con peldaños vistos de punta y haces de luz desde arriba. No hay etiquetas TALENT/MOTIVATION/OBSESSION ni brazo rojo.
+
+| Tiempo | Imagen | Audio (`03 - DOOMTEKK (Slowed)`, de 2.25 a 24.25 s) |
+|---|---|---|
+| 0–5.2 s | Plano lateral con focos fríos azul gris. Avanza mano a mano arrastrando 3 cadenas gruesas atadas a los tobillos, con bloques de hierro grabados `PASADO`, `CULPA` y `MIEDO`. En 4.0 s el peso lo vence: se le suelta una mano y queda colgando de un brazo. Texto: `NO TE FALTA FUERZA.` | Lowpass de 750 Hz. Viento grave, eslabones, metal que cruje, manos sobre las barras y resbalón |
+| 5.2–8.16 s | Plano cercano: cuelga temblando y mira las cadenas. Las grietas doradas se encienden en pecho y brazos. Sube la rodilla y agarra el primer eslabón | Respiro natural del track (mínimo en 7.87 s), brillo creciente y clink del agarre |
+| 8.16 / 8.775 / 9.42 s | Los 3 golpes fuertes del beat: patada, destello dorado y temblor. Revientan `PASADO`, luego `CULPA` y por último `MIEDO` (con explosión de chispas). Cadenas y bloques caen al vacío | El filtro se abre en el ataque del primer golpe (8.07 s). 3 roturas metálicas secas y eslabones que se pierden en el abismo |
+| 10.065–17.78 s | 4.º golpe (pico): los haces pasan de azul a ámbar y aparece polvo luminoso. Ya ligero, cruza 2 peldaños por cada beat con estela dorada y cámara en travelling lateral | Agarres metálicos y swooshes en el beat |
+| 17.78–22 s | Salto final y aterrizaje en la plataforma ámbar. Mira atrás al abismo y camina hacia la luz. Textos en el beat: `TE SOBRA PESO` / `QUE YA NO ES TUYO.` | Aterrizaje y pasos |
+
+Los golpes se miden sobre el MP3 (palmadas > 2 kHz) y la imagen se sincroniza con esos tiempos reales. Respecto a los tiempos aproximados pedidos (7.75 / 8.00 / 8.75 / 9.25 / 10.00 s), el respiro cae en 7.87 s y los golpes en 8.16, 8.775, 9.42 y 10.065 s. Las cadenas son una simulación verlet determinista: cada cuadro se recalcula desde t=0, así que los 3 workers del render dan el mismo resultado. Mezcla: ganancia lineal de -8.3 dB, -12.6 LUFS integrado y pico de -3.5 dBFS.
+
+```bash
+cd piloto_09
+npm install
+python3 audio.py
+node render.cjs --stills 2.4,7.8,8.3,9.0,12,21 --safe
+node render.cjs                       # -> output/piloto_09_soltar_peso_es.mp4
+```
+
+## 13. Piloto 10: TU YO DEL FUTURO (español) (`piloto_10/`)
+
+Video vertical de exactamente 23 s (`output/piloto_10_yo_del_futuro_es.mp4`). De la referencia (`rise.of.within/01 - 2.4M - Leaving the crowd`) solo se toma la estética: escaleras monolíticas 3D con bordes luminosos, lluvia y la multitud abajo. No hay etiqueta BRO ni superdeportivos.
+
+| Tiempo | Imagen | Audio (`08 - Apathetic`, de 0.0 a 23.0 s) |
+|---|---|---|
+| 0–5.2 s | Lluvia fría y multitud gris caminando en lo oscuro. Él (etiqueta `HOY`, grietas tenues) se separa, da media vuelta y sube solo. El borde de cada escalón se enciende en ámbar al pisarlo. Texto: `SUBIR SOLO DUELE AL PRINCIPIO.` | Lowpass muy leve (1100 Hz) que se abre hacia 5 s. Lluvia sobre piedra y pasos mojados |
+| 5.2–7.85 s | Muy alto, en la tormenta: lluvia densa, relámpagos y sube encorvado. Resbala en 7.2 s y cae de rodillas | Tormenta (viento, lluvia densa, trueno), resbalón y golpe de rodillas |
+| 7.85–9.6 s | Plano subjetivo: la multitud cómoda allá abajo. Vuelve a mirar arriba: cae un rayo ámbar y una figura dorada le tiende la mano | Bajón natural del track (mínimo en 8.09 s): lluvia suave, latido calmo y brillo |
+| 9.6–14 s | Drop real (9.60 s): destello y agarra la mano. La lluvia se vuelve oro en una oleada y todos los bordes arden. Lo levanta, y en el plano medio se ve quién es: él mismo, erguido y todo de oro, con la etiqueta `TU YO DEL FUTURO` | Filtro abierto, mezcla cálida y campanitas suaves en cada beat (0.6 s) |
+| 14–16.5 s | Suben juntos los últimos escalones | Pasos |
+| 16.5–23 s | La cima: plataforma abierta frente a un amanecer ámbar con polvo dorado. Le apoya la mano en el hombro y se disuelve en partículas de luz que lo envuelven. Queda solo, erguido, mirando el horizonte. Textos en el beat: `NO TE RINDAS EN LA TORMENTA.` / `TU YO DEL FUTURO TE ESPERA ARRIBA.` | Viento suave y brillo de la fusión |
+
+Los tiempos se midieron sobre el MP3. El drop real está en 9.60 s (se pidió 9.50 s) y toda la imagen va con el golpe real. Mezcla: ganancia lineal de -5.7 dB, -12.5 LUFS integrado y pico de -2.2 dBFS.
+
+```bash
+cd piloto_10
+npm install
+python3 audio.py
+node render.cjs --stills 2.6,8.1,9.8,12.5,19 --safe
+node render.cjs                       # -> output/piloto_10_yo_del_futuro_es.mp4
+```
+
+## 14. Piloto 11: LA TORMENTA Y EL REMO (español) (`piloto_11/`)
+
+Video vertical de exactamente 21 s (`output/piloto_11_tormenta_remo_es.mp4`). De la referencia (`rise.of.within/03 - 616K - One picked up an oar`) solo se toma la estética: bote de madera sobre olas oscuras bajo un foco volumétrico. No hay pantalla dividida, ni pareja, ni casa.
+
+| Tiempo | Imagen | Audio (`02 - Dark Discipline Beat`, de 0.0 a 21.0 s) |
+|---|---|---|
+| 0–4.8 s | Océano nocturno 3D con lluvia fría y un foco volumétrico sobre el bote. Él rema solo. Al fondo pasa rápido una lancha blanca con neón azul, llena de siluetas grises mirando el móvil, y gira para alejarse de las nubes negras. Delante se levanta la ola gigante. Texto: `TODOS BUSCAN UN MAR EN CALMA.` | Lluvia fuerte, mar picado, madera que cruje y chapoteo de cada remada |
+| 4.8–7.0 s | La ola golpea (5.0 s) y levanta el bote unos 45°. Rema desesperado y el remo se parte en 6.5 s: la pala sale volando | Golpe de ola y crujido seco de madera astillada en 6.5 s |
+| 7.0–8.95 s | Primer plano con el horizonte inclinado: cae sobre las tablas mojadas y mira las dos mitades. Sus grietas se encienden en el pecho y los brazos. Junta las piezas y las suelda con una línea de oro kintsugi entre chispas, y hunde el remo en el agua | Golpe contra la madera, respiración, brillo que sube y siseo dorado de la soldadura |
+| 8.95–10.2 s | Drop real (9.40 s): destello dorado y sacudida. El bote rompe de frente la cresta de la ola en espuma dorada, con una explosión de chispas | Golpe de agua y brillo |
+| 10.2–16.9 s | Cada remada cae en el beat (cada 2 pulsos de 0.4685 s) y deja ondas concéntricas doradas sobre el agua negra. Las nubes se abren y la luz pasa de azul frío a ámbar, con el sol reflejado en el mar | Chapoteos y campanitas suaves en cada remada |
+| 16.9–21 s | Tras el micro-respiro del track (16.47–16.90 s), plano general elevado que sube despacio. Atrás, en la niebla azul fría, la lancha parada y apagada, que nunca cruzó la tormenta. Delante, el bote avanza sereno sobre agua dorada hacia el amanecer. Textos en el beat: `EL MAR NUNCA SE CALMÓ.` (16.9 s) / `TÚ APRENDISTE A NAVEGARLO.` (18.78 s) | Ola de calidez, chapoteos suaves y fade-out entre 20.5 y 21.0 s |
+
+Los tiempos se midieron sobre el MP3. El drop real está en 9.40 s (se pidió entre 9.0 y 9.5 s) y el golpe tras el micro-respiro, en 16.90 s. Toda la imagen va con los golpes reales.
+
+El mar es un shader propio con la altura calculada igual en GLSL y en JS, para que el bote flote sobre la misma ola que se ve. El stickman y el remo se dibujan en lienzos 2D montados como planos dentro y fuera del casco, así que la borda los tapa de forma natural.
+
+Mezcla: ganancia lineal única de +1.7 dB, sin compresión, así que el salto de dinámica del drop se mantiene. Resultado: -12.5 LUFS integrado y pico de -1.2 dBFS.
+
+```bash
+cd piloto_11
+npm install
+python3 audio.py
+node render.cjs --stills 3,6.6,8.5,9.6,13,19 --safe
+node render.cjs                       # -> output/piloto_11_tormenta_remo_es.mp4
+```
+
+## 15. Piloto 12: EL RELOJ DE ARENA (español, 100 % original) (`piloto_12/`)
+
+Video vertical de exactamente 22 s (`output/piloto_12_reloj_arena_es.mp4`). Es el primer piloto que no parte de ningún video de `videos virales/`: historia, escenario y composición son propios, con la firma de la serie (Noir Ámbar, grietas kintsugi, stickman de tinta a 12 fps sobre 3D a 30 fps).
+
+| Tiempo | Imagen | Audio (`01 - Mockingbird (Slowed Edit)`, de 0.0 a 22.0 s) |
+|---|---|---|
+| 0–5.0 s | Sala 3D oscura con un reloj de arena gigante de cristal lleno de arena dorada brillante. En primer plano, él encorvado frente a una pantalla vertical flotante de luz azul fría. En cada *swipe* (1.5, 2.8 y 4.0 s) salen corazones y estrellas azules que se apagan en 0.5 s, y el chorro del reloj se acelera y vacía el bulbo superior. Texto: `NO ESTÁS PERDIENDO DINERO.` | Intro íntimo (≈ −32 dB), arena cayendo, *swipes* suaves y pulsos digitales fríos al apagarse los likes |
+| 5.0–6.0 s | Levanta la cabeza hacia el reloj: arriba ya casi no queda nada, solo un hilo de oro | Arena fina |
+| 6.0–7.985 s | Primer plano frente a la pantalla. Sus grietas se encienden en pecho y brazos y aprieta el puño. Golpe seco real en 7.70 s: el puñetazo raja la pantalla | Latidos, inspiración y cristal que se raja en 7.70 s |
+| 7.985–9.0 s | Drop real (7.985 s): la pantalla estalla en fragmentos azules que se vuelven oro, se disuelve el bulbo inferior y la sala se baña en ámbar. Venas de oro kintsugi se abren por el suelo. Corre al reloj | Estallido de cristal, golpe grave, brillo y pasos |
+| 9.0–13.8 s | No intenta detener la arena: mete las manos bajo el chorro. Atrapa un puñado cada 2 pulsos (9.34, 10.11, 10.88, 11.65, 12.41 y 13.18 s) y, en el pulso siguiente, ese puñado vuela y se solidifica en oro. Así se levantan tres bloques en escalera, el arco del puente, su tablero con tirantes de luz y un gran arco-portal | Arena que se derrama y un golpe con campana en cada pieza |
+| 13.8–22 s | Tras el micro-respiro (13.81–14.14 s), *zoom-out* lento desde 14.14 s. Cae el último grano y el bulbo superior queda vacío, pero no hay arena perdida: el suelo entero brilla con venas de oro, junto a la obra construida, bajo un amanecer ámbar abierto. Él, erguido y en paz. Textos en el beat: `NO PUEDES DETENER EL TIEMPO.` (14.34 s) / `PERO SÍ ELEGIR` + `EN QUÉ SE CONVIERTE.` (17.41 s) | Ola cálida, brillo y el tic del último grano |
+
+Los tiempos se midieron sobre el MP3:
+- El golpe seco previo cae en 7.70 s y el drop real en 7.985 s, dentro de la ventana pedida de 7.5–8.0 s. El puñetazo va en 7.70 s y el estallido en 7.985 s.
+- El micro-respiro va de 13.81 a 14.14 s, con el golpe en 14.14 s.
+- El pulso es de 0.3845 s.
+
+Mezcla: el track ya llega a −9.9 LUFS. Para que el conjunto quede en −12.5 LUFS hace falta una ganancia lineal única de −2.7 dB, en lugar de los +3 dB del guion. Es una ganancia sin compresión, así que el salto intro → drop se mantiene: ≈ +19 dB de media y más de +30 dB entre el valle de 7.68 s y el golpe de 8.0 s. Pico final de −1.1 dBFS.
+
+```bash
+cd piloto_12
+npm install
+python3 audio.py
+node render.cjs --stills 1.6,5.6,7.8,8.1,12,19 --safe
+node render.cjs                       # -> output/piloto_12_reloj_arena_es.mp4
+```
+
+## 16. Temporada 2 · E01: EL GLOBO DE LOS LIKES — VALIDACIÓN vs RAÍCES (español, 100 % original) (`s2_e01/`)
+
+Video vertical de exactamente 22 s (`output/s2_e01_raices_vs_aplausos_es.mp4`). Es el primer episodio de la temporada 2 y aplica sus 6 reglas técnicas:
+- clamp de textos y etiquetas a `left ≥ 90`, `right ≥ 150`, `top ≥ 190` y `bottom ≥ 280` px;
+- degradado oscuro detrás de todo texto;
+- oclusión 3D real: los stickmen se dibujan en planos-lienzo dentro de la escena con `depthTest`, así la pala se hunde de verdad bajo el suelo;
+- *rim-light* azul hielo en las escenas frías y dorado al final;
+- micro-actuación con respiración, codos flexionados y giro de cabeza hacia la luz;
+- validación automática del audio en `audio.py` y otra vez sobre el MP4 en `qc.py`.
+
+| Tiempo | Imagen | Audio (`06 - SUPREME (Super Slowed)`, de 32.25 a 54.25 s) |
+|---|---|---|
+| 0–5.2 s | Escenario 3D amplio con una línea de suelo horizontal nítida. A la izquierda, `VALIDACIÓN` (azul frío): cinco pantallas pequeñas le lanzan corazones y aplausos. Con cada like, un globo azul luminoso atado a su cintura se infla y lo eleva sin esfuerzo, con las manos en la cintura y la mirada hacia abajo con soberbia. A la derecha, `RAÍCES` (kintsugi), en penumbra: cava cuatro veces y planta una semilla en 4.51 s. Texto: `LO QUE SUBE CON APLAUSOS...` | Intro con lowpass 650 Hz, notificaciones frías, inflado del globo, aplausos digitales y pala en la tierra |
+| 5.2–7.75 s | Las pantallas se apagan y caen. Entra una ráfaga de viento frío lateral con líneas visibles. VALIDACIÓN se agarra de la cuerda y el globo se sacude y se raja en cada bombo del intro (6.07, 6.54, 6.84 y 7.18 s). RAÍCES, firme y apoyado contra el viento sobre su semilla | Apagado de pantallas, ráfaga, goma que cruje |
+| 7.75 s | POP: el globo revienta en fragmentos fríos y VALIDACIÓN queda suspendido en el vacío | Silencio nativo del track + POP seco |
+| 8.105–12 s | Drop real: flash dorado y sacudida. VALIDACIÓN cae en picada y se rompe en polvo de hielo, y la piel del globo cae aleteando. La cámara baja al corte transversal del suelo, que se vuelve translúcido, y una red inmensa de raíces de oro se revela desde la semilla | Impacto, caída, cristales fríos, ola grave |
+| 12–15.5 s | En cada bombo sube un pulso dorado por las raíces y el pilar hexagonal de oro crece 0.3 m. Los 7 golpes son 12.22, 12.53, 13.19, 13.82, 14.12, 14.42 y 15.05 s. El pilar eleva a RAÍCES, firme en la brisa | Pulso grave + piedra + campana en cada bloque |
+| 15.5–22 s | Plano general con *dolly-out* continuo hasta el último fotograma: arriba RAÍCES erguido en el amanecer ámbar, abajo la red de raíces, y a la izquierda solo el globo desinflado. Textos en el beat: `CAE CUANDO SE APAGA EL RUIDO.` (15.70 s) y `CONSTRUYE RAÍCES, NO APLAUSOS.` (18.23 s) | Ola cálida, brisa, brillos en cada texto |
+
+Medido sobre el MP3:
+- El silencio nativo real va de 7.68 a 8.09 s (mínimo −37 dB), no de 7.55 a 7.95 s. El POP va en 7.75 s, dentro de ese silencio.
+- El drop real cae en **8.105 s** (40.355 s del MP3), no en 8.00 s. Flash, sacudida y caída van ahí.
+- Los bombos (35–110 Hz) se detectan por código y mueven los pulsos de las raíces, el crecimiento del pilar y el micro-zoom.
+
+Mezcla:
+- El intro de esta pista suena nativamente tan fuerte como el drop: −9.7 dB RMS frente a −10.8 dB.
+- Con lowpass 650 Hz y −6 dB, el intro quedaba en ≈ −16 dB, por encima del límite de −18 dB. `audio.py` añade el recorte que falta, con un total de −12.6 dB. Así el intro queda en −22.4 dB y el salto del drop en +12.6 dB.
+- El post-drop se mantiene entre −10.2 y −11.9 dB RMS por segundo. Loudness: −11.5 LUFS después del drop y −12.6 LUFS integrado en los 22 s. Pico: −1.8 dBFS.
+
+```bash
+cd s2_e01
+npm install
+python3 audio.py                      # valida la regla 6 (falla si no se cumple)
+node render.cjs --stills 0.6,6,7.8,11.4,17 --safe
+node render.cjs                       # -> output/s2_e01_raices_vs_aplausos_es.mp4
+python3 qc.py                         # ffprobe + RMS por segundo + output/preview_s2_e01_es.jpg
+```
+
+## 17. Temporada 2 · E02: LA JAULA DE ORO — ESTATUS vs LIBERTAD (español, 100 % original) (`s2_e02/`)
+
+Video vertical de exactamente 22 s (`output/s2_e02_jaula_de_oro_es.mp4`). Usa las mismas 6 reglas T2 del E01:
+- clamp de textos y etiquetas a 90/150/190/280 px;
+- degradado detrás del texto;
+- stickmen en planos 3D: los barrotes de la jaula tapan de verdad a ESTATUS por delante, y él tapa los de atrás;
+- *rim-light* hielo/oro;
+- micro-actuación;
+- validación del audio en `audio.py` y sobre el MP4 en `qc.py`.
+
+| Tiempo | Imagen | Audio (`04 - MESMERIZED (Mega Slowed)`, de 80.0 a 102.0 s) |
+|---|---|---|
+| 0–5.2 s | Salón monumental en penumbra azul: columnas de mármol, haces de luna y suelo pulido. `ESTATUS` (azul metálico) corre hacia una escalinata fría coronada por un trofeo-corona dorado que flota sobre un pedestal lujoso. `LIBERTAD` (kintsugi) camina sereno por un pasillo lateral sencillo con una chispa dorada en la mano. Texto: `NO TODO LO QUE BRILLA` / `ES VICTORIA.` | Breakdown natural con lowpass 700 Hz suave, pasos que corren, pasos serenos y brillo metálico del trofeo |
+| 5.2–6.985 s | Plano cercano: ESTATUS sube jadeando, salta (6.0 s) y abraza el trofeo, triunfal (6.25 s). Una sombra cae desde arriba y él mira hacia ella | Jadeo, salto, destello del trofeo; respiro seco sin SFX desde 6.68 s |
+| 6.985–11.5 s | Drop real con CLANG: una jaula de barrotes de oro frío cae del techo y lo encierra. Hay sacudida, chispas y flash. Mira alrededor, y entre 8.5 y 11.5 s sacude los barrotes en cada bombo con el trofeo en la otra mano. La cámara se aleja y deja la jaula brillante sola en la oscuridad fría | CLANG metálico + sub, barrotes que traquetean en 8 bombos |
+| 11.5–14.5 s | Carril derecho: LIBERTAD llega a una puerta doble sencilla de madera. Gira su mano luminosa en la cerradura (11.945 s) y en el bombo de 12.27 s la puerta se abre de par en par a un amanecer ámbar infinito con polvo dorado | Llave, puerta que se abre, aire exterior y ola cálida |
+| 14.5–22 s | Plano general con *dolly* continuo: a la izquierda, ESTATUS sentado solo en su jaula dorada abrazando el trofeo; a la derecha, la puerta abierta y LIBERTAD caminando libre hacia el horizonte. Textos en el beat: `ALGUNOS PERSIGUEN EL TROFEO.` (14.57 s) y `Y TERMINAN EN UNA` / `JAULA DE ORO.` (17.87 s) | Brisa, pasos lejanos y brillo en cada texto |
+
+Medido sobre el MP3:
+- El drop real cae en **6.985 s** (86.985 s del MP3), a 15 ms del 7.0 pedido. El CLANG va exactamente ahí.
+- El respiro nativo de 6.70 a 6.96 s queda en −36 dB.
+
+Mezcla:
+- El corte empieza fuerte (−11 dB RMS los primeros 2 s) antes del breakdown. Por eso el lowpass de 700 Hz va acompañado de un recorte calculado de −6.6 dB, para que ningún segundo del intro supere −18 dB.
+- Resultado: intro en −25.1 dB, salto del drop de +14.2 dB y post-drop entre −10.4 y −11.9 dB RMS por segundo.
+- Loudness: −11.3 LUFS después del drop y −11.8 LUFS integrado.
+- El track ya llega a ~0 dBFS, así que un limitador suave (`alimiter`) deja el pico en −1.1 dBFS.
+
+```bash
+cd s2_e02
+npm install
+python3 audio.py                      # valida la regla 6 (falla si no se cumple)
+node render.cjs --stills 0.8,6.3,7.4,12.9,18.5 --safe
+node render.cjs                       # -> output/s2_e02_jaula_de_oro_es.mp4
+python3 qc.py                         # ffprobe + RMS por segundo + output/preview_s2_e02_es.jpg
+```
+
+## 18. Temporada 2 · E03: EL ESPEJO QUE MIENTE (español, 100 % original) (`s2_e03/`)
+
+Video vertical de exactamente 22 s (`output/s2_e03_espejo_que_deforma_es.mp4`). Usa las mismas 6 reglas T2:
+- clamp de textos a 90/150/190/280 px;
+- degradado detrás del texto;
+- stickmen en planos 3D con oclusión real: los cristales que caen delante lo tapan y los de atrás quedan detrás;
+- *rim-light* hielo en el cuarto frío y oro después del golpe;
+- micro-actuación;
+- validación del audio en `audio.py` y sobre el MP4 en `qc.py`.
+
+| Tiempo | Imagen | Audio (`01 - Mockingbird (Slowed Edit) [Ref 1]`, de 0.0 a 22.0 s) |
+|---|---|---|
+| 0–5.2 s | Cuarto frío azul-gris. El stickman kintsugi frente a un espejo monolítico gigante (vetas de brillo y filo luminoso) que llena el fondo. Su reflejo es DIMINUTO (la mitad de su tamaño), encorvado, gris y agrietado. Estira la mano dudando y el reflejo se encoge aún más del miedo. Texto: `LA MENTE SIEMPRE TE HACE` / `VER MÁS PEQUEÑO.` | Intro nativo (+3 dB uniformes), latido calmo y cristal que vibra |
+| 5.2–7.7 s | Plano de perfil cercano: mira hacia abajo, luego sus manos. El oro se enciende del pecho al puño (5.9–6.7 s), cierra el puño, lo carga (6.8–7.5 s) y golpea | Encendido metálico, inhalación |
+| 7.7 s | Golpe seco real de la pista: el puño impacta, el cristal se raja en telaraña desde el punto de impacto, con flash dorado y chispas | Grieta de cristal |
+| 7.985–13.3 s | Drop real: el espejo estalla en 720 cristales 3D que caen en cámara lenta (×0.5) y reflejan destellos dorados. Detrás no había pared: hay una catedral/horizonte ámbar con columnas, arcos ojivales, sol bajo y rayos volumétricos. Él cruza el marco vacío (10.1 s en adelante) pisando el cristal que brilla en el suelo | Estallido + boom, lluvia de cristales, ola cálida, pisadas sobre cristal |
+| 13.3–14.14 s | Micro-respiro natural: la luz baja un poco y la cámara gira detrás de él y sube | Respiro nativo (−16 dB) + exhalación |
+| 14.14–22 s | En el golpe, su sombra se proyecta detrás de él en el suelo: GIGANTE y DORADA (lo contrario del reflejo diminuto). Camina sereno con *dolly* constante. Textos en el beat: `NO ERAS PEQUEÑO.` (14.545 s) y `SOLO MIRABAS EN` / `EL ESPEJO EQUIVOCADO.` (17.595 s) | Ola cálida, pasos serenos, brillo en cada texto |
+
+Medido sobre el MP3:
+- El golpe seco real cae en **7.70 s** y el drop real en **7.985 s**, no en 7.5 s. El impacto del puño va en 7.70 y el estallido en 7.985.
+- El micro-respiro nativo va de 13.32 a 14.14 s.
+
+Mezcla:
+- +3 dB uniformes, como pide el guion.
+- La pista tiene huecos nativos post-drop (~−15 dB en los segundos 10, 16 y 19). Para cumplir la regla 6 se aplica una nivelación lenta (ventana de 0.5 s, máx. +8/−5 dB) que no toca el micro-respiro.
+- Resultado medido sobre el MP4: intro en −27.7 dB, salto de +17.3 dB en el drop y post-drop entre −10.5 y −12.4 dB RMS por segundo, excluyendo el micro-respiro (−16.2 dB).
+- Esta pista es brillante y mide ~1 dB más en LUFS que en RMS: −9.7 LUFS post-drop. Para quedar en −11/−12 LUFS habría que salir del rango RMS de la regla 6, y se priorizó la regla 6.
+- Pico: −0.6 dBFS con `alimiter`.
+
+```bash
+cd s2_e03
+npm install
+python3 audio.py                      # valida la regla 6 (falla si no se cumple)
+node render.cjs --stills 1,6.6,7.8,9.6,15,19.5 --safe
+node render.cjs                       # -> output/s2_e03_espejo_que_deforma_es.mp4
+python3 qc.py                         # ffprobe + RMS por segundo + output/preview_s2_e03_es.jpg
+```
+
+## 19. Temporada 2 · E04: LA PUERTA DEL ABURRIMIENTO — DOPAMINA vs SILENCIO (español, 100 % original) (`s2_e04/`)
+
+Video vertical de exactamente 22 s (`output/s2_e04_puerta_del_aburrimiento_es.mp4`). Usa las mismas 6 reglas T2:
+- clamp de textos y de las etiquetas `DOPAMINA` / `ABURRIMIENTO` a 90/150/190/280 px;
+- degradado detrás del texto;
+- planos 3D con oclusión real: la estampida y el protagonista se ordenan por profundidad, y el marco de la puerta gris lo tapa al entrar;
+- *rim-light* hielo en el pasillo y el cuarto (filos luminosos en puerta y muros) y oro después del drop;
+- micro-actuación: niega con la cabeza, pie impaciente, manos sobre las rodillas, gestos de "crear" hacia cada estructura;
+- validación del audio en `audio.py` y sobre el MP4 en `qc.py`;
+- **cero clipping:**
+  - sentado, su plano 2D se adelanta hacia la cámara para que la silla no le corte las piernas;
+  - en el cubículo, cada silueta se sienta de perfil en un taburete frente a su mesa con pantalla, pegada al muro que se cierra (nada flota ni atraviesa suelo o paredes);
+  - las estructuras del universo nunca quedan sobre el camino que él recorrerá;
+- **caminata de perfil:** en el universo la cámara va a su lado (80° → 56°) en vez de detrás.
+
+| Tiempo | Imagen | Audio (`07 - LOST ASTRONAUT (Slowed)`, de 100.0 a 122.0 s) |
+|---|---|---|
+| 0–4.5 s | Pasillo con dos puertas. `DOPAMINA`: portal gigante de neón azul/violeta con íconos flotantes (corazones, play, campanas, burbujas, 99+) y una estampida de 170 siluetas que entran corriendo. `ABURRIMIENTO`: puerta gris sencilla, vacía. El stickman kintsugi mira la azul, niega con la cabeza y cruza solo la gris. Texto: `TODOS HUYEN DEL SILENCIO.` | Lowpass 650 Hz + recorte calculado (−7.4 dB), zumbido de neón, notificaciones, estampida; portazo y silencio profundo |
+| 4.5–7.98 s | Cuarto gris vacío con una silla y un reloj de pared. Se sienta inquieto y mueve el pie (4.9–6.4 s). Luego se calma, apoya las manos en las rodillas y nace una chispa dorada en su pecho | Silla, pie que golpetea, exhalación y 3 tics secos (6.6 / 7.1 / 7.6 s) en la caída natural del track (−45 dB) |
+| 7.98–16 s | Drop real: flash y sacudida. Los muros se abren hacia afuera y se disuelven en un universo dorado: nebulosa ámbar, rejilla de luz, polvo dorado. En cada uno de los 23 bombos entre 8.4 y 16 s brota una estructura (engranajes, planos-plano luminosos, aristas geométricas, constelaciones, haces de luz) unida a la anterior por una red de luz, mientras él camina maravillado señalándola con la mano | Boom + ola cálida; una campanita afinada en cada bombo |
+| 16–18.5 s | Corte comparativo: detrás de `DOPAMINA` el pasillo azul se estrecha (muros y techo se cierran) hasta un cubículo claustrofóbico con siluetas encorvadas frente a pantallas que se desplazan en bucle | Zumbido frío de pantallas y notificaciones |
+| 18.5–22 s | Regreso al universo ámbar con *dolly* continuo mientras camina libre. Textos en el beat: `DETRÁS DEL ABURRIMIENTO` (18.96 s) y `VIVE TU MEJOR IDEA.` (20.415 s) | Ola cálida, pasos, brillo en cada texto |
+
+Medido sobre el MP3: el drop real cae en **7.98 s** (107.98 s del MP3), 20 ms antes del 8.00 pedido. El filtro se abre y el flash va exactamente ahí.
+
+Mezcla (medida sobre el MP4):
+- intro 0–7.5 s en −30.9 dB (máx. por segundo −23.2) y bajón 6.5–7.9 s en −45.3 dB;
+- salto de +18.1 dB en el drop (+18.2 dB en la ventana 8.00–9.00 s);
+- post-drop entre −10.4 y −11.8 dB RMS por segundo;
+- −11.6 LUFS después del drop y pico en −2.7 dBFS.
+
+```bash
+cd s2_e04
+npm install
+python3 audio.py                      # valida la regla 6 (falla si no se cumple)
+node render.cjs --stills 0.8,5.3,8.2,12.5,17.2,20.5 --safe
+node render.cjs                       # -> output/s2_e04_puerta_del_aburrimiento_es.mp4
+python3 qc.py                         # ffprobe + RMS por segundo + output/preview_s2_e04_es.jpg
+```
+
+## 20. Temporada 2 · E05: EL PRIMER DOMINÓ (español, 100 % original) (`s2_e05/`)
+
+Video vertical de exactamente 22 s (`output/s2_e05_primer_domino_es.mp4`). Usa las mismas 6 reglas T2:
+- clamp de textos y de las etiquetas `DÍA 1` / `DÍA 7` / `DÍA 30` / `DÍA 100` / `AÑO 1` a 90/150/190/280 px;
+- degradado detrás del texto;
+- 13 fichas 3D reales (cada una 1.5× la anterior, de 12 cm a 15.6 m) con oclusión real sobre los actores; filo y vetas kintsugi doradas después del drop;
+- **cero clipping:** cada ficha cae con su ángulo de guion, pero queda limitada por una prueba de colisión 2D (SAT) contra la siguiente. El resultado es una cadena apoyada, sin fichas que se atraviesen. Los bloques del muro aterrizan sobre el suelo y se deshacen en polvo, sin hundirse;
+- **caminata de perfil:** en el plano final la cámara orbita de lado (78° → 46°) mientras él sube por la rampa de fichas caídas, con un anillo de montañas lejanas como fondo;
+- *rim-light* hielo en la escena fría del amanecer bloqueado;
+- micro-actuación: el espectador gris señala la ficha diminuta y niega riéndose, el stickman lo mira de reojo, se agacha y empuja con un solo dedo;
+- validación del audio en `audio.py` y sobre el MP4 en `qc.py`.
+
+| Tiempo | Imagen | Audio (`05 - BEHEMOTH (Slowed & Reverbed)`, de 13.0 a 35.0 s) |
+|---|---|---|
+| 0–4.5 s | Escena fría y monumental: un muro oscuro de 20 m bloquea el amanecer. Fila ascendente de fichas, de `DÍA 1` (a los pies del stickman) a `AÑO 1`. Un espectador gris señala la ficha diminuta y se burla. Texto: `UN PASO PEQUEÑO PARECE INÚTIL.` | Lowpass 700 Hz + recorte calculado (−14.3 dB), alarma de las 6:00 que se apaga, pasos tranquilos |
+| 4.5–6.325 s | Primer plano de `DÍA 1` con borde hielo. El stickman se agacha, las grietas doradas se encienden hasta la punta del dedo y a los 6.05 s empuja con un dedo | Silencio natural del track (5.81–6.30 s) con un CLIC nítido a los 6.05 s |
+| 6.325–14.44 s | Drop real: flash dorado, las vetas kintsugi recorren todas las fichas y la cámara acelera siguiendo la cascada. Hitos en los bombos: `DÍA 7` (7.135 s, chispas), `DÍA 30` (8.835 s, sacudida), `DÍA 100` (11.04 s, el suelo se enciende), `AÑO 1` (13.0 s) se inclina hacia el muro | Fichas progresivas en los bombos: tic → clac → THUM → BOOM |
+| 14.44–15.6 s | Impacto colosal: el muro se desmorona en bloques luminosos, amanecer ámbar cegador y polvo dorado | Derrumbe + golpe grave |
+| 15.6–22 s | La cámara orbita de lado mientras el stickman camina de perfil, sereno, subiendo la rampa dorada de fichas caídas, con montañas al fondo y el amanecer ámbar. Textos en el beat: `NO SUBESTIMES EL PRIMER DOMINÓ.` (16.095 s) y `UN DÍA DERROTA AL MURO ENTERO.` (20.835 s) | Música plena, pasos, brillo en cada texto |
+
+Medido sobre el MP3:
+- el drop real cae en **6.325 s** (19.325 s del MP3), 75 ms después del 6.25 pedido. El flash y la primera ficha van exactamente ahí;
+- el silencio natural va de 5.81 a 6.30 s;
+- hay una respiración nativa en 20.08–20.82 s. Se respeta, queda fuera de la comprobación post-drop y el segundo texto entra justo al salir de ella.
+
+Mezcla (medida sobre el MP4):
+- intro 0–5.5 s en −26.9 dB (máx. por segundo −25.9);
+- silencio 5.85–6.31 s en −46.5 dB (5.75–6.00 s con el CLIC: −42.7 dB);
+- salto de +16.2 dB en el drop;
+- post-drop entre −10.8 y −12.3 dB RMS por segundo;
+- pico en −1.1 dBFS.
+- **Nota:** el track es muy brillante y con mucho grave, así que con el RMS de la regla 6 mide −9.0 LUFS y no los −11/−12 LUFS pedidos. Se priorizó la regla 6.
+
+```bash
+cd s2_e05
+npm install
+python3 audio.py                      # valida la regla 6 (falla si no se cumple)
+node render.cjs --stills 1.5,5.4,6.05,9.0,13.2,16.5,21.8 --safe
+node render.cjs                       # -> output/s2_e05_primer_domino_es.mp4
+python3 qc.py                         # ffprobe + RMS por segundo + output/preview_s2_e05_es.jpg
+```
+
+## 21. Temporada 2 · E06: EL ASCENSOR ROTO — ATAJO vs PROCESO (español, 100 % original) (`s2_e06/`)
+
+Video vertical de exactamente 22 s (`output/s2_e06_ascensor_roto_es.mp4`). Aplica las 6 reglas T2 y las reglas extra 7–9 de `cola_prompts/REGLAS_EXTRA.md`:
+- clamp de textos y de las etiquetas `ATAJO` / `PISO N` / `PROCESO` a 90/150/190/280 px, con degradado detrás del texto;
+- corte arquitectónico 3D de una torre de 60 pisos: hueco del ascensor con columnas de neón, escalera de piedra de peldaños volados (960 peldaños instanciados), apliques, señales de salida y placas de piso en cada rellano, ciudad nocturna de 260 edificios con ventanas encendidas, cielo estrellado que amanece;
+- azotea rica: caseta con puerta abierta, tanque de agua, antena con baliza, parabólica, máquinas, guirnalda de bombillas y polvo dorado al viento;
+- **cero clipping:** la puerta de la azotea gira hacia atrás y él aparece ya fuera del marco; su plano se adelanta al borde del peldaño; los pasajeros son hijos de la cabina y nunca cruzan el vidrio;
+- **caminata de perfil:** en la escalera y en la azotea la cámara va de lado; el dolly-out final es frontal pero él está quieto, respirando;
+- cuando se hace diminuto en el plano final se dibuja en 2D sobre el fotograma (el plano 3D perdería el trazo) y el sol sube para no taparlo;
+- validación del audio en `audio.py` y sobre el MP4 en `qc.py`.
+
+| Tiempo | Imagen | Audio (`03 - DOOMTEKK (Slowed)`, de 2.25 a 24.25 s) |
+|---|---|---|
+| 0–5.2 s | Corte de la torre: a la izquierda el ascensor de cristal azul (`ATAJO`) lleno de siluetas sube `PISO 1 → 25`; a la derecha el stickman (`PROCESO`) sube la escalera peldaño a peldaño. Texto: `EL ATAJO SIEMPRE PARECE MÁS RÁPIDO.` | Lowpass 650 Hz + recorte calculado, zumbido del ascensor, pasos sobre piedra |
+| 5.2–8.07 s | En el `PISO 30` la cabina tiembla y frena entre chispas (chirrido a 7.0 s). CLANK a 7.75 s: apagón, luz de emergencia roja, las siluetas golpean el vidrio | Chirrido de freno, CLANK-BZZT en el respiro del track |
+| 8.07–11.5 s | Drop real: flash dorado y sacudida. Él sube junto al ascensor varado, cada peldaño se enciende en oro en el bombo; gira la cabeza un instante hacia la cabina | Un escalón dorado por bombo |
+| 11.5–16 s | La cámara se aleja: la luz de sus pasos asciende por la torre como un faro mientras la ciudad amanece | Arpegio ascendente de campanas |
+| 16–22 s | Azotea al amanecer ámbar: sale por la puerta, camina de perfil y respira hondo. Dolly-out continuo hasta ver toda la torre con el ascensor azul varado muy abajo (luz roja intermitente). Textos en el beat: `HASTA QUE SE DETIENE A MITAD DE CAMINO.` (16.485 s) y `TUS PIERNAS NUNCA SE QUEDAN SIN LUZ.` (19.33 s) | Puerta, viento, pad cálido, brillo en cada texto |
+
+Medido sobre el MP3:
+- el drop real cae en **8.07 s** (10.32 s del MP3), 70 ms después del 8.00 pedido. El flash va exactamente ahí;
+- el respiro del track va de 7.45 a 8.05 s y lleva el CLANK.
+
+Mezcla (medida sobre el MP4):
+- intro 0–7.5 s en −27.3 dB (máx. por segundo −25.6);
+- respiro con el CLANK en −31.0 dB;
+- salto de +17.0 dB en el drop (+16.9 dB en la ventana 8–9 s);
+- post-drop entre −11.1 y −12.2 dB RMS por segundo; −11.0 LUFS post-drop; pico −2.3 dBFS.
+
+```bash
+cd s2_e06
+npm install
+python3 audio.py                      # valida la regla 6 (falla si no se cumple)
+node render.cjs --stills 1.0,6.2,8.6,13.0,16.4,21.8 --safe
+node render.cjs                       # -> output/s2_e06_ascensor_roto_es.mp4
+python3 qc.py                         # ffprobe + RMS por segundo + output/preview_s2_e06_es.jpg
+```
+
+## 22. Temporada 2 · E07: LA BATERÍA AL 1% — ENTORNO QUE VACÍA vs ENERGÍA PROPIA (español, 100 % original) (`s2_e07/`)
+
+Video vertical de exactamente 23 s (`output/s2_e07_bateria_al_uno_es.mp4`). Aplica las 6 reglas T2 y las reglas extra 7–9 de `cola_prompts/REGLAS_EXTRA.md`:
+- clamp de textos y de los íconos de batería a 90/150/190/280 px; los íconos nunca se tapan entre sí; degradado detrás del texto;
+- **entorno rico:**
+  - plaza nocturna con suelo mojado de baldosas, fachadas con ventanas, tres pantallas publicitarias azules, farolas frías, bancos, bolardos, tendido eléctrico y llovizna;
+  - se abre a un paseo marítimo de tablones con barandilla, faroles cálidos, bancos, palmeras, mar con reflejo del sol, islas lejanas y nubes;
+- **cables 3D reales:**
+  - tubos que salen del pecho de las 4 siluetas y se clavan en el suyo, con pulsos dorados viajando hacia ellas;
+  - al arrancarlos, sus extremos salen despedidos, caen con gravedad y quedan tendidos en el suelo, apagados (nunca lo atraviesan);
+- **caminata de perfil:** desde el drop la cámara va de lado y orbita de 84° a 64° sin pasar nunca por detrás. La compañera cálida camina en un carril más profundo, sin solaparse con él;
+- micro-actuación: se encorva a medida que la batería baja, casi cae de rodillas al 1 %, se gira a mirar los cables, los agarra, los arranca y después camina cada vez más erguido;
+- validación del audio en `audio.py` y sobre el MP4 en `qc.py`.
+
+| Tiempo | Imagen | Audio (`09 - ECLIPSER (Super Slowed)`, de 12.0 a 35.0 s) |
+|---|---|---|
+| 0–6.0 s | Plaza azul-gris: él en el centro de 4 siluetas azules pegadas al móvil. Los cables succionan pulsos dorados de su pecho; su batería cae `90 → 80 → 45 → 15 → 3 %` mientras las de ellas se llenan de azul. Texto: `NO ESTÁS CANSADO DE VIVIR.` | Lowpass 650 Hz + recorte calculado, zumbido de drenaje, un blip descendente por cada pulso robado |
+| 6.0–9.0 s | Plano cercano: `1%` parpadeando en rojo, casi de rodillas. Se gira a mirar los cables (7.2 s), último destello de sus grietas, los agarra y los arranca de un tirón a las 8.75 s | Pitido débil de batería baja; SNAP-CLACK seco en el respiro del track |
+| 9.0–16.5 s | Drop real: flash dorado, sacudida, los cables caen apagados. Camina de perfil hacia el paseo marítimo al amanecer; su batería sube sola en cada bombo (`15 → 45 → 78 → 100 %`) y sus grietas se encienden en oro | Golpe cálido de recarga, un blip dorado ascendente por bombo, campanada de carga completa |
+| 16.5–23 s | Al 100 %, otra silueta cálida lo alcanza y camina a su lado, sin cables; las dos baterías al 100 %. Dolly lateral continuo hasta el final. Textos en el beat: `ESTÁS CONECTADO A QUIEN TE VACÍA.` (17.57 s) y `CUIDA TU ENTORNO, CUIDA TU ENERGÍA.` (20.205 s) | Olas, pad cálido, pasos, brillo en cada texto |
+
+Medido sobre el MP3:
+- el drop real cae en **9.015 s** (21.015 s del MP3);
+- el respiro del track (8.50–9.00 s) lleva el SNAP a las 8.75 s.
+
+Mezcla (medida sobre el MP4):
+- intro 0–8.5 s en −29.8 dB (máx. por segundo −25.2);
+- respiro con el SNAP en −34.1 dB;
+- salto de +19.3 dB en el drop;
+- post-drop entre −11.0 y −11.2 dB RMS por segundo; −10.3 LUFS post-drop; pico −2.5 dBFS.
+
+```bash
+cd s2_e07
+npm install
+python3 audio.py                      # valida la regla 6 (falla si no se cumple)
+node render.cjs --stills 0.8,6.6,8.85,12.4,18.4,22.6 --safe
+node render.cjs                       # -> output/s2_e07_bateria_al_uno_es.mp4
+python3 qc.py                         # ffprobe + RMS por segundo + output/preview_s2_e07_es.jpg
+```
+
+## 23. Temporada 2 · E08: LA MÁSCARA QUE PESA — APARENTAR vs SER REAL (español, 100 % original) (`s2_e08/`)
+
+Video vertical de exactamente 22 s (`output/s2_e08_mascara_que_pesa_es.mp4`). Aplica las 6 reglas T2 y las reglas extra 7–9 de `cola_prompts/REGLAS_EXTRA.md`:
+- clamp de textos y pastillas a 90/150/190/280 px; degradado detrás del texto;
+- **entorno rico:**
+  - galería de palacio nocturna con suelo de mármol a cuadros, alfombra azul con ribete dorado, techo artesonado, columnas, retratos de caras sonrientes, ventanales fríos y tres lámparas de araña;
+  - al fondo, un portal que se abre a una terraza con balaustrada, colinas y cielo ámbar;
+- **las máscaras son objetos 3D reales:** elipses extruidas con cara pintada, de frente parecen livianas y sonrientes; la órbita de cámara revela que son losas gruesas que doblan a quien las lleva;
+- **sin atravesar nada:**
+  - la máscara del héroe cae con gravedad calculada para tocar el suelo exactamente en el drop;
+  - los 46 fragmentos siguen trayectorias balísticas hasta posiciones de reposo que no se solapan y que dejan libre el carril del héroe;
+  - las siluetas van en carriles separados en profundidad;
+- **caminata de perfil:** desde el drop, la cámara va de lado (88° → 70° → 84°) y nunca pasa por detrás. Cada paso cae en un bombo real del track;
+- micro-actuación:
+  - tiembla bajo el peso y se dobla cada vez más;
+  - en el bajón, las grietas brillan y suelta las manos;
+  - suspira de alivio y camina erguido;
+  - una silueta que duda se detiene al verlo pasar y levanta un poco su propia máscara;
+- validación del audio en `audio.py` y sobre el MP4 en `qc.py`.
+
+| Tiempo | Imagen | Audio (`11 - UNDERJUMP (Slowed)`, de 58.0 a 80.0 s) |
+|---|---|---|
+| 0–2.2 s | De frente: fila de siluetas con máscaras sonrientes y ligeras. Pastilla `APARENTAR`. Texto: `FINGIR QUE ESTÁS BIEN` / `PESA MÁS QUE CAER.` | Lowpass 650 Hz + recorte calculado, crujido de porcelana |
+| 2.2–5.2 s | Órbita lateral: las máscaras son losas enormes. Él avanza encorvado, cada vez más doblado | Pasos pesados |
+| 5.2–7.25 s | Plano cercano: tiembla, las grietas doradas brillan. Suelta las manos a las 7.0 s; la máscara cae | Respiración agitada en el bajón natural del track; manos que sueltan |
+| 7.25 s | Drop real: la máscara estalla contra el suelo en fragmentos, flash dorado | Estallido seco de porcelana/piedra |
+| 7.8–15 s | Camina de perfil, erguido y brillando, entre los fragmentos. Pastilla `SER REAL`. Una silueta que duda lo mira y levanta su máscara | Pasos ligeros en cada bombo |
+| 15–22 s | Plano abierto: la galería con las siluetas detrás; él sale por el portal hacia la terraza ámbar. Textos en el beat: `SUELTA LA MÁSCARA.` (16.14 s) y `TUS CICATRICES` / `NO TE HACEN DÉBIL.` (18.645 s) | Pad cálido |
+
+Medido sobre el MP3: el drop real cae en **7.235 s** (65.235 s del MP3), primer instante a menos de 6 dB del pico.
+
+Mezcla (medida sobre el MP4):
+- intro 0–6.8 s en −27.2 dB (máx. por segundo −25.2);
+- bajón 5.4–6.2 s en −41.4 dB;
+- salto de +16.5 dB en el drop;
+- post-drop entre −11.0 y −11.2 dB RMS por segundo; −10.5 LUFS; pico −1.6 dBFS.
+
+```bash
+cd s2_e08
+npm install
+python3 audio.py                      # valida la regla 6 (falla si no se cumple)
+node render.cjs --stills 0.8,4.6,6.9,7.3,13.2,21.5 --safe
+node render.cjs                       # -> output/s2_e08_mascara_que_pesa_es.mp4
+python3 qc.py                         # ffprobe + RMS por segundo + output/preview_s2_e08_es.jpg
+```
+
+## 24. Temporada 2 · E09: EL FUEGO EN LA LLUVIA — EUFORIA vs CONSTANCIA (español, 100 % original) (`s2_e09/`)
+
+Video vertical de exactamente 22 s (`output/s2_e09_fuego_en_lluvia_es.mp4`). Aplica las 6 reglas T2 y las reglas extra 7–9 de `cola_prompts/REGLAS_EXTRA.md`:
+- clamp de textos y pastillas a 90/150/190/280 px; degradado detrás del texto;
+- **entorno rico:**
+  - valle nocturno con suelo de barro mojado que refleja los fuegos, charcos con salpicaduras de lluvia, rocas en primer plano y matas de hierba;
+  - un círculo de menhires antiguos, pinos en capas y montañas lejanas;
+  - cielo de tormenta con relámpagos que se abre en oro al final;
+- **lluvia 3D diagonal** visible en todos los planos (regla 4), con rim-light azul hielo antes del drop y dorado después;
+- **fuego de partículas 3D:** llamaradas de IMPULSO y EUFORIA, humo gris al apagarse, brasa diminuta, pilar de fuego con espirales de chispas;
+- **sin atravesar nada:**
+  - los troncos que lanza IMPULSO vuelan con balística hasta la pila;
+  - él se sienta en un tronco real, con el plano adelantado hacia la cámara;
+  - el héroe retrocede antes de que el pilar crezca;
+  - al final los otros dos se detienen a distancia del pilar y del héroe;
+- micro-actuación:
+  - el héroe, arrodillado y encorvado, cubre la brasa con las manos en copa y tiembla bajo el aguacero;
+  - sopla en el respiro y se protege la cara al estallar el fuego;
+  - mira el pilar arrodillado y se levanta sereno;
+  - IMPULSO grita con los brazos arriba y luego tirita sentado; EUFORIA baila entre las chispas y luego se abraza a sí mismo;
+- validación del audio en `audio.py` y sobre el MP4 en `qc.py`.
+
+| Tiempo | Imagen | Audio (`12 - discipline - HELLBLADE`, de 41.0 a 63.0 s) |
+|---|---|---|
+| 0–5.2 s | Tres fuegos bajo el aguacero. IMPULSO echa toda la madera (llamarada gigante, apagada a 3.5 s); EUFORIA hace estallar chispas (apagada a 4.5 s); CONSTANCIA protege una brasa diminuta. Pastillas `IMPULSO` / `CONSTANCIA` / `EUFORIA`. Texto: `CUALQUIERA ARDE UN DÍA.` | Lowpass 650 Hz + recorte calculado, aguacero, truenos, dos llamaradas y dos PSSSSH de vapor, crepitar diminuto |
+| 5.2–8.26 s | Zoom al centro: la lluvia golpea su espalda, la brasa casi muere (6.5–7.8 s); sus grietas laten; sopla en el respiro (7.98 s) | Respiración contenida; soplo + WHOOSH de ignición en el respiro natural del track |
+| 8.26–16 s | Drop real: la brasa estalla en un pilar de fuego ámbar con espirales de chispas. En cada bombo, el círculo de tierra seca crece y la lluvia se evapora a su alrededor | Rugido del pilar, chispas en cada bombo, siseo de evaporación |
+| 16–22 s | Dolly-out: se levanta sereno; los otros dos, sin fuego, se acercan de perfil a su calor; el cielo se abre en oro. Textos en el beat: `LO DIFÍCIL ES NO APAGARSE` / `EN LA LLUVIA.` (16.545 s) y `PROTEGE TU LLAMA.` (19.245 s) | Pad cálido, brillo en cada texto |
+
+Medido sobre el MP3:
+- el drop real cae en **8.26 s** (49.26 s del MP3), primer instante a menos de 6 dB del pico;
+- el respiro natural (8.00–8.20 s) lleva el soplo.
+
+Mezcla (medida sobre el MP4):
+- intro 0–8.0 s en −26.5 dB (máx. por segundo −22.1);
+- respiro 8.00–8.20 s en −29.2 dB;
+- salto de +16.3 dB en el drop;
+- post-drop entre −11.0 y −11.1 dB RMS por segundo; −12.7 LUFS post-drop; pico −3.2 dBFS.
+
+```bash
+cd s2_e09
+npm install
+python3 audio.py                      # valida la regla 6 (falla si no se cumple)
+node render.cjs --stills 0.8,3.7,7.4,8.5,13,21.5 --safe
+node render.cjs                       # -> output/s2_e09_fuego_en_lluvia_es.mp4
+python3 qc.py                         # ffprobe + RMS por segundo + output/preview_s2_e09_es.jpg
+```
+
+## 25. Temporada 2 · E10 (final): LA SILLA QUE DEJASTE ATRÁS — despedirte con gratitud de quien eras (español, 100 % original) (`s2_e10/`)
+
+Video vertical de exactamente 23 s (`output/s2_e10_silla_que_dejaste_es.mp4`). Aplica las 6 reglas T2 y las reglas extra 7–9 de `cola_prompts/REGLAS_EXTRA.md`:
+- clamp de textos y pastillas a 90/150/190/280 px; degradado detrás del texto;
+- **entorno rico:**
+  - cuarto pequeño y nostálgico con suelo de tablones, papel pintado de rayas, friso de madera, vigas y una bombilla fría colgando;
+  - ventana de noche lluviosa con cortinas, estantería con libros, cuadros, cama, mesita con lámpara, cajas, alfombra, perchero, baúl y libros en primer plano;
+  - puerta entreabierta con haz de luz ámbar y polvo en suspensión;
+  - fuera: fachada, escalón, sendero, prado con flores, árboles, colinas y cielo de amanecer con polvo dorado 3D;
+- **postura sentada correcta (regla 3 / 9):**
+  - el asiento de la silla está a la altura exacta de su cadera;
+  - las piernas van dobladas hacia delante sobre el borde y los pies apoyados en el suelo;
+  - su plano está adelantado hacia la cámara, de modo que la silla nunca lo corta;
+- **sin solaparse:**
+  - las manos se encuentran en un punto entre los dos hombros (IK);
+  - la mano en el hombro llega por debajo de su cabeza;
+  - el protagonista se arrodilla con las espinillas hacia atrás, lejos de las rodillas del otro;
+  - las pastillas no tapan a nadie;
+- **caminatas de perfil:** el plano general es frontal y el dolly lateral va a 58–80° de la marcha; nunca desde atrás;
+- **disolución:** 1800 partículas salen del cuerpo de la versión antigua (de los pies hacia arriba), viajan por curvas hasta su pecho, y sus grietas se encienden según cuántas han llegado;
+- validación del audio en `audio.py` y sobre el MP4 en `qc.py`.
+
+| Tiempo | Imagen | Audio (`08 - Apathetic - Lxzt`, de 0.0 a 23.0 s) |
+|---|---|---|
+| 0–5.2 s | Cuarto azul-gris: `TU YO DE ANTES` encorvado en la silla vieja; `HOY` camina hacia la puerta de luz ámbar, pero el otro le sostiene la mano (1.7 s). Se detiene y mira atrás con culpa. Texto: `CRECER TAMBIÉN ES` / `DESPEDIRTE DE QUIEN ERAS.` | Lowpass 900 Hz + recorte calculado, tono de habitación, crujidos de la silla, pasos suaves, roce de tela |
+| 5.2–9.61 s | Plano medio: vuelve un paso, se arrodilla a su altura, le apoya la mano en el hombro e inclina la cabeza | Bajón emocional natural del track con latido calmo |
+| 9.61–16.5 s | Drop real: flash cálido suave. La versión antigua levanta la cabeza en paz, le suelta la mano y se disuelve en partículas doradas que entran en su pecho; sus grietas se encienden. La silla queda vacía bajo una luz suave | Pad cálido, campanitas ascendentes, brillo en los bombos |
+| 16.5–23 s | Se levanta, mira la silla una última vez, la puerta se abre del todo y él cruza hacia un amanecer ámbar inmenso. Textos en el beat: `GRACIAS POR TRAERME` / `HASTA AQUÍ.` (17.075 s) y `AHORA SIGO YO.` (19.83 s) | Puerta, viento suave y pájaros lejanos |
+
+Medido sobre el MP3:
+- el drop real cae en **9.61 s** (el prompt pedía 9.50; el track explota en 9.61);
+- el bajón natural va de 7.85 a 9.55 s.
+
+Mezcla (medida sobre el MP4):
+- intro 0–9.2 s en −26.6 dB (máx. por segundo −23.7);
+- bajón 8.00–9.25 s en −32.6 dB;
+- salto de +14.9 dB en el drop;
+- post-drop entre −11.0 y −11.6 dB RMS por segundo; −10.4 LUFS post-drop; pico −2.0 dBFS.
+
+```bash
+cd s2_e10
+npm install
+python3 audio.py                      # valida la regla 6 (falla si no se cumple)
+node render.cjs --stills 0.8,4.5,9.2,11.2,17.2,22.4 --safe
+node render.cjs                       # -> output/s2_e10_silla_que_dejaste_es.mp4
+python3 qc.py                         # ffprobe + RMS por segundo + output/preview_s2_e10_es.jpg
+```
+
+## 26. Temporada 3 · E01: EL PRECIO DE DUDAR — SOBREPENSAR vs ACTUAR (español, 100 % original) (`s3_e01/`)
+
+Video vertical de exactamente 22 s (`output/s3_e01_precio_de_dudar_es.mp4`). Abre la temporada 3: pantalla partida con telemetría en vivo. Aplica las 6 reglas T2 y las reglas extra 7–9 de `cola_prompts/REGLAS_EXTRA.md`:
+- **pantalla partida:**
+  - dos paneles 3D de 1080x860, renderizados en dos pasadas con viewport/scissor y una cámara propia cada uno;
+  - en medio, una franja telemétrica de 200 px con dos ECG de `ESTRÉS` en barrido izquierda→derecha, con cabezal brillante y lecturas en LPM;
+  - arriba (`SOBREPENSAR`) la línea es azul neón con picos rojos y pasa a alerta roja tras el drop; abajo (`ACTUAR`) es oro ámbar;
+- **ECG sincronizado con el audio:**
+  - los latidos de arriba son los pitidos reales de `anxious_ecg` (`audio.py` exporta sus tiempos en `timeline.json`), más un pico fuerte cada vez que retira la mano;
+  - tras el drop, cada bombo del track más contratiempos aleatorios;
+  - abajo: tres latidos tranquilos, UN solo pico enorme a los 2.5 s (cuando presiona `EMPEZAR`), latidos que se apagan, un `BEEP` limpio en el respiro y, tras el drop, una onda dorada casi plana con un bulto sutil cada tres bombos;
+- **entorno rico (regla 7), el mismo cuarto en ambos paneles:**
+  - pared de ladrillo, vigas, lámpara colgante y escritorio con monitor, lámpara de mesa, taza humeante y cables;
+  - ventana con ciudad nocturna, estantería con libros, planta, póster, alfombra y polvo 3D;
+  - reloj digital LED en la pared (también como HUD junto a cada pastilla);
+  - pared de vidrio con la puerta iluminada, el letrero `EMPEZAR` y el botón luminoso;
+  - fuera, una terraza de tarima con barandilla de vidrio, macetas, mesita con plato, libro y silla, y una ciudad 3D con ventanas encendidas bajo el amanecer;
+- **caminatas de perfil (regla 8):**
+  - arriba pasea de perfil, ida y vuelta, frente a la puerta;
+  - abajo cruza el umbral de perfil con un dolly lateral a ~60° de la marcha;
+  - nunca desde atrás;
+- **cero clipping (regla 9):**
+  - sentado con la cadera a la altura del asiento, los muslos sobre el borde y los pies en la tarima;
+  - el plano está adelantado hacia la cámara;
+  - la taza se dibuja delante del brazo solo mientras la sostiene; en la mesa (detrás de él) vuelve a la oclusión normal;
+  - la puerta de abajo se cierra tras él para que el marco no entre en el plano de la terraza;
+- validación del audio en `audio.py` y sobre el MP4 en `qc.py`.
+
+| Tiempo | Panel de arriba: SOBREPENSAR | Panel de abajo: ACTUAR | Audio (`16 - Beat Hang Time (syxxsec)`, de 0.0 a 22.0 s) |
+|---|---|---|---|
+| 0–3.5 s | Estira la mano hacia `EMPEZAR` y la retira asustado tres veces; tiembla; su ECG da picos nerviosos | Respira hondo, sus grietas doradas se encienden y a los 2.5 s presiona el botón (chispas); la puerta se abre y entra la luz ámbar; UN solo pico | Lowpass 600 Hz y recorte calculado; pitidos rápidos de ECG, respiración tensa y un clic limpio a los 2.5 s |
+| 3.5–6.95 s | Se mira la mano temblorosa y suda gotas frías; pasea de perfil y vuelve a la misma puerta; reloj `00:08 → 00:14` | Cruza el umbral de perfil hacia la terraza; su ECG baja a una onda dorada suave | Pasos suaves; de 6.55 a 6.95 s, respiro seco (−38 dB) con el `BEEP` limpio y la puerta |
+| 7.0–16.5 s | Mismo cuarto con luz roja de alarma que pulsa con los bombos; la ventana pasa del día a la noche en time-lapse; reloj `01:00 → 03:00 → 06:00`; se agarra la cabeza y amaga otra vez sin tocar la puerta; ECG saturado | Drop exacto con flash dorado: sentado en la terraza al amanecer, toma la taza del plato (7.7 s), da un sorbo (8.6 s) y la deja (13.8 s); sonríe; polvo dorado, rayos de sol y ECG plano dorado | Filtro abierto, boom, shimmer, swell cálido, aire del amanecer, pitido de ECG en cada bombo y tintineo de taza |
+| 16.5–22 s | Dolly continuo: sigue temblando y el ECG queda en alerta roja | Dolly continuo: mira sereno el horizonte dorado | Textos en el bombo, sobre la franja: `ACTUAR DUELE UN SEGUNDO.` (16.8 s) / `DUDAR TE CONSUME TODA LA VIDA.` (19.355 s) |
+
+Mezcla (medida sobre el MP4): intro 0–6.5 s en −23.4 dB (máx. por segundo −21.0); respiro seco 6.60–6.95 s en −38.4 dB; salto de +11.6 dB en el drop de 7.00 s; post-drop entre −11.1 y −11.6 dB RMS por segundo; −10.1 LUFS integrado; pico −1.1 dBFS.
+
+El track es casi plano, así que el drop se construye en el bombo real de 7.005 s: filtro y corte antes, apertura total en 7.00 s.
+
+```bash
+cd s3_e01
+npm install
+python3 audio.py                      # valida la regla 6 (falla si no se cumple)
+node render.cjs --stills 1.6,3.0,4.6,8.9,12,19.6 --safe
+node render.cjs                       # -> output/s3_e01_precio_de_dudar_es.mp4
+python3 qc.py                         # ffprobe + RMS por segundo + output/preview_s3_e01_es.jpg
+```
+
+## 27. Temporada 3 · E02: EL MONSTRUO DE LAS 3 AM — POSPONER vs RESOLVER (español, 100 % original) (`s3_e02/`)
+
+Video vertical de exactamente 22 s (`output/s3_e02_monstruo_tres_am_es.mp4`). Pantalla partida con un **reloj digital luminoso compartido** en la franja central (`23:00 → 04:00`). Cada salto de hora (`01:00`, `02:00`, `03:00`, `04:00`) cae en un bombo real del track y va acompañado de un pop del reloj, una sacudida arriba y un golpe con pitido. Debajo de los dígitos hay una barra de la noche marcada con las horas. Aplica las 6 reglas T2 y las reglas extra 7–9 de `cola_prompts/REGLAS_EXTRA.md`:
+- **entorno rico (regla 7), el mismo dormitorio en ambos paneles:**
+  - suelo de tablones, papel pintado con rayas, molduras y lámpara de techo;
+  - cama con patas, cabecera acolchada, colchón, almohada y sábana 3D deformable;
+  - mesita de noche con lámpara de pantalla y reloj LED que muestra la misma hora;
+  - estante con libros y planta, cuadro sobre la cama;
+  - ventana con luna, estrellas y ciudad (al amanecer, abajo), alféizar y cortinas;
+  - armario, alfombra, pantuflas, cesta y polvo 3D;
+- **sábana deformable:** una malla con caída lateral y a los pies, que se recalcula en cada fotograma:
+  - arriba se la sube hasta tapar la cabeza (bulto sobre la cabeza) y tiembla cada vez más, con un golpe en cada hora;
+  - abajo la echa hacia atrás para levantarse y, dormido, respira bajo ella;
+- **cero clipping (regla 9):**
+  - el cuerpo acostado se dibuja girado sobre la cadera, y la silueta 3D de la sábana recorta el trazo, así que nada asoma por encima del colchón;
+  - se incorpora con las piernas sobre el colchón, se desliza hasta el borde de los pies, dobla las rodillas solo cuando ya pasan el borde y apoya los pies en el suelo;
+  - se arrodilla frente a la sombra y la toca con ambas manos (IK);
+- **caminatas de perfil (regla 8):** va hacia la esquina y vuelve a la cama de perfil, con la cámara de lado a ~80°;
+- **la sombra:**
+  - la pequeña es un bulto de tinta con dos ojitos fríos y borde azul hielo (regla 4), dibujado en un plano 3D apoyado en el suelo;
+  - arriba crece con cada golpe grave y se acerca a la cama;
+  - desde el drop es un monstruo colosal en 2D con muchos brazos, ojos con pupila roja y tentáculos que cuelgan del techo sobre la cama, y crece en cada hora;
+- validación del audio en `audio.py` y sobre el MP4 en `qc.py`.
+
+| Tiempo | Panel de arriba: POSPONER | Panel de abajo: RESOLVER | Audio (`15 - Beat Mina Oculta (Mondivasional)`, de 15.0 a 37.0 s) |
+|---|---|---|---|
+| 0–3.5 s (`23:00`) | Mira la sombra diminuta con fastidio, apaga la lámpara (1.05 s) y se tapa hasta la cabeza | Enciende su lámpara ámbar (0.75 s), echa la sábana hacia atrás, se sienta en el borde de los pies, se levanta y camina de perfil hacia la sombra | Lowpass 600 Hz y recorte calculado; tictac de reloj, respiración inquieta, clics de lámpara y golpes graves que crecen |
+| 3.5–7.95 s (`23:05 → 00:30`) | Bajo la sábana que tiembla, la sombra crece al triple, le salen brazos y se acerca a la cama; estalla a los 7.8 s | Se arrodilla, la toca a los 4.5 s con sus manos kintsugi y la deshace en chispas doradas (desaparece a los 6.3 s); vuelve de perfil hacia la cama. A los 7.55 s, clic de lámpara | Pasos suaves y brillo al tocarla; de 7.55 a 7.95 s, silencio tenso (−37 dB) con el clic seco y el estallido grave |
+| 8.0–16.5 s (`01:00 → 04:00`) | Impacto y sacudida: el monstruo colosal llena el cuarto y crece en cada hora; tentáculos sobre la cama; a las 02:00 se asoma con ojos asustados y vuelve a esconderse | Duerme profundamente (ojos cerrados, sonrisa, respiración bajo la sábana); entra la luz ámbar del amanecer por la ventana con rayos y polvo dorado | Filtro abierto, impacto, golpe con doble pitido de reloj en cada hora (8.0 / 10.34 / 12.365 / 15.59 s), swell cálido y aire de madrugada |
+| 16.5–22 s (`04:00`) | Dolly continuo: el monstruo ocupa el techo sobre el insomnio azul | Dolly continuo: cuarto sereno en los primeros rayos | Textos en el bombo: `LO QUE IGNORAS DE DÍA` (16.68 s, encima de la franja) / `SE VUELVE UN MONSTRUO A LAS 3 AM.` (19.36 s, debajo de la franja) |
+
+Mezcla (medida sobre el MP4): intro 0–7.5 s en −24.1 dB (máx. por segundo −21.4); silencio tenso 7.60–7.75 s en −36.7 dB; salto de +11.9 dB en el drop de 8.00 s; post-drop entre −11.1 y −11.8 dB RMS por segundo; −10.5 LUFS integrado; pico −1.0 dBFS.
+
+El bombo real más cercano está en 8.06 s, así que el drop se construye en 8.00 s exactos: filtro y corte antes, apertura total e impacto en ese instante.
+
+```bash
+cd s3_e02
+npm install
+python3 audio.py                      # valida la regla 6 (falla si no se cumple)
+node render.cjs --stills 0.5,2.2,7.9,9.5,13,21 --safe
+node render.cjs                       # -> output/s3_e02_monstruo_tres_am_es.mp4
+python3 qc.py                         # ffprobe + RMS por segundo + output/preview_s3_e02_es.jpg
+```
+
+## 28. Temporada 3 · E03: EL QUE SIEMPRE ESCUCHA (español, 100 % original) (`s3_e03/`)
+
+Video vertical de exactamente 22 s (`output/s3_e03_quien_siempre_escucha_es.mp4`), a pantalla completa. Durante todo el video, dos contadores en la parte de arriba, dentro de la zona segura:
+- **izquierda, ámbar apagado:** `AYUDÓ: x13 → x14 → x31 → x52`. Cada incremento hace un conteo rápido, un pop y una marca ✓.
+- **derecha, gris azulado:** `¿ESTÁS BIEN?: x0`. En el drop da un destello dorado, se voltea y pasa a `x1`.
+
+Aplica las 6 reglas T2 y las reglas extra 7–9 de `cola_prompts/REGLAS_EXTRA.md`:
+- **entornos ricos con capas de profundidad (regla 7):**
+  - **calle nocturna real:**
+    - asfalto mojado con reflejos de farolas y escaparates, bordillo y acera de baldosas;
+    - 8 fachadas con ventanas encendidas y siluetas, una panadería iluminada con toldo, una farmacia con cruz verde, persianas y portales;
+    - en primer plano, farolas con halo y cono de luz;
+    - banco, papelera, hidrante, bolardos y macetas;
+    - skyline lejano con luces;
+    - una parada de bus con cristal, banco y cartel luminoso;
+    - lluvia en tres capas, salpicaduras en los charcos y bokeh en primer plano;
+  - **café:**
+    - ventanal con la calle lluviosa desenfocada y el rótulo `CAFÉ LUNA` invertido;
+    - paredes de ladrillo, pizarra con el menú, estantes con tarros y barra con cafetera;
+    - lámparas colgantes, mesas de fondo, perchero con abrigo;
+    - tazas con vapor;
+  - **dormitorio:**
+    - cama con el lado largo hacia la cámara, mesita con lámpara y libros, ventana con luna, cortinas;
+    - pósters, estante con libros y planta, escritorio con portátil y silla, guitarra, ropa, alfombra;
+    - guirnalda de luces sobre la cabecera;
+    - puerta en la pared del fondo, con un pasillo real detrás;
+- **cero clipping (regla 9):**
+  - el amigo caído se levanta de rodillas agarrado de la mano (IK compartida) sin solaparse;
+  - en el café los dos se sientan en sillas reales a la altura exacta (cadera 0.4186 m, pies en el suelo), con los muslos bajo la mesa y las manos sobre ella;
+  - el que se va se pone de pie en su sitio y rodea la silla por delante;
+  - en el dormitorio los dos se sientan en el borde de la cama con los pies en el suelo, en planos adelantados hacia la cámara;
+  - el visitante espera en el pasillo hasta que la puerta (abre hacia dentro, 115°, sin tocar el escritorio) termina de abrirse, y cruza el umbral por el centro: mientras está detrás de la pared su plano no se adelanta, así que la pared lo tapa de verdad;
+  - la mano en el hombro usa el hombro real del chico, convertido de su lienzo al mundo;
+- **caminatas de perfil (regla 8):**
+  - en la calle, la lluvia y el café, los amigos se van de perfil y la cámara mira de lado (90°);
+  - el visitante cruza el cuarto en diagonal, seguido por una panorámica lateral que se desplaza para quedar a 57–83° de su camino;
+  - nunca se ve a nadie de espaldas ni caminando hacia la cámara;
+- validación del audio en `audio.py` (incluidos los dos TOC) y sobre el MP4 en `qc.py`.
+
+| Tiempo | Imagen | Audio (`20 - Beat Silent Smile (GiaNina)`, de 38.0 a 60.0 s) |
+|---|---|---|
+| 0–2 s | Calle nocturna con farolas: le tiende la mano a un amigo caído y lo levanta (`x14`, 1.0 s); el amigo se va sonriendo de perfil; a los 1.55 s se le abre una grieta oscura en el pecho | Lowpass 600 Hz y recorte calculado (intro íntima); zumbido de farolas, pasos que se alejan, tic del contador y crujido de la grieta |
+| 2–4 s | Lluvia en la parada del bus: le da su paraguas a un amigo empapado (`x31`, 2.9 s); el amigo se va de perfil con el paraguas y él se queda mojándose, encogido y tiritando; segunda grieta | Lluvia, roce del paraguas, pasos que se alejan, conteo rápido del contador |
+| 4–6 s | Café con ventanal lluvioso: escucha, con la taza en la mano, a un amigo que se desahoga gesticulando (`x52`, 4.9 s); el amigo se levanta y se va, y él queda solo y encorvado; tercera grieta | Murmullo de café, tintineo de tazas, pasos |
+| 6–8.95 s | Dormitorio azul: sentado en el borde de la cama, encorvado, con las grietas oscuras. TOC (8.60 s), TOC (8.78 s): aparece luz cálida bajo la puerta, levanta la cabeza y la cámara gira hacia la puerta | Tictac y respiración; de 8.50 a 9.00 s, silencio de habitación (−60 dB) con dos golpes suaves en la puerta |
+| 9.00 s (drop) | La puerta se abre con un haz ámbar, rayos volumétricos y partículas doradas; `¿ESTÁS BIEN?` pasa a `x1` con un destello; en el umbral, alguien dorado y luminoso | Filtro abierto en la subida natural del MP3, crujido cálido de la puerta, impacto y brillo dorado |
+| 9.35–12.0 s | Entra, cruza el cuarto de perfil (panorámica lateral) y se sienta a su lado en el borde de la cama | Pasos que llegan, swell cálido |
+| 12.0–16.5 s | Mano en el hombro (12.6 s); a los 12.9 s sus grietas se encienden en oro kintsugi, levanta la barbilla y sonríe; la cámara orbita despacio | Brillo dorado y campana |
+| 16.5–22 s | El cuarto se vuelve ámbar (guirnalda y lámpara encendidas), dolly-out lento. Textos debajo del HUD en bombos reales: `NO NECESITAS QUE / TODOS PREGUNTEN.` (16.90 s) / `BASTA CON UNO / QUE SÍ SE QUEDE.` (19.27 s) | Campanas suaves en los bombos y brillo en cada texto |
+
+Mezcla (medida sobre el MP4): intro 0–8.5 s −23.0 dB (máximo por segundo −19.8) · silencio 8.52–8.59 s −62.5 dB con los TOC a −34.9 / −34.0 dB · salto en el drop (9.00 s) +11.3 dB · post-drop 10–22 s −11.1..−12.1 dB RMS · −8.4 LUFS integrados, pico −0.8 dBFS
+
+El drop cae a los 9.00 s exactos, en la subida natural del MP3 (47 s del original; bombos reales en 8.76 y 9.29 s): el filtro se abre ahí y el silencio de habitación se corta justo antes.
+
+```bash
+cd s3_e03
+npm install
+python3 audio.py                      # valida la regla 6 y que los TOC se oigan (falla si no se cumple)
+node render.cjs --stills 0.6,2.5,4.6,8.7,9.3,10.5,13.5,20.5 --safe
+node render.cjs                       # -> output/s3_e03_quien_siempre_escucha_es.mp4
+python3 qc.py                         # ffprobe + RMS por segundo + TOC + output/preview_s3_e03_es.jpg
+```
+
+## 29. Temporada 3 · E04: LA TUBERÍA DEL TIEMPO (español, 100 % original) (`s3_e04/`)
+
+Video vertical de exactamente 22 s (`output/s3_e04_tuberia_del_tiempo_es.mp4`), a pantalla completa. Una sola nave industrial 3D: la cámara mira siempre a lo largo del eje −z, así que todo lo que el stickman camina (eje x) se ve de perfil.
+
+Aplica las 6 reglas T2 y las reglas extra 7–9 de `cola_prompts/REGLAS_EXTRA.md`:
+- **entorno rico con capas de profundidad (regla 7):**
+  - suelo de chapa estriada; ventanales al fondo y a los lados que pasan de azul frío a amanecer ámbar, con rayos de luz;
+  - columnas, cerchas, pasarela, lámparas colgantes, tuberías de acero de fondo con válvulas rojas, tanques, cajas y bidones;
+  - en primer plano, una tubería oxidada con manómetro y una cadena colgante; vapor de las tuberías y polvo en suspensión;
+  - al fondo, la bóveda gigante ajena (`N.º 00001`) con una montaña de esferas frías que crece con cada bombeo;
+- **cero clipping (regla 9):**
+  - las manos van por IK al puño real de la palanca, que gira con su pivote, y a dos puntos del aro de la válvula que giran con ella;
+  - el plano del personaje está delante de la bomba, la palanca y el motor, y al caminar pasa por delante de ellos sin cruzarlos;
+  - las esferas viajan por el eje de las tuberías de cristal, con un radio menor que el del tubo: nunca se salen;
+- **caminatas de perfil (regla 8):** hacia la válvula, de vuelta a la palanca, el paso atrás y el paseo final, siempre de lado con la cámara a 90°; nunca de espaldas;
+- validación del audio en `audio.py` (incluido el KRANK-CLACK) y sobre el MP4 en `qc.py`.
+
+| Tiempo | Imagen | Audio (`19 - Beat System Pipes (omnisong)`, de 0.0 a 22.0 s) |
+|---|---|---|
+| 0–5.2 s | Nave fría azul-gris: el stickman kintsugi (grietas oscuras) bombea la gran palanca `TU TIEMPO`, cada vez más agotado y sudando. Con cada bombeo, esferas doradas suben por la tubería de cristal, cruzan la nave enfriándose y caen sobre la montaña de la bóveda ajena, que crece; a él solo le cae una monedita que rebota a sus pies. Arriba: `SI NO CONSTRUYES / TU PROPIO SISTEMA...` | Lowpass 600 Hz, intro a −22 dB; CLANK-HISS de la bomba en cada bombeo, monedas lejanas, vapor y zumbido de la nave |
+| 5.2–6.45 s | Se detiene, sigue la tubería con la mirada hasta la bóveda y la cámara baja hasta su pequeño motor apagado (`TU SISTEMA`), con la válvula de desvío cerrada; se le encienden las grietas en oro | Zumbido de la nave, chispa cálida |
+| 6.45–7.95 s | Camina de perfil hasta la válvula, la agarra con las dos manos y la gira con fuerza: KRANK-CLACK a los 7.75 s | Pasos metálicos; de 7.5 a 7.95 s silencio mecánico (−49 dB en el MP4) con el trinquete y el KRANK-CLACK |
+| 8.00 s (drop) | Destello dorado y sacudida: las esferas cambian de dirección por la tubería nueva hacia su motor | Filtro abierto, arranque cálido del motor |
+| 8.0–16.5 s | El circuito cerrado se llena de esferas que laten con el bombo; los engranajes dorados giran; la tubería vieja se vuelve gris y la montaña ajena se apaga; la nave se calienta. Vuelve de perfil a la palanca, bombea erguido tres veces, la suelta y da un paso atrás: la máquina sigue sola | Pulsos dorados en los bombos, motor en marcha |
+| 16.5–22 s | Dolly-out lento: la tubería vieja gris, su sistema brillando en oro, ventanales en amanecer ámbar; él camina libre de perfil. Textos en bombos reales: `PASARÁS LA VIDA / LLENANDO EL DE OTRO.` (16.90 s) / `CONSTRUYE TU / PROPIA TUBERÍA.` (19.37 s) | Brillo en cada texto |
+
+Mezcla (medida sobre el MP4): intro 0–7.5 s −22.5 dB (máximo por segundo −21.7) · silencio 7.52–7.58 s −49.3 dB con el KRANK-CLACK a −30.0 dB · salto en el drop (8.00 s) +11.1 dB · post-drop 9–22 s −11.1..−11.4 dB RMS · −13.2 LUFS integrados, pico −0.8 dBFS
+
+```bash
+cd s3_e04
+npm install
+python3 audio.py                      # valida la regla 6 y que el KRANK-CLACK se oiga (falla si no se cumple)
+node render.cjs --stills 1.0,4.1,6.2,7.7,8.1,11.0,15.5,21.0 --safe
+node render.cjs                       # -> output/s3_e04_tuberia_del_tiempo_es.mp4
+python3 qc.py                         # ffprobe + RMS por segundo + KRANK-CLACK + output/preview_s3_e04_es.jpg
+```
+
+## 30. Temporada 3 · E05: EL TECHO QUE NO VISTE (español, 100 % original) (`s3_e05/`)
+
+Video vertical de exactamente 23.9 s (`output/s3_e05_techo_que_no_viste_es.mp4`), a pantalla completa. Es un corte transversal 3D en 2 niveles, filmado de frente; la cámara nunca pasa por detrás del corte, así que todo lo que los personajes recorren (eje x) se ve de perfil:
+- **abajo:** un refugio tibio bajo tierra, donde un joven construye una maqueta en su escritorio;
+- **arriba:** la superficie bajo una tormenta azul, donde un protector con grietas kintsugi profundas sostiene con una viga una pila de rocas gigantes.
+
+Aplica las 6 reglas T2 y las reglas extra 7–9 de `cola_prompts/REGLAS_EXTRA.md`:
+- **entornos ricos con capas de profundidad (regla 7):**
+  - **corte de tierra:** estratos, piedras incrustadas, raíces y franja de hierba; muros y losa de hormigón con grietas de peso;
+  - **sala de abajo:**
+    - papel pintado cálido, estantes con libros y plantas, tablero de corcho con bocetos, cuadros, guirnalda de luces y radiador;
+    - alfombra, cajas y taburete;
+    - escritorio con lámpara articulada y la maqueta de bloques;
+  - **escalera metálica:** inclinada, con rieles y 10 peldaños reales;
+  - **superficie:**
+    - azotea de hormigón con trampilla y bordillo, farola, depósito y valla;
+    - bosque de pinos, colinas en 3 capas y una ciudad lejana con ventanas encendidas;
+    - cielo tormentoso con nubes, lluvia en líneas y relámpagos, que se convierte en un amanecer ámbar con sol;
+- **cero clipping (regla 9):**
+  - las rocas son círculos empaquetados que se tocan sin atravesarse, y la que cae a los 6.0 s se apoya en la viga y en su vecina;
+  - la altura de la viga se calcula con el alcance real de los brazos del protector, para que las manos (IK) toquen siempre su cara inferior;
+  - en la escalera, manos y pies van por IK a los peldaños; al asomarse, una mano va al bordillo y la otra al riel; al salir, pisa la azotea fuera del hueco;
+  - los dos se mantienen a 1.12 m bajo la viga, con las cabezas inclinadas para que ni las cabezas ni las manos se crucen;
+- **caminatas de perfil (regla 8):** corre a la escalera y corre hacia el protector siempre de lado, con la cámara frontal al corte; nunca de espaldas;
+- validación del audio en `audio.py` (incluidos el silencio tenso, los peldaños y el micro-respiro) y sobre el MP4 en `qc.py`.
+
+| Tiempo | Imagen | Audio (`13 - Beat Be Different (drleonkessel 5.0M)`, de 0.0 a 23.9 s) |
+|---|---|---|
+| 0–6 s | Los 2 niveles a la vez: abajo, el joven construye tranquilo con la lámpara cálida; arriba, bajo la lluvia y los relámpagos, el protector (grietas oscuras, sudor, dientes apretados) sostiene la viga con las rocas. Arriba: `NUNCA VISTE LO QUE / DETUVIERON POR TI.` (0–5.8 s) | Intro tensa a −23.6 dB: lluvia, truenos, rocas que crujen, respiración contenida, zumbido de la lámpara |
+| 6.0–7.5 s | Cae una roca más: relámpago, el protector casi dobla las rodillas, la losa se agrieta; a los 6.5 s un hilo de polvo dorado cae por una grieta sobre el escritorio. El joven levanta la vista, se pone de pie y corre de perfil a la escalera | Golpe de piedra, crujido, polvo que brilla, roce del taburete, pasos |
+| 7.5–9.95 s | Sube la escalera con manos y pies en los peldaños; a los 9.0 s asoma y, en el silencio, ve al protector agotado sosteniendo el techo por él (ojos abiertos, boca abierta) | Silencio tenso nativo (−30 dB en el MP4) con peldaños metálicos secos y respiración sorprendida |
+| 10.0 s (drop) | Destello dorado e impacto: sale por la trampilla, corre de perfil y pone las dos manos bajo la viga junto al protector; al tocarla, las grietas de los dos se encienden en oro | Drop natural (+18.5 dB desde el silencio), carrera y agarre |
+| 11.5–16.5 s | Empujan juntos en los bombos reales: con cada empuje la viga sube y una roca se quiebra en lluvia dorada; a los 16.45 s se despeja todo | Roca que se quiebra y brillo en cada bombo |
+| 17.0–23.9 s | Amanecer ámbar sobre la superficie libre: el joven se acerca y le apoya las dos manos en los hombros (el protector asiente); luego los dos miran el horizonte de perfil, con su mano en el hombro del protector; dolly-out continuo que vuelve a mostrar los 2 niveles. Textos en bombos reales: `CUANDO LLEGUES ARRIBA,` (17.63 s) / `NO OLVIDES QUIÉN / SOSTUVO EL TECHO.` (20.16 s) | Micro-respiro nativo (17.2–17.5 s, −21.6 dB), aire del amanecer, pájaros, campanas en los textos |
+
+Mezcla (medida sobre el MP4): una sola ganancia uniforme de +4.95 dB para todo el track, sin compresor ni nivelación. Intro 0–8 s −23.6 dB (máximo por segundo −21.1) · silencio 8.5–9.8 s −30.1 dB · salto en el drop (10.0 s) +18.5 dB desde el silencio (+12.1 desde la intro) · micro-respiro 17.2–17.5 s −21.6 dB · post-drop 11–24 s (sin el segundo 17) −11.2..−12.0 dB RMS · −11.9 LUFS integrados, pico −2.0 dBFS
+
+```bash
+cd s3_e05
+npm install
+python3 audio.py                      # valida la regla 6, los peldaños y el micro-respiro (falla si no se cumple)
+node render.cjs --stills 0.6,6.1,8.4,9.6,10.2,12.5,19.4,23.0 --safe
+node render.cjs                       # -> output/s3_e05_techo_que_no_viste_es.mp4
+python3 qc.py                         # ffprobe + RMS por segundo + output/preview_s3_e05_es.jpg
+```
+
+## 31. Temporada 3 · E06: EL SEMÁFORO EN ROJO — APURO vs RITMO (español, 100 % original) (`s3_e06/`)
+
+Video vertical de exactamente 22 s (`output/s3_e06_semaforo_en_rojo_es.mp4`), a pantalla partida 50/50:
+- **arriba, APURO (azul frío):** la misma avenida nocturna bajo la lluvia, en la que un kart acelera a fondo y frena en seco en cada rojo;
+- **abajo, RITMO (kintsugi):** otro kart va a velocidad constante y llega a cada semáforo justo cuando se abre.
+
+Cada panel tiene su medidor `ENERGÍA` con 24 esferas, las mismas del depósito de cristal de cada kart. En la franja central, un mini-mapa de la avenida muestra los dos carriles, los semáforos y quién va delante, así que se entiende sin leer.
+
+Aplica las 6 reglas T2 y las reglas extra 7–9 de `cola_prompts/REGLAS_EXTRA.md`:
+- **entornos ricos con capas de profundidad (regla 7):**
+  - asfalto mojado con reflejos de semáforos, farolas y faros (tiras planas ocluidas en profundidad), línea discontinua, línea de pare y pasos de cebra;
+  - aceras con bordillo, baldosas y bolardos con anillo dorado; señales `50` y `CEDA` (se leen de izquierda a derecha, nunca espejadas);
+  - fachadas con ventanas encendidas, toldos y rótulos (`FARMACIA`, `CAFÉ 24 H`, `HOTEL`, `TALLER`, `PANADERÍA`, `CINE`), callejones y una segunda fila de torres al fondo;
+  - farolas con brazo, lluvia en líneas, niebla, y un cielo nocturno que abajo se convierte en un amanecer ámbar con sol;
+  - 9 semáforos 3D por carril, cada uno con un cabezal colgado sobre la calzada y otro lateral en la acera lejana;
+- **cámara lateral a 3/4 (~65° de la marcha) y dolly lateral final (regla 8):** nunca desde detrás;
+- **cero clipping (regla 9):**
+  - el lateral cercano, el morro y las ruedas cercanas del kart se dibujan después del plano del piloto, así que tapan sus piernas como en un kart real;
+  - manos al volante y pies a los pedales por IK;
+  - las esferas despedidas se simulan con gravedad, rebotes y rodadura, y se descartan las trayectorias que tocan el kart o al piloto. Quedan en reposo fuera de la trayectoria del kart y sin solaparse entre sí;
+- validación del audio en `audio.py` (incluido el bache natural antes de abrir el filtro) y sobre el MP4 en `qc.py`.
+
+| Tiempo | Imagen | Audio (`09 - ECLIPSER (Super Slowed) - PINKY SMASH`, de 95.50 a 117.50 s) |
+|---|---|---|
+| 0–7.2 s | Arriba, el kart acelera en zigzag y clava los frenos ante el rojo 1 (2.2 s) y el rojo 2 (4.8 s): el piloto sale despedido hacia delante y las esferas doradas vuelan del depósito al asfalto (100 → 68 → 34 %). Abajo, el kart va constante, relajado, con estela kintsugi, y llega a cada semáforo justo en verde. Arriba: `ACELERAR NO CAMBIA / LA LUZ ROJA.` (0–4.8 s) | Intro filtrada (lowpass ~650 Hz) a −20.7 dB: motor, derrapes SKRRR y tintineo de esferas |
+| 6.75–9.5 s | Último acelerón furioso y frenazo ante el rojo 3: se ahoga echando humo gris (8 %), impaciente y luego hundido, mientras el kart de abajo lo alcanza | Ahogo y siseo de vapor; bache natural a 7.0 s (−21.7 dB); el filtro se abre a 7.5 s |
+| 9.5 s (drop) | Abajo, el semáforo 3 se abre en verde dorado justo cuando el kart cruza la línea de pare: destello dorado | Drop (+10.7 dB) |
+| 9.5–16.5 s | Ola verde: los siguientes semáforos de abajo se abren en cascada dorada sobre los bombos, con chispas y un amanecer ámbar. Arriba intenta arrancar (10.9 s), se ahoga y se apaga a los 11.6 s (0 %), con la cabeza sobre el volante | Ding en cada semáforo, intento de arranque y apagado |
+| 16.5–22 s | Dolly lateral continuo: abajo sigue a 100 % hacia el horizonte dorado; arriba se queda atrás en la penumbra azul, junto a sus esferas desperdiciadas. Textos en bombos reales, sobre la franja central: `LAS PRISAS TE VACÍAN / EN CADA FRENO.` (16.96 s) → `EL RITMO CONSTANTE / SIEMPRE LLEGA PRIMERO.` (19.31 s) | Post-drop |
+
+Mezcla (medida sobre el MP4 en `qc.py`): intro 0–7.2 s −20.7 dB (máximo por segundo −19.8) · bache 6.85–7.25 s −21.7 dB · salto en el drop (9.5 s) +10.7 dB · post-drop 10–21 s −11.0..−11.8 dB RMS · −11.9 LUFS integrados, pico −1.7 dBFS (`audio.py`)
+
+```bash
+cd s3_e06
+npm install
+python3 audio.py                      # valida la regla 6 y el bache (falla si no se cumple)
+node render.cjs --stills 0.5,2.4,4.9,7.2,9.6,12.3,17.5,21.9 --safe
+node render.cjs                       # -> output/s3_e06_semaforo_en_rojo_es.mp4
+python3 qc.py                         # ffprobe + RMS por segundo + output/preview_s3_e06_es.jpg
+```
+
+## 32. Temporada 3 · E07: LA TORRE DE LUEGO — DESPUÉS vs AHORA (español, 100 % original) (`s3_e07/`)
+
+Video vertical de exactamente 22 s (`output/s3_e07_torre_de_luego_es.mp4`) a pantalla partida vertical (izquierda / derecha) con una línea luminosa en el centro. Arriba, un contador `DÍA 1 → DÍA 10` con 10 marcas avanza día a día:
+- **izquierda, DESPUÉS (azul frío):** deja cada plato «para luego» y se queda con el celular; la torre de platos, cuencos, cajas de pizza, cajas de comida y ollas crece en la mesa hasta superar su cabeza;
+- **derecha, AHORA (kintsugi):** cada día lava su único plato y lo deja en el escurridor.
+
+En la ventana de las dos cocinas pasan los días (amanecer, mediodía, atardecer, noche con estrellas y ciudad encendida), así que se entiende sin leer.
+
+Aplica las 6 reglas T2 y las reglas extra 7–9 de `cola_prompts/REGLAS_EXTRA.md`:
+- **entornos ricos con capas de profundidad (regla 7):**
+  - cocina completa: suelo de baldosas, alfombra, pared con ventana de cruz, cielo y siluetas de ciudad detrás;
+  - encimera con fregadero, grifo y escurridor; azulejos, armarios altos, hervidor, utensilios, estante con plantas, reloj con agujas que giran, lámpara colgante;
+  - mesa y silla de madera; polvo en suspensión (frío a la izquierda, dorado a la derecha), vapor de la taza y rayos de la ventana al amanecer;
+- **cámara frontal, siempre de perfil a la marcha (regla 8):** el personaje camina de lado entre la silla y el fregadero; empuje lento hasta el derrumbe, sacudida en el CRASH y dolly-out final;
+- **cero clipping (regla 9):**
+  - cada objeto de la torre se apoya exactamente sobre la cara superior del anterior (contacto real) y cae desde unos centímetros al colocarse;
+  - el vaivén y el vuelco son rígidos, alrededor del borde de la base, así que la torre nunca se hunde en la mesa;
+  - el derrumbe se simula con gravedad sobre un mapa de alturas (suelo, mesa, encimera y silla): rebota en los costados de la mesa, los platos y cuencos se rompen en fragmentos al impactar, y las cajas y ollas acaban planas, apoyadas en lo que tengan debajo;
+  - el vuelco empieza calculado para que el primer impacto caiga exacto en el CRASH (7.75 s);
+  - los personajes se levantan delante de la silla y la rodean al caminar, nunca la atraviesan; sentados, el plano 2D se adelanta hacia la cámara con las piernas hacia delante;
+  - el plato que lleva en la mano y la taza se dibujan delante de la mano (la sostiene de verdad); al fregar, el plato está bajo el chorro del grifo entre sus manos;
+- validación del audio en `audio.py` (incluido el bache natural antes de abrir el filtro) y sobre el MP4 en `qc.py`.
+
+| Tiempo | Imagen | Audio (`07 - LOST ASTRONAUT (Slowed) - PINKY SMASH`, de 59.00 a 81.00 s) |
+|---|---|---|
+| 0–1.8 s (DÍA 1) | Derecha: termina de comer, se levanta, camina de perfil al fregadero, lava su plato y lo deja en el escurridor (`2 MIN`). Izquierda: empuja su plato a un lado y saca un celular azul brillante. Texto: `UN "LUEGO" NO PESA HOY.` (0–4.5 s) | Intro filtrada (lowpass ~650 Hz) a −20.4 dB: platos, notificaciones y agua |
+| 1.8–6.6 s (DÍA 2–9) | Pasan días y noches por la ventana. Derecha: cada día friega el plato del día bajo el grifo, con luz ámbar creciente. Izquierda: la torre crece junto a él, encorvado sobre el celular, y desde el DÍA 7 empieza a tambalearse | Un golpe de porcelana por cada objeto apilado |
+| 6.6–7.75 s (DÍA 10) | Izquierda: se levanta, se pone de puntillas, coloca un último plato en la cima, que ya supera su cabeza, y retrocede con los brazos en guardia mientras la torre oscila cada vez más | Bache natural a 7.0 s (−25.7 dB) |
+| 7.75 s (drop) | CRASH: la torre se vuelca hacia la cámara, rebota en la mesa y se hace añicos en el suelo frío (más de 100 fragmentos). Destello y sacudida | Drop (+10.6 dB) con estallido de porcelana |
+| 8.5–15.5 s | Izquierda: se agarra la cabeza, tiembla, `GANAS: 0`. Derecha: amanecer ámbar; lleva el último plato al escurridor (`LISTO` con destello dorado), vuelve a la silla, toma la taza humeante y sorbe mirando la ventana dorada, asintiendo con los bombos | Campanas en los bombos, tintineo de taza |
+| 15.5–22 s | Dolly-out continuo en los dos paneles: a la izquierda, rodeado de la montaña de fragmentos en penumbra azul; a la derecha, sereno y radiante. Textos centrados sobre degradado oscuro: `DOS MINUTOS HOY` (16.89 s) → `EVITAN UNA MONTAÑA MAÑANA.` (19.23 s) | Post-drop |
+
+Mezcla (medida sobre el MP4 en `qc.py`): intro 0–7.2 s −20.4 dB (máximo por segundo −19.6) · bache 6.8–7.2 s −25.7 dB · salto en el drop (7.75 s) +10.6 dB · post-drop 9–21 s −11.0..−11.5 dB RMS · −12.2 LUFS integrados, pico −0.9 dBFS (`audio.py`)
+
+```bash
+cd s3_e07
+npm install
+python3 audio.py                      # valida la regla 6 y el bache (falla si no se cumple)
+node render.cjs --stills 0.8,3.0,6.6,7.3,7.85,10.1,12.5,21.0 --safe
+node render.cjs                       # -> output/s3_e07_torre_de_luego_es.mp4
+python3 qc.py                         # ffprobe + RMS por segundo + output/preview_s3_e07_es.jpg
+```
+
+## 33. Temporada 3 · E08: QUIÉN SUELTA PRIMERO — reto de barra con cronómetro (español, 100 % original) (`s3_e08/`)
+
+Video vertical de exactamente 22 s (`output/s3_e08_quien_suelta_primero_es.mp4`).
+
+Cuatro stickmen cuelgan lado a lado de una barra de acero sobre un abismo: `EXCUSAS`, `ÁNIMO`, `ORGULLO` (azul frío) y `CONSTANCIA` (kintsugi, con vetas doradas). Arriba, un cronómetro `RESISTENCIA` avanza de `00:00` a `03:00` con su barra de progreso.
+
+Uno a uno se sueltan y caen al piso de abajo; el último en pie hace una dominada y se sube encima de la barra al amanecer. Se entiende sin leer.
+
+Aplica las 6 reglas T2 y las reglas extra 7–9 de `cola_prompts/REGLAS_EXTRA.md`:
+- **entornos ricos con capas de profundidad (regla 7):**
+  - arena monumental: 2 torres de celosía con escaleras, focos y conos de luz volumétricos;
+  - barra pesada con collarines, remaches y placas de anclaje;
+  - plataforma de rejilla con franjas de peligro, barandilla, cajas y bobinas de cable; vigas que se pierden en el abismo brumoso; cables hacia el fondo;
+  - 3 capas de montañas, nubes de tormenta que se abren en el drop, lluvia con ráfaga de viento, niebla y polvo dorado;
+- **vista 3/4 (regla 8):** cámara a ~20° de la barra; nadie camina de espaldas;
+- **cero clipping (regla 9):**
+  - la barra se dibuja delante del plano de los personajes y los dedos rodean la barra por encima, así que el agarre es real;
+  - la cadera colgando se calcula con la longitud real de los brazos en V;
+  - la caída es libre, de 0.49 s, y los pies aterrizan exactamente en el piso (profundidad de pies por pose);
+  - en la dominada, CONSTANCIA pasa delante de la barra y apoya los pies justo sobre ella;
+  - las 4 etiquetas se colocan sin montarse, y solo se muestran las de quien está en cuadro;
+- validación del audio en `audio.py` y sobre el MP4 en `qc.py`.
+
+| Tiempo | Imagen | Audio (`04 - MESMERIZED (Mega Slowed) - AKINATA`, de 111.00 a 133.00 s) |
+|---|---|---|
+| 0–4.8 s (`00:00 → 00:55`) | Los 4 cuelgan bajo la lluvia. `EXCUSAS` suelta una mano, se mira la palma y se deja caer (2.0 s): se sienta cómodo con un celular azul. Una ráfaga fría hace temblar a `ÁNIMO`, que cae a los 3.8 s y se queda sentado tiritando. Texto: `AL PRINCIPIO TODOS SE SUBEN.` (0–4.5 s) | Intro filtrada (lowpass ~650 Hz) a −21.3 dB: viento, lluvia, crujido de la barra, golpe sordo al caer |
+| 4.8–8.0 s (`01:00 → 01:45`) | Zoom medio al duelo: `ORGULLO` aprieta los dientes con tirones violentos y desordenados; `CONSTANCIA` respira sereno con las vetas latiendo. A los 7.0–7.2 s a `ORGULLO` se le abren los dedos y cae | Bajón natural a 7.0 s (−24.7 dB) con respiración intensa |
+| 8.0 s (drop, `02:00`) | Destello dorado, sacudida y estallido de chispas: las vetas de `CONSTANCIA` arden en oro | Drop (+10.9 dB; +10.4 en 8.00–8.25 s) |
+| 8.0–16.5 s (`02:00 → 03:00`) | Dominada potente, muscle-up, cuclillas sobre la barra y de pie encima de ella. Las nubes se abren en un amanecer ámbar con sol entre montañas; levanta el puño al sol | Impacto, clang metálico al pisar la barra, campana a las `03:00` |
+| 16.5–22 s | Dolly-out continuo hasta ver toda la arena: arriba `CONSTANCIA` de pie en la barra dorada; abajo, en la sombra azul, los 3 que soltaron miran hacia arriba. Textos: `CUANDO TODOS SE SUELTAN, / EMPIEZA LO REAL.` (16.71 s) → `NO GANA EL MÁS FUERTE. / GANA EL QUE NO SE BAJA.` (19.08 s) | Post-drop |
+
+Mezcla (medida sobre el MP4 en `qc.py`): intro 0–7.2 s −21.3 dB (máximo por segundo −20.0) · bache 6.8–7.2 s −24.7 dB · salto en el drop (8.0 s) +10.9 dB (+10.4 dB en 8.00–8.25 s) · post-drop 9–21 s −11.1..−11.7 dB RMS · −12.8 LUFS integrados, pico −0.9 dBFS (`audio.py`)
+
+```bash
+cd s3_e08
+npm install
+python3 audio.py                      # valida la regla 6 y el bache (falla si no se cumple)
+node render.cjs --stills 0.5,2.5,5.5,7.1,8.5,10.6,13.0,21.0 --safe
+node render.cjs                       # -> output/s3_e08_quien_suelta_primero_es.mp4
+python3 qc.py                         # ffprobe + RMS por segundo + output/preview_s3_e08_es.jpg
+```
+
+## 34. Temporada 3 · E09: LA MOCHILA AJENA — COMPLACER vs LÍMITES, con medidor de carga en vivo (español, 100 % original) (`s3_e09/`)
+
+Video vertical de exactamente 22 s (`output/s3_e09_mochila_ajena_es.mp4`).
+
+Un stickman kintsugi cruza de perfil un puente antiguo de piedra sobre un cañón con neblina azul, con su mochila pequeña. Arriba, el medidor `CARGA` (número + barra) marca `10 KG`.
+
+Tres siluetas azul frío, con sonrisa falsa, lo alcanzan por detrás y le meten bloques pesados en la mochila. La carga sube en rojo/azul hasta 120 KG y la espalda se curva hasta que cae de rodilla.
+
+Suelta las correas y, en el drop, lanza los 3 bloques al abismo: `120 → 10 KG` en oro. Se endereza al amanecer ámbar y sigue caminando ligero. Se entiende sin leer.
+
+Aplica las 6 reglas T2 y las reglas extra 7–9 de `cola_prompts/REGLAS_EXTRA.md`:
+- **entornos ricos con capas de profundidad (regla 7):**
+  - puente de piedra con pavimento, cornisa, tímpanos con arcos de dovelas y pilas con tajamares que se hunden en el cañón;
+  - barandilla de balaustres con pilares y faroles de hierro con luz ámbar; bordillo y piedras sueltas apoyadas en el pavimento;
+  - 11 agujas de roca con pinos a distintas profundidades, 3 capas de montañas, nubes;
+  - 9 hojas de neblina en capas (delante, debajo y al fondo del puente) que se abren en el drop, polvo flotante, bocanadas de niebla y polvo dorado del amanecer;
+  - portal de piedra y acantilado al final del puente;
+- **caminatas de perfil (regla 8):** la cámara acompaña de lado o en 3/4 por delante (yaw 6°–21°); nunca pasa por detrás;
+- **cero clipping (regla 9):**
+  - las siluetas van por el carril de atrás (z −0.42) y él por el de delante (z +0.28), así que se cruzan sin atravesarse;
+  - cada bloque viaja en arco de las manos de la silueta a su ranura de la pila y entra por la boca de la mochila (la parte baja queda dentro); las manos de la silueta quedan detrás de la mochila;
+  - la pila se separa del torso lo justo para no tocar la cabeza;
+  - pies y rodilla apoyan exactamente en el pavimento (profundidad de apoyo por pose);
+  - al lanzarlos, los bloques pasan a 3D en el mismo punto de la pantalla, delante del plano del personaje. Caen por fuera del bordillo y del costado del puente: `window.__flycheck()` comprueba con cajas envolventes cada 1/120 s un margen mínimo de 9 cm;
+- validación del audio en `audio.py` y sobre el MP4 en `qc.py`.
+
+| Tiempo | Imagen | Audio (`11 - UNDERJUMP (Slowed) - NILXRO`, de 0.00 a 22.00 s) |
+|---|---|---|
+| 0–5.8 s (`10 → 120 KG`) | Camina ágil y erguido (`10 KG`). Las siluetas le meten `SUS PROBLEMAS` (1.8 s, `45 KG`: la espalda se inclina), `SU CULPA` (3.5 s, `85 KG`: rodillas dobladas, paso lento) y `SUS EXCUSAS` (5.0 s, `120 KG`: casi aplastado, temblando); ellas siguen ligeras. Texto: `DECIR “SÍ” A TODOS / TIENE UN PRECIO.` (0–4.8 s) | Intro filtrada (lowpass ~650 Hz) a −22 dB: viento, pasos sobre piedra, tres golpes pesados y crujido de rodillas |
+| 5.8–7.25 s | Plano cercano de perfil: cae de rodilla con una mano en la rodilla, temblando, mientras dos siluetas se ríen delante. Mira su mochila reventando, las vetas doradas se encienden en pecho y manos y suelta las correas (`SNAP` en 7.0 s) | Caída natural en 6.25 s, respiración agotada, clic metálico de hebillas |
+| 7.25–8.25 s (drop) | Destello dorado + sacudida: se levanta y lanza `SUS EXCUSAS` (7.25 s), `SU CULPA` (7.65 s) y `SUS PROBLEMAS` (8.08 s) por el borde, en los bombos; caen por delante de los arcos y se hunden en la neblina. `CARGA` cae `120 → 10 KG` en oro | Drop: el filtro se abre al 100 %, impacto, silbidos y retumbes lejanos en el fondo del cañón |
+| 8.25–15 s | Erguido con su mochila pequeña y las vetas ardiendo; la neblina se abre en un amanecer ámbar con rayos de sol; vuelve a caminar | Post-drop, campanitas en los bombos |
+| 15–22 s | Camina de perfil, ágil y sereno, hacia el portal del final del puente (dolly continuo). Textos: `NO TE ROMPAS LA ESPALDA` (16.18 s) → `CARGANDO MOCHILAS / QUE NO SON TUYAS.` (18.56 s) | Post-drop, pasos ligeros |
+
+Mezcla (medida sobre el MP4 en `qc.py`): intro 0–6.2 s −22.0 dB (máximo por segundo −21.5) · caída 6.2–6.45 s −24.5 dB · salto en el drop +11.4 dB en 7.25–8.25 s (+12.0 dB en los primeros 0.25 s) · post-drop 9–21 s −11.0..−12.2 dB RMS · −11.6 LUFS integrados, pico −0.6 dBFS (`audio.py`)
+
+```bash
+cd s3_e09
+npm install
+python3 audio.py                      # valida la regla 6 y la caída en 6.25 s (falla si no se cumple)
+node render.cjs --stills 0.5,1.9,5.2,6.4,7.4,8.6,13.0,21.0 --safe
+node render.cjs                       # -> output/s3_e09_mochila_ajena_es.mp4
+python3 qc.py                         # ffprobe + RMS por segundo + output/preview_s3_e09_es.jpg
+```
+
+## 35. Temporada 3 · E10: EL ÚLTIMO VAGÓN — soltar el pasado para subir al tren (español, 100 % original) (`s3_e10/`)
+
+Video vertical de exactamente 22 s (`output/s3_e10_ultimo_vagon_es.mp4`).
+
+Estación nocturna azul fría a las 23:55. Un stickman kintsugi tira de una cadena atada a tres baúles enormes (`MIEDO`, `QUÉ DIRÁN`, `PASADO`) mientras el último tren, cálido y ámbar (`PRÓXIMA PARADA: TU FUTURO`), espera con la puerta abierta. Los baúles casi no se mueven.
+
+A las 23:59 la puerta empieza a cerrarse. Suelta la cadena, agarra solo su maleta pequeña y, en el drop, corre de perfil y entra de un salto justo antes de que se cierre. Los baúles se quedan solos bajo las farolas. Al amanecer, el tren cruza un viaducto de piedra y él viaja sentado junto a la ventanilla, tranquilo. Se entiende sin leer.
+
+Aplica las 6 reglas T2 y las reglas extra 7–9 de `cola_prompts/REGLAS_EXTRA.md`:
+- **entornos ricos con capas de profundidad (regla 7):**
+  - andén mojado con reflejos de farolas y ventanillas, línea de seguridad, vía y raíles;
+  - columnas de hierro fundido con farolas de globo, cerchas y techo acristalado, muro de ladrillo con ventanales en arco y andén del fondo;
+  - reloj de estación colgante, banco de madera, letrero `ANDÉN 1`, lámpara colgante sobre los baúles;
+  - tren con vagón de cola de interior iluminado (asientos de terciopelo, lámparas, cristales), tres vagones más y locomotora;
+  - neblina fría, polvo flotante y vapor bajo los bogies;
+  - en el viaducto: arcos y pilas que bajan al valle, agujas de roca, 3 capas de montañas, nubes, hojas de bruma cálida, sol con rayos y polvo dorado;
+- **de perfil (regla 8):** la carrera y el salto se ven de lado (cámara en 3/4 por delante, yaw 7°–17°); en el viaducto el travelling va paralelo al vagón y nunca pasa por detrás;
+- **cero clipping (regla 9):**
+  - pies y rodillas apoyan en el andén (profundidad de apoyo por pose);
+  - la cadena es un tubo 3D que sale de las manos al asa del baúl de abajo; al soltarla cae al suelo y queda tendida sin atravesar baúles ni andén;
+  - la maleta pequeña queda delante de los pies al agacharse;
+  - salta en pose compacta que cabe en el hueco de la puerta;
+  - sentado, la pared del vagón tapa de la cintura hacia abajo y el cristal (10 % de opacidad) no lo corta ni lo oscurece;
+  - recortes a resolución completa de manos/cadena, salto por la puerta y ventanilla revisados;
+- reloj en formato 24 h limpio (`23:55 → 23:59 → 00:00`, nunca «PM»); letreros sin espejar; degradado oscuro detrás de todos los textos;
+- validación del audio en `audio.py` y sobre el MP4 en `qc.py`.
+
+| Tiempo | Imagen | Audio (`01 - Mockingbird (Slowed Edit)`, de 141.50 a 163.50 s) |
+|---|---|---|
+| 0–5.4 s | Estación fría a las 23:55. Tira de la cadena tres veces (0.9, 2.3, 3.7 s): se inclina hacia atrás, tiembla, los baúles se mueven 1 cm. Mira la puerta, duda y se encorva. Texto: `NO PUEDES SUBIR CON / TODO EL PASADO ENCIMA.` (0–5.0 s) | Intro filtrada (lowpass ~750 Hz) a −21.7 dB: ambiente de estación, tic-tac del reloj, silbato lejano, tensión de la cadena |
+| 5.4–7.95 s | 23:59: el piloto de la puerta parpadea y las hojas se cierran despacio (plano abierto). Tirones frenéticos. Primer plano: las vetas doradas se encienden, suelta la cadena (`THUD` en 7.65 s), se gira y agarra la maleta pequeña | Aviso de cierre de puertas, golpe del minuto, caída natural en 7.75 s, golpe de cadena y baúles |
+| 8.0–10.5 s (drop) | Destello dorado: corre de perfil con la maleta, salta y entra justo antes de que la puerta se cierre (9.35 s); camina hasta el asiento y se sienta junto a la ventanilla | Drop: el filtro se abre, pisadas en los bombos, golpe de la puerta |
+| 10.5–14.5 s | 00:00: el tren arranca y se lleva su sonrisa por la ventanilla; la cámara vuelve a los baúles abandonados bajo la lámpara fría, con la cadena en el suelo | Post-drop, ritmo de raíles |
+| 14.5–22 s | Corte al amanecer ámbar: travelling paralelo al vagón por el viaducto, él sentado tranquilo en la ventanilla iluminada, dolly-out continuo hasta ver el tren entero sobre los arcos. Textos: `EL TREN NO ESPERA A QUE / DEJES DE TENER MIEDO.` (15.80 s) → `SUELTA EL EQUIPAJE. / AÚN LLEGAS A TIEMPO.` (18.56 s) | Post-drop, raíles y polvo dorado en los bombos |
+
+Mezcla (medida sobre el MP4 en `qc.py`): intro 0–7.5 s −21.7 dB (máximo por segundo −21.0) · caída 7.75–8.0 s −25.2 dB · salto en el drop +10.6 dB en 8.0–9.0 s (+12.4 dB en los primeros 0.25 s) · post-drop 9–21 s −11.1..−12.3 dB RMS · −10.3 LUFS integrados, pico −0.7 dBFS (`audio.py`)
+
+```bash
+cd s3_e10
+npm install
+python3 audio.py                      # valida la regla 6 y la caída en 7.75 s (falla si no se cumple)
+node render.cjs --stills 0.5,2.4,5.8,6.9,8.3,9.0,10.3,13.5,16.3,20.5 --safe
+node render.cjs                       # -> output/s3_e10_ultimo_vagon_es.mp4
+python3 qc.py                         # ffprobe + RMS por segundo + output/preview_s3_e10_es.jpg
+```
+
+
+## 36. Temporada 4 · E01: EL ESPEJO NO MIENTE — formato narrado cinematográfico (español, 100 % original) (`s4_e01/`)
+
+Video vertical de exactamente 65.8 s (`output/s4_e01_espejo_no_miente_es.mp4`). Arranca la temporada 4: guion narrado (`voces_t4/s4_e01_voz.mp3`), subtítulos editoriales sincronizados palabra a palabra y el estilo de siempre (stickman 2D de tinta kintsugi en escenas 3D, Noir Ámbar con contraste azul frío).
+
+Un stickman sentado en el borde de la cama, de noche, se dice sus excusas (`CANSADO`, `NO ES EL MOMENTO`, `EL LUNES`). Camina de perfil hasta un espejo de pie y, dentro del reflejo, duda entre una cuesta luminosa y un sofá con la luz del celular: se deja caer. Grietas oscuras recorren el vidrio y su pecho. En «Escúchame bien» el oro kintsugi se enciende; en «Todo eso se puede romper» rompe el espejo de un golpe. El calendario se deshace en polvo de oro que forma en sus manos el bloque `DÍA 1`, lo coloca en el suelo y, en «Levántate», cruza el umbral hacia un amanecer ámbar gigante. Cierre: `DÍA 1` + `HOY EMPIEZA TU DÍA UNO.`
+
+- **subtítulos:** `voz_palabras.json` guarda la transcripción de la voz con el tiempo de cada palabra; `audio.py` arma 41 bloques de 3 a 6 palabras (palabra clave en oro ámbar) y comprueba que cubren todas las palabras en orden. Van en la franja inferior segura (`bottom >= 300 px`) sobre un degradado oscuro, con tildes, `¿` y `Ñ`;
+- **entornos ricos con capas (regla 7):**
+  - dormitorio: ventana con lluvia animada sobre una ciudad nocturna, cortinas, cama con manta y almohada, mesita con lámpara fría, estantería con libros, alfombra, reloj de pared con segundero, calendario viejo, espejo monolítico con marco 3D;
+  - bifurcación dentro del reflejo: suelo rocoso, cuesta empinada con rocas y luz fría en la cima, escarpes, cartel de dos flechas, sofá con brazos y cojín, mesita y celular que se enciende;
+  - terraza al amanecer: losas de piedra, balaustrada con farolas, macetas, ciudad y montañas, nubes, bruma cálida, sol con rayos y motas de oro;
+- **de perfil (regla 8):** las dos caminatas (al espejo y hacia el umbral) y la del reflejo hacia el sofá se ven de lado, con la cámara a 3°–20° del frente; el dolly final acompaña de perfil y el sol queda en la dirección de la marcha;
+- **cero clipping (regla 9):**
+  - sentado en la cama y en el sofá, el plano del personaje se adelanta hacia la cámara (`pull` 0.62 y 0.85 m) y los pies apoyan en el suelo;
+  - el golpe llega al cristal con IK (el reflejo devuelve el golpe en el mismo punto);
+  - los fragmentos 3D caen con gravedad y quedan planos sobre el suelo, y se deshacen en polvo antes de que aparezca el bloque;
+  - el bloque va detrás del plano de las manos y se apoya exactamente en el suelo (50.5 s);
+  - las siluetas de amigos y familia van por un carril trasero, sin cruzarse con él;
+- validación de la mezcla en `audio.py` y sobre el MP4 en `qc.py`.
+
+| Tiempo | Imagen | Audio |
+|---|---|---|
+| 0–11.7 s | Sentado en el borde de la cama, encogido y respirando; mira la lluvia, niega con la cabeza; cada excusa aparece como etiqueta fría flotante junto a un gesto | «Dime la verdad… que el lunes empiezas en serio». Tictac nocturno y lluvia |
+| 11.7–19.7 s | Se levanta y camina de perfil al espejo; siluetas frías de amigos y familia aparecen y se desvanecen. Cara a cara con su reflejo, con las etiquetas alrededor; la cámara entra en el cristal | «Le mientes a tus amigos… cada noche en el espejo». Pasos, zumbido frío del espejo (15 s) |
+| 19.7–30.5 s | Dentro del reflejo: bifurcación azul. Mira la cuesta luminosa, el celular se enciende en el sofá (24 s), duda, da medio paso hacia la cuesta… y se deja caer en el sofá (29.1 s) | «Cada vez que algo se pone difícil… eliges rendirte». Clic del celular, sub-bass (29.2 s) |
+| 30.5–40.4 s | De vuelta al espejo: grietas oscuras recorren el vidrio y su pecho, se lleva la mano al pecho y baja la mirada | «Y sabes perfectamente lo que duele eso… tu propia palabra» |
+| 40.5–44.5 s | EL QUIEBRE: levanta la cabeza, el oro se enciende, carga el puño y golpea el espejo en 42.0 s: estallido 3D de vidrio con destello dorado, las etiquetas se rompen y la puerta se disuelve en luz ámbar | «Escúchame bien. Todo eso se puede romper hoy mismo». Golpe + estallido de cristal (42.0 s) |
+| 44.5–53.8 s | El calendario se deshace en oro, el polvo viaja a sus manos y forma el bloque `DÍA 1`; se arrodilla y lo coloca en el suelo (50.5 s), lo mira y sonríe | «No necesitas un año nuevo… aunque sea pequeña». Polvo dorado, golpe de piedra y oro (50.5 s) |
+| 53.8–65.8 s | «Levántate»: se pone erguido y camina de perfil por el umbral hacia el amanecer gigante (dolly continuo). Cierre `DÍA 1` + `HOY EMPIEZA TU DÍA UNO.` | «Levántate… si hoy empieza tu día uno». Pasos y brisa cálida (57–65 s); la música sube a −16 dB al final y se apaga |
+
+Mezcla: voz −14.5 LUFS (compresión 3:1, paso-alto 80 Hz); música −26.3..−27.2 dB bajo la voz, −20.0..−22.1 dB en pausas, −16.1 dB en el último segundo; la voz queda 7.8..10.4 dB por encima de la música; MP4 −14.3 LUFS integrados, pico −0.8 dBFS. Los tiempos de Whisper se ajustan al arranque real de la voz (energía): «Levántate» llega en 53.81 s y «Sígueme» en 61.54 s.
+
+```bash
+cd s4_e01
+npm install
+python3 audio.py                      # voz -14.5 LUFS, ducking, SFX y subtítulos (falla si algo no cumple)
+node render.cjs --stills 1,13,17,21,29.6,38,42.2,50.8,58,65.5 --safe
+node render.cjs                       # -> output/s4_e01_espejo_no_miente_es.mp4
+python3 qc.py                         # ffprobe + mezcla narrada + output/preview_s4_e01_es.jpg
+```
+
+## 37. Temporada 4 · E02: NADIE PAGA TU ARRIENDO — formato narrado cinematográfico (español, 100 % original) (`s4_e02/`)
+
+Video vertical de exactamente 65.8 s (`output/s4_e02_nadie_paga_arriendo_es.mp4`). Segundo episodio de la temporada 4: guion narrado (`voces_t4/s4_e02_voz.mp3`), subtítulos editoriales sincronizados palabra a palabra y el estilo de siempre (stickman 2D de tinta kintsugi en escenas 3D, Noir Ámbar con contraste azul frío).
+
+En una sala de reuniones azul, siluetas frías opinan alrededor de una mesa larga (burbujas `PERMISO`, `APLAUSOS`). En «No porque los odies» se van de perfil por los lados y lo dejan solo bajo un foco. Siguen tres planos rápidos:
+1. la factura luminosa `ARRIENDO` cae frente a él;
+2. carga solo el bloque `DEUDAS` sobre el hombro;
+3. a las `05:00` (24 h) sólo él apaga la alarma y se levanta de la cama.
+
+Todos opinan: «SÉ REALISTA», «NO FUNCIONA», «BUSCA ALGO SEGURO» llegan desde los lados. Después aparecen:
+- el crítico, inmóvil en un sofá azul polvoriento bajo el cartel `10 AÑOS IGUAL` (junto a una caja `PROYECTO` sin abrir);
+- una silueta hundida hasta los hombros en agua oscura, que le da indicaciones mientras él observa firme desde el muelle.
+
+En «Apaga el ruido» apaga el celular: **POWER OFF** con destello dorado, las opiniones se apagan y caen, y se encienden sus grietas kintsugi. Al amanecer construye solo un puente dorado (un bloque por golpe). En «Los que de verdad valen la pena» dos siluetas cálidas quedan a su lado, mientras la multitud mira desde la sombra. Termina con un dolly-out continuo hasta `SIN PERMISO` + `CONSTRÚYELO SOLO.`
+
+- **subtítulos:** `voz_palabras.json` guarda la transcripción con el tiempo de cada palabra. `audio.py` cuadra cada frase con el arranque real de la voz, arma 42 bloques de 3 a 6 palabras (palabra clave en oro ámbar) y comprueba que cubren todas las palabras en orden. Las cifras se escriben en letra: «CINCO», «DIEZ AÑOS».
+- **entornos ricos con capas (regla 7):**
+  - sala de reuniones: ventanales con persianas sobre la ciudad, pizarra con `MI PLAN` tachado, lámparas colgantes, foco con cono de luz, portátiles, vasos, sillas y plantas;
+  - dormitorio de la lluvia: despertador digital `05:00`;
+  - sala del crítico: sofá con polvo, telaraña en la lámpara, TV que parpadea, persiana cerrada, reloj parado y periódicos viejos;
+  - muelle nocturno: tablones, pilotes y farol frío, olas animadas, ondas alrededor de la silueta, reflejo de luna, estrellas y orilla lejana;
+  - amanecer: meseta de piedra, cañón con bruma, puente dorado con barandilla y pilares, montañas, nubes y sol con rayos;
+- **de perfil (regla 8):** todas las caminatas se ven de lado, con la cámara frontal o a ~20° (siluetas que se van, bloque `DEUDAS`, dormitorio, muelle y puente);
+- **cero clipping (regla 9):**
+  - la mesa lleva faldón y las siluetas están detrás de su borde;
+  - sentados en cama y sofá, el plano se adelanta hacia la cámara (`pull` 0.62 y 0.85 m);
+  - el bloque `DEUDAS` va detrás del plano del personaje y lo sujetan sus manos (IK);
+  - el agua opaca corta a la silueta en la superficie;
+  - cada bloque del puente encaja antes de que él lo pise.
+- **mezcla:** se valida en `audio.py` y sobre el MP4 en `qc.py`.
+
+| Tiempo | Imagen | Audio |
+|---|---|---|
+| 0–8.8 s | Mesa larga azul: siluetas gesticulando, él encogido en el centro; burbujas `PERMISO` y `APLAUSOS` | «Deja de escuchar a tus amigos… aplauda tus planes». Murmullo lejano |
+| 8.8–14.0 s | Las siluetas se van de perfil por los lados; se queda solo bajo el foco y mira la luz | «No porque los odies… vivir tu vida por ti» |
+| 14.0–18.3 s | La factura `ARRIENDO` cae frente a él (14.3 s); carga solo el bloque `DEUDAS` | Factura sobre la mesa, pasos pesados |
+| 18.3–23.0 s | Dormitorio a las `05:00`: alarma, la apaga, se frota la cara, se levanta y camina de perfil | Alarma suave (18.4 s) |
+| 23.0–29.5 s | Burbujas frías llegan desde los lados; se cubre | «Pero todos, absolutamente todos…». Pops de burbujas |
+| 29.5–40.9 s | El crítico del sofá polvoriento señala; `PROYECTO` sin abrir; `10 AÑOS IGUAL` se ilumina | «Mira bien quién te aconseja… lleva diez años en el mismo lugar» |
+| 40.9–44.5 s | Muelle nocturno: la silueta que se ahoga le da indicaciones; él firme | «No aprendas a nadar…». Chapoteo (41.3 s) |
+| 44.5–52.0 s | Las opiniones giran alrededor; apaga el celular → POWER OFF, burbujas al suelo, oro kintsugi | «No creyeron en ti… Apaga el ruido». Clic eléctrico (50.55 s) |
+| 52.0–65.8 s | Amanecer: construye solo el puente dorado; dos leales a su lado; la multitud mira; «Sígueme» y dolly-out | Golpes dorados 52–59 s; la música sube a −16 dB al final |
+
+Mezcla: voz −14.5 LUFS (compresión 3:1, paso-alto 80 Hz); música (tramo 12.0–77.8 s) −26.3..−26.9 dB bajo la voz, −20.2..−21.4 dB en las pausas, −16.6 dB en el último segundo y fade-out final; la voz queda 7.8..10.2 dB por encima de la música; SFX −18..−21 dB; MP4 −14.0 LUFS integrados, pico −0.6 dBFS.
+
+```bash
+cd s4_e02
+npm install
+python3 audio.py                      # voz -14.5 LUFS, ducking, SFX y subtítulos (falla si algo no cumple)
+node render.cjs --stills 1,14.8,17,19.2,28.5,35.5,41.4,50.8,56.8,65.5 --safe
+node render.cjs                       # -> output/s4_e02_nadie_paga_arriendo_es.mp4
+python3 qc.py                         # ffprobe + mezcla narrada + output/preview_s4_e02_es.jpg
+```
+
+## 38. Temporada 4 · E03: EL PRECIO DEL PROMEDIO — formato narrado cinematográfico (español, 100 % original) (`s4_e03/`)
+
+Video vertical de exactamente 79.8 s (`output/s4_e03_precio_del_promedio_es.mp4`). Tercer episodio de la temporada 4: guion narrado (`voces_t4/s4_e03_voz.mp3`, 78.83 s), subtítulos editoriales sincronizados palabra a palabra y el estilo de siempre (stickman 2D de tinta kintsugi en escenas 3D, Noir Ámbar con contraste azul frío).
+
+Una oficina gris-azul en bucle: el reloj de pared corre de las 9 a las 5 una y otra vez, el panel `L M X J V` se tacha día a día y vuelve a empezar, y dos filas de siluetas teclean exactamente el mismo gesto. En 17.0 s un **freno seco de vinilo** congela todo (reloj, panel, siluetas y hasta el polvo en el aire), las luces frías bajan y la cámara hace un zoom rápido sobre él. En «Espera. Un momento.» levanta la cabeza, se levanta (la silla rueda hacia atrás) y mira la luz cálida que entra por el ventanal.
+
+Siguen tres partes:
+1. **Las visiones.** En un salón oscuro flotan frente a él tres marcos dorados: horizonte abierto, un reloj sin cadenas y dos siluetas abrazadas. Le iluminan la cara, y en «ayudar a los tuyos» alarga la mano hacia el tercero.
+2. **El sofá.** Contraste frío: tirado en el sofá con el celular, mientras los marcos se alejan arriba, inalcanzables.
+3. **El pasillo de las 10 puertas.** Es monumental y se cruza de perfil.
+   - La `#1` se entreabre y se le cierra en la cara con chispas frías; le nace la primera grieta.
+   - La `#2` se agrieta con luz fría y se rompe en piezas: tropieza, cae sobre una rodilla y se levanta. Las tres siluetas que empujaban con él se dan la vuelta y se rinden ahí.
+   - En «Pero el décimo…» llega a la `#10` con las grietas ya doradas y la abre de par en par: estalla la luz ámbar.
+
+Final: abajo, en la plaza fría, una multitud inmóvil mira una estrella dorada lejana. A la derecha, él sube de perfil la gran escalera de piedra con cantos de oro hacia el amanecer, peldaño a peldaño, sin nadie que aplauda. Termina con un dolly ascendente hasta `SIN NEGOCIAR` + `CON TUS METAS.`
+
+- **subtítulos:** 45 bloques de 3 a 6 palabras (palabra clave en oro ámbar), cuadrados con el arranque real de la voz. Las cifras van en letra («NÚMERO DOS»).
+- **entornos ricos con capas (regla 7):**
+  - oficina: moqueta, ventanal gris con lluvia sobre la ciudad, reloj de pared animado, panel `SEMANA L M X J V`, fluorescentes, mamparas, monitores con hojas de cálculo, teclados, tazas, papeles, sillas de oficina, archivadores, dispensador de agua y plantas;
+  - salón: marcos dorados con su propia luz, TV, lámpara con telaraña, persiana, alfombra, periódicos y reloj parado;
+  - pasillo: suelo pulido, alfombra central, muro con apliques fríos, portales de piedra con dintel y placa `#1`…`#10`, la `#10` dorada y de doble hoja, niebla baja y chispas;
+  - final: plaza baja con multitud en varias capas, terraza con pretil dorado, escalera de 22 peldaños con cantos de oro, zanca y faroles, rellano, estrella, sol con rayos, nubes y bruma.
+- **de perfil (regla 8):** todas las caminatas y la subida se ven de lado o a 3/4 (cámara a 17–28°); nadie camina de espaldas a la cámara.
+- **cero clipping (regla 9):**
+  - en la silla y en el sofá, los pies van al suelo con IK de pierna y las manos al teclado con IK de brazo;
+  - en la escalera, cada pisada cae en el centro de un peldaño real (IK de pierna) y la cadera se calcula para que ambos pies lleguen;
+  - las manos empujan la cara de cada puerta mientras esta gira;
+  - las siluetas que se rinden se quedan antes de la `#1` y se dibujan delante de él cuando están más cerca de la cámara;
+  - revisado con recortes a resolución completa (teclado y silla, sofá, rodilla en el suelo y pisadas en los peldaños).
+- **mezcla:** se valida en `audio.py` y sobre el MP4 en `qc.py`. El freno de vinilo se adelanta a 17.0 s (la voz dice «Espera» en 17.29 s) para que no la tape. La pista de música entra con un fade-in propio muy suave: se compensa a partir de ~4 s.
+
+| Tiempo | Imagen | Audio |
+|---|---|---|
+| 0–17.0 s | Oficina en bucle: reloj 9→5, `L M X J V` tachándose, filas de siluetas tecleando igual | «Lo más probable… gente cómoda siendo promedio». Teclado y tictac |
+| 17.0–23.6 s | Freno: todo se congela, zoom rápido; se levanta y mira la luz del ventanal | RECORD STOP (17.0 s), música cortada en seco hasta 18.5 s; «Espera. Un momento…» |
+| 23.6–33.2 s | Salón oscuro: aparecen los tres marcos dorados; alarga la mano | «Ah, quieres libertad… mirar atrás con orgullo». Brillos |
+| 33.2–44.3 s | Tirado en el sofá con el celular; los marcos se alejan arriba | «Entonces dime algo… esfuerzo ordinario» |
+| 44.3–49.6 s | Puerta `#1`: portazo y primera grieta; puerta `#2`: se rompe, cae de rodillas y se levanta; los demás se rinden | Chispas (46.4 s y 48.3 s), portazo y piezas que caen |
+| 49.6–53.6 s | Grietas doradas, abre la `#10`: estallido de luz ámbar y entra | Gran puerta con resonancia cálida (51.2 s); la música sube |
+| 53.6–57.6 s | Los que se rindieron, hundidos junto a la `#2` rota; al fondo, la luz | «Y jamás lo vas a saber si te bajas en el número dos» |
+| 57.6–79.8 s | Multitud abajo mirando la estrella; él sube la escalera dorada; dolly ascendente; `SIN NEGOCIAR` | Pasos de piedra 63.6–75.8 s; la música sube en la escalera y cierra con fade-out |
+
+Mezcla: MP4 −14.4 LUFS integrados, pico −1.4 dBFS; voz −14.5 LUFS; la voz queda ≥ 8.1 dB sobre la música en cada frase (tope por frase en el ducking); música bajo la voz −27.8..−25.5 dB, pausas −21.2..−19.9 dB, corte seco 17.0–18.5 s a −240 dB, último segundo −15.0 dB.
+
+```bash
+cd s4_e03
+npm install
+python3 audio.py                      # voz -14.5 LUFS, ducking, corte seco, SFX y subtítulos (falla si algo no cumple)
+node render.cjs --stills 2,9,17.2,19,27,30.5,37,46,48.6,52.4,58.5,64.5,79.5 --safe
+node render.cjs                       # -> output/s4_e03_precio_del_promedio_es.mp4
+python3 qc.py                         # ffprobe + mezcla narrada + output/preview_s4_e03_es.jpg
+```
+
+## 39. Temporada 4 · E04: EL TORPE TE PASA ENCIMA — formato narrado cinematográfico (español, 100 % original) (`s4_e04/`)
+
+Video vertical de exactamente 78.5 s (`output/s4_e04_torpe_te_pasa_encima_es.mp4`). Cuarto episodio de la temporada 4: guion narrado (`voces_t4/s4_e04_voz.mp3`, 77.50 s), subtítulos editoriales sincronizados palabra a palabra y el estilo de siempre (stickman 2D de tinta kintsugi a 12 fps sobre escenas 3D a 30 fps, Noir Ámbar con contraste azul frío).
+
+Empieza en un aula nocturna. Delante, el alumno perfecto (gafas, pupitre ordenado con libros, regla y flexo) escribe sin levantar la vista. Al fondo, él defiende de pie su boceto dorado «MI IDEA» frente a la pizarra, y tres compañeros se ríen y le señalan (en «se reían», 8.0 s, entran risas).
+
+En 11.75 s la pantalla se parte en dos mundos 3D, cada uno con su cámara:
+- **Izquierda · PERFECCIONISTA (frío):** una biblioteca de techo a suelo con ventanal de luna, escalera y mesa de lectura. Flotan hologramas azules (`PLAN A`, `PLAN B`, `MOMENTO PERFECTO`, plano y gráfica). La pila de libros sube de `LIBROS: 0/10` a `10/10` con pasadas de página (30.6 s). Junto a él, el pedestal `EMPEZAR` muestra un cursor de carga congelado que nunca termina.
+- **Derecha · VALIENTE (cálido):** un taller de ladrillo con el portón abierto a un patio al amanecer, vigas, polipasto, panel de herramientas, banco y estanterías. Coge bloques de una caja y los lanza a un palé real.
+  - Los proyectos `#1`, `#2` y `#3` se derrumban con chispas; los bloques caen al suelo en sitios que no se pisan y él sale con una grieta kintsugi nueva.
+  - A partir del `#4` (en «corregir» endereza un bloque torcido) cada torre es más firme y más dorada. En 33.6 s los bloques se sueldan en oro, y el `#10` termina con corona en «adivina quién aprendió».
+  - El lado del que no se habla se oscurece («tú» = izquierda, «él» = derecha).
+
+Siguen tres partes:
+1. **El abismo (38.6–49.4 s).** El mismo vacío a ambos lados. A la izquierda, puente colgante roto y árboles muertos: el perfeccionista, en cuclillas en el borde, mide el hueco con una regla holográfica azul, amaga el primer paso y se echa atrás. A la derecha, él corre de perfil, salta y aterriza sobre una losa dorada (aterrizaje 42.25 s).
+2. **+5 AÑOS (49.45 s).** Swoosh, reloj que gira y rótulo. A la izquierda, `MISMO SITIO`: la misma mesa y el botón `EMPEZAR` cubierto de telarañas, con él leyendo otro libro más. A la derecha, `OBRA REAL`: una estructura gigante de bloques dorados, imperfecta, con ventanas encendidas, corona, andamios, grúa y banderas. La cámara se aleja hasta que él queda diminuto a sus pies.
+3. **Cierre ámbar (58.25–78.5 s).** Pantalla completa: él camina de perfil por un camino con juntas de oro hacia el sol del horizonte, con dolly continuo, farolas, hierba y lluvia de chispas doradas. Caen tres sellos dorados con golpe `CHING!`: `MOVERSE ✓`, `INTENTAR ✓` y `ATREVERSE ✓`.
+
+- **subtítulos:** 42 bloques de 3 a 6 palabras (palabra clave en oro ámbar), cuadrados con el arranque real de la voz y dentro de los márgenes seguros (izq. ≥ 90, der. ≥ 150, arriba ≥ 190, abajo ≥ 300 px). Whisper no oye el «se» de «todos se reían»; se inserta a mano para que el subtítulo coincida con la voz.
+- **entornos ricos con capas (regla 7):**
+  - aula: ventanal con la ciudad de noche, pizarra con fórmulas y el boceto «MI IDEA», reloj, pósteres, estanterías, mesa del profesor con globo terráqueo, lámparas colgantes y pupitres vacíos en varias filas;
+  - biblioteca: estanterías de techo a suelo, ventanal con luna, escalera, mesa de lectura, hologramas y telarañas (+5);
+  - taller: muro de ladrillo, portón al patio, vigas, cadena, herramientas, banco, estanterías, escalera y cable;
+  - abismo: acantilados con dos orillas (fría y dorada), puente roto, rocas, farolillos, bandera y niebla;
+  - +5 y cierre: estructura gigante con andamio y grúa; camino con juntas de oro, bordillos, farolas, hierba, rocas, sol con rayos y bruma.
+- **de perfil (regla 8):** la carrera del salto y la caminata final se ven de lado o a 3/4; nadie camina de espaldas a la cámara.
+- **cero clipping (regla 9):**
+  - en el aula, cada alumno se sienta en su silla con `pull`, con los pies al suelo (IK) y las manos sobre su pupitre;
+  - los libros se apilan sobre la mesa real y el botón descansa en su pedestal;
+  - cada bloque sale de la mano y aterriza en su hueco del palé;
+  - los escombros de los derrumbes caen en sitios separados (≥ 0.62 m entre centros) y se desvanecen;
+  - en el borde del abismo la regla sale de la mano;
+  - revisado con recortes a resolución completa (pupitre, pila de libros, botón con telarañas, bloques en mano y en el palé, aterrizaje).
+- **mezcla:** se valida en `audio.py` y sobre el MP4 en `qc.py`.
+  - Los tres `CHING` caen justo en las palabras reales: 60.54 / 62.16 / 63.87 s. El prompt pedía 60.5 / 62.1 / 64.5 s; «Atreverse» llega antes en la voz y se respeta la voz.
+  - La música sube en +5 AÑOS y en el cierre, y termina con un fade-out de 77.2 a 78.5 s.
+
+| Tiempo | Imagen | Audio |
+|---|---|---|
+| 0–11.75 s | Aula: el alumno perfecto delante; él defiende su boceto y tres compañeros se ríen | «La persona menos brillante… se reían por hablar tanto». Risas (8.0 s) |
+| 11.75–38.6 s | Split: biblioteca con planes y libros 0→10 / taller con proyectos #1–#10, tres derrumbes y torres cada vez más doradas | Derrumbes (22.55 / 24.75 / 27.35 s), páginas (30.6 s), bloques soldándose en oro (33.6 s) |
+| 38.6–49.45 s | Abismo: regla azul y paso atrás / carrera de perfil, salto y aterrizaje dorado | Aterrizaje dorado (42.25 s) |
+| 49.45–58.25 s | +5 AÑOS: `MISMO SITIO` con telarañas / `OBRA REAL` gigante | Swoosh (49.6 s); la música sube a ~−20 dB |
+| 58.25–78.5 s | Pantalla completa ámbar: camina de perfil al horizonte; sellos `MOVERSE` / `INTENTAR` / `ATREVERSE` | 3 × CHING (60.54 / 62.16 / 63.87 s); fade-out 77.2–78.5 s |
+
+Mezcla: MP4 −14.3 LUFS integrados, pico −2.1 dBFS; voz −14.4 LUFS. La voz queda entre 8.2 y 11.0 dB sobre la música en cada frase (tope por frase en el ducking). Música bajo la voz −27.5..−24.3 dB, pausas −21.3..−19.5 dB, último segundo −19.1 dB. Picos de los CHING en 60.55 / 62.19 / 63.88 s.
+
+```bash
+cd s4_e04
+npm install
+python3 audio.py                      # voz -14.5 LUFS, ducking, SFX y subtítulos (falla si algo no cumple)
+node render.cjs --stills 3,8.2,16.5,26.8,34,40.6,42.3,52,63.9,76 --safe
+node render.cjs                       # -> output/s4_e04_torpe_te_pasa_encima_es.mp4
+python3 qc.py                         # ffprobe + mezcla + golpes CHING + output/preview_s4_e04_es.jpg
+```
+
+## 40. Temporada 4 · E05: LAS HISTORIAS NO SON RECTAS — formato narrado cinematográfico (español, 100 % original) (`s4_e05/`)
+
+Video vertical de exactamente 81.3 s (`output/s4_e05_historias_no_son_rectas_es.mp4`). Quinto episodio de la temporada 4: guion narrado (`voces_t4/s4_e05_voz.mp3`, 80.32 s), subtítulos editoriales sincronizados palabra a palabra y el estilo de siempre (stickman 2D de tinta kintsugi a 12 fps sobre escenas 3D a 30 fps, Noir Ámbar con contraste azul frío).
+
+Cinco escenas, cada una con su propio decorado 3D:
+1. **Valle nocturno con lluvia (0–17.2 s).** Camina de perfil por un camino mojado, con las manos cerradas sobre una chispa dorada en el pecho. Detrás hay unas gradas vacías bajo focos apagados. En «nadie lo ve / nadie aplaude» la cámara sube hasta el marcador LED colgado del techo: `0 APLAUSOS`.
+2. **El libro gigante (17.2–37.7 s).** Un libro de cuero con esquinas de oro flota sobre un suelo brillante con anillos de luz y páginas sueltas.
+   - La página izquierda, gris, escribe `FÁCIL — FIN` en «ninguna» (26.44 s).
+   - En 27.66 s una página gruesa se curva y pasa de verdad (geometría deformable de 40 segmentos, con anverso y reverso). Debajo aparecen las páginas doradas: `CAPÍTULO 7 · LA TORMENTA`, `CAPÍTULO 12 · LAS CICATRICES` y `CAPÍTULO 20 · EL ASCENSO`, con un zigzag y «CONTINUARÁ…».
+3. **La montaña en zigzag (37.7–51.95 s).** Vista lateral de una ladera de noche.
+   - Una línea recta discontinua azul («una línea recta hacia arriba») se rompe en pedazos en «así» y deja ver el sendero real en zigzag, que se ilumina tramo a tramo.
+   - Sube pisando cada tramo («subes», 42.81 s), resbala desde la primera cima y cae de rodillas en el pequeño valle («caes», 43.85 s).
+   - Se sacude un polvo dorado («te sacudes», 45.36 s) y sube hasta una cima más alta («más alto que antes»), mientras todo el sendero arde en oro.
+4. **Calle al alba, 06:00 (51.95–66.6 s).** Calle con fachadas, panadería encendida, persianas, balcones, bicicleta, banco y un reloj LED `06:00`.
+   - El suelo mojado refleja de verdad: debajo del suelo semitransparente hay una copia espejada del decorado.
+   - Él camina de perfil y en el agua se refleja su yo futuro dorado, con ondas en cada pisada.
+   - En «mañana» (62.0 s) el oro sube desde el reflejo y le envuelve el cuerpo.
+5. **Cima al amanecer (66.6–81.3 s).** Cima con mar de nubes doradas, montañas lejanas, mojón de piedras y sendero de oro. Camina de perfil hasta el borde y respira mirando el horizonte, con un dolly-out lento y continuo. Cierra con el rótulo `GUARDA ESTE VIDEO.`
+
+- **subtítulos:** 40 bloques de 3 a 6 palabras (palabra clave en oro ámbar), cuadrados con el arranque real de la voz y dentro de los márgenes seguros (izq. ≥ 90, der. ≥ 150, arriba ≥ 190, abajo ≥ 300 px). Whisper oye «espere» y «quiere»; los subtítulos usan «ESPERES» y «QUIERES», que es lo que dice la voz. Los encuadres dejan los pies del personaje por encima de la banda de subtítulos.
+- **entornos ricos con capas (regla 7):**
+  - valle: gradas con asientos, pasillos, barandilla y techo, torres de focos, marcador LED, farolas, charcos, hierba, alambrada, lluvia y niebla;
+  - libro: cubiertas de cuero, suelo brillante, anillos de luz, columnas de luz y páginas sueltas flotando;
+  - montaña: ladera extruida, pared de fondo, tres capas de montañas lejanas, pinos, rocas, estrellas y bandera dorada en lo alto;
+  - calle: fachadas con ventanas, panadería, balcones, macetas, bicicleta, banco, farolas, reloj y torre lejana con luz roja, todo reflejado en el suelo;
+  - cima: rocas, hierba, mojón, mar de nubes, conos lejanos, sol con rayos y polvo dorado.
+- **de perfil (regla 8):** todas las caminatas (valle, montaña, calle y cima) se ven de lado o a 3/4; nunca camina de espaldas a la cámara.
+- **cero clipping (regla 9):** los pies se colocan con eventos de pisada sobre el perfil real del suelo (`walkPlan`/`listPlan` + IK de piernas).
+  - En el zigzag cada pisada cae sobre su tramo, incluidos los rellanos de las cimas y del valle.
+  - La rodilla y el pie se apoyan en el rellano del valle al caer.
+  - En la calle el reflejo nace exactamente en los pies.
+  - En la cima las rocas quedan fuera de la línea por la que camina.
+  - Revisado con recortes a resolución completa: zigzag (42.5 / 44.3 / 48.5 s), suelo mojado (58 s) y cima (69.5 s).
+- **mezcla:** se valida en `audio.py` y sobre el MP4 en `qc.py`.
+  - SFX a −19.5..−21.5 dB: lluvia (0–16.8 s), página gruesa (27.66 s), caída (43.43 s; el golpe de rodillas suena en «caes», 43.85 s), sacudida de polvo (45.36 s), pasos en el agua desde 56.6 s y brisa cálida (69–81.3 s).
+  - La música sube a ~−19 dB en las pausas emocionales y en el cierre (76–81.3 s), y termina con un fade-out de 79.8 a 81.3 s.
+
+| Tiempo | Imagen | Audio |
+|---|---|---|
+| 0–17.2 s | Valle nocturno con lluvia: camina de perfil protegiendo la chispa; gradas vacías y marcador `0 APLAUSOS` | Lluvia (0–16.8 s) |
+| 17.2–37.7 s | Libro gigante: `FÁCIL — FIN` (26.44 s) y la página que pasa a los capítulos dorados | Página gruesa (27.66 s) |
+| 37.7–51.95 s | Montaña: la recta se rompe, el zigzag se enciende; sube, cae de rodillas, se sacude y sube más alto | Caída (43.85 s), polvo (45.36 s) |
+| 51.95–66.6 s | Calle 06:00 con suelo mojado: el reflejo dorado del yo futuro sube y le envuelve | Pasos en el agua desde 56.6 s |
+| 66.6–81.3 s | Cima ámbar con nubes de oro: respira mirando el horizonte, dolly-out; `GUARDA ESTE VIDEO.` | Brisa cálida (69–81.3 s); fade-out 79.8–81.3 s |
+
+Mezcla: MP4 −13.9 LUFS integrados, pico real −1.9 dBFS; voz −14.5 LUFS. La voz queda entre 7.9 y 11.2 dB sobre la música en cada frase. Música bajo la voz −28.9..−24.3 dB; pausas emocionales −19.2..−18.2 dB. Picos de los SFX clave: página 28.14 s (la página suena mientras se curva desde 27.66 s), caída 43.86 s y polvo 45.37 s. El audio se codifica con `-aac_coder fast`: el codificador AAC por defecto metía un pico suelto de +1.1 dBFS en 50.0 s.
+
+```bash
+cd s4_e05
+npm install
+python3 audio.py                      # voz -14.5 LUFS, ducking, SFX y subtítulos (falla si algo no cumple)
+node render.cjs --stills 3,11,19,26.8,28.8,39,44.3,48.5,58,64.8,75
+node render.cjs                       # -> output/s4_e05_historias_no_son_rectas_es.mp4
+python3 qc.py                         # ffprobe + mezcla + SFX clave + output/preview_s4_e05_es.jpg
+```
+
+## 41. Temporada 4 · E06: EL CEMENTERIO DEL TALENTO — formato narrado cinematográfico (español, 100 % original) (`s4_e06/`)
+
+Video vertical de exactamente 81.2 s (`output/s4_e06_cementerio_del_talento_es.mp4`). Sexto episodio de la temporada 4: guion narrado (`voces_t4/s4_e06_voz.mp3`, 80.17 s) sobre el instrumental 26 (segmento 10.0–91.2 s), subtítulos editoriales sincronizados palabra a palabra y el estilo de siempre (stickman 2D de tinta kintsugi a 12 fps sobre escenas 3D a 30 fps, Noir Ámbar con contraste azul frío).
+
+Nueve decorados 3D en siete escenas:
+1. **Sala de los monolitos (0–11.4 s).** Tres monolitos de piedra con letras azules frías (`TALENTO`, `EGO`, `ORGULLO`) entre columnas, arcos, cadenas, braseros apagados y niebla. Cada palabra recibe un golpe seco, un tajo de luz la cruza y el monolito se apaga. En «obsesión» (9.82 s) le estalla en el pecho una chispa dorada.
+2. **Cementerio del talento (11.4–22.6 s).** Cementerio azul con niebla: filas de lápidas con estrellas apagadas y epitafios (`TALENTO DESPERDICIADO`), cruces, mausoleo, árboles secos, verja de hierro y faroles fríos. Camina de perfil dejando un rastro de gotas de oro.
+3. **El ego y el escritorio (22.6–29.8 s).** En un teatro vacío, el EGO azul espera aplausos sobre su podio bajo un foco, frente a cuatro siluetas sentadas en sillas reales que aplauden en «aplaudan». Corte seco: él trabaja solo en un escritorio bajo un haz ámbar, sentado en su taburete, con el lápiz en la mano, un corcho con notas, estanterías y una ventana.
+4. **El muro (29.8–40.25 s).** Un muro alto de bloques. El ORGULLO, de brazos cruzados, se queda abajo. En 31.1 s cae una piedra pesada de lo alto del muro. Un mentor con farol desenrolla una escalera de cuerda; él sube peldaño a peldaño (manos y pies en cada travesaño) y el mentor le da la mano para coronar.
+5. **La calle y el taller a las 03:00 (40.25–57.0 s).** Calle mojada de noche con el neón `MOTIVACIÓN`, el cartel `PLAN PERFECTO`, farolas, cables y charcos. Pasa de perfil ante la ventana azul de una fiesta llena de siluetas bailando (52.6 s). Luego, bajo el rótulo `03:00`, trabaja en el taller con la lluvia de fondo: martillo sobre el yunque cada 0.5 s con chispas sincronizadas, y la fragua que prende en «siguen» (55.8 s).
+6. **La cuesta DIFÍCIL (57.0–67.3 s).** Ladera extruida bajo la tormenta, con rocas, banderas al viento, acantilados lejanos y el cartel `DIFÍCIL`. Hay relámpagos en «dolería», «golpe», «mayoría» y «apaga». Las siluetas azules se paran y dan media vuelta; él enciende un fuego ámbar en el pecho («fuego», 63.32 s) y sigue subiendo.
+7. **La campana del PROMEDIO (67.3–81.2 s).** Una campana de Gauss monumental y luminosa con 46 siluetas grises en el centro (`PROMEDIO`), líneas sigma y una cuadrícula. Él sube a un pico dorado más alto, que se eleva con cada pulso de subgrave, frente a un amanecer ámbar gigante, con un dolly-out continuo hasta el final.
+
+- **subtítulos:** 51 bloques de 2 a 6 palabras (palabra clave en oro ámbar), cuadrados con el arranque real de la voz y dentro de los márgenes seguros (izq. ≥ 90, der. ≥ 150, arriba ≥ 190, abajo ≥ 300 px). Los encuadres de la sala, el teatro, el escritorio y el taller dejan los pies por encima de la banda de subtítulos.
+- **entornos ricos con capas (regla 7):** cada decorado tiene suelo, primer plano, plano medio, fondo, niebla y partículas propias, como se describe arriba.
+- **de perfil (regla 8):** las caminatas del cementerio, el muro, la calle, la cuesta y el pico se ven de lado o a 3/4; nunca camina de espaldas.
+- **cero clipping (regla 9):**
+  - Las pisadas caen sobre el perfil real de cada suelo (`walkPlan` con IK de piernas, incluidas la cuesta y el pico).
+  - Sentado, la cadera se apoya en el taburete y las sillas reales (`pull` hacia cámara en los planos sentados).
+  - Manos y pies van a cada peldaño de la escalera.
+  - Las manos van al lápiz, al martillo y al yunque.
+  - Revisado con recortes a resolución completa: público del teatro (23.2 s), escritorio (28 s), escalera (38.5 s) y taller (55.5 s).
+- **mezcla:** se valida en `audio.py` y sobre el MP4 en `qc.py`.
+  - SFX a −18.5..−21 dB: tres golpes secos en TALENTO, EGO y ORGULLO (1.15 / 3.05 / 4.93 s), viento frío del cementerio desde 12.94 s, aplausos huecos con eco (23.9 s), piedra pesada (31.1 s), lluvia intensa (52.6–57.2 s), fuego que prende (55.8 s) y pulso de subgrave (72–80 s).
+  - Pasos a −28 dB en cada caminata y golpes de yunque suaves en el taller.
+  - La música baja a −25..−27 dB bajo la voz, sube a −18.6..−22.1 dB en las pausas clave y crece desde 57.2 s hasta el cierre (−16.4 dB tras la voz). Termina con un fade-out de 79.8 a 81.2 s.
+
+| Tiempo | Imagen | Audio |
+|---|---|---|
+| 0–11.4 s | Monolitos TALENTO / EGO / ORGULLO que se apagan; chispa de oro en el pecho (9.82 s) | 3 golpes secos (1.15 / 3.05 / 4.93 s) |
+| 11.4–22.6 s | Cementerio azul de estrellas apagadas; camina de perfil dejando gotas de oro | Viento frío desde 12.94 s |
+| 22.6–29.8 s | EGO en su podio esperando aplausos; corte al escritorio solitario bajo el haz ámbar | Aplausos huecos (23.9 s) |
+| 29.8–40.25 s | Muro alto: ORGULLO de brazos cruzados; el mentor tiende la escalera y él sube | Piedra pesada (31.1 s) |
+| 40.25–57.0 s | Calle mojada, ventana de la fiesta (52.6 s); taller 03:00, yunque y fragua | Lluvia (52.6–57.2 s), fuego (55.8 s) |
+| 57.0–67.3 s | Cuesta DIFÍCIL en la tormenta: los demás se retiran; fuego en el pecho y sigue | Relámpagos visuales, música en ascenso |
+| 67.3–81.2 s | Campana del PROMEDIO; el pico dorado frente al amanecer, dolly-out | Pulso de subgrave (72–80 s); fade-out 79.8–81.2 s |
+
+Mezcla: MP4 −14.2 LUFS integrados, pico real −1.1 dBFS; voz −14.5 LUFS. La voz queda entre 8.2 y 8.8 dB sobre la música en cada frase. Música bajo la voz −29.0..−25.5 dB; pausas clave −22.1..−18.6 dB; último segundo −16.4 dB. Picos de los SFX clave: aplausos 24.48 s (el eco crece desde 23.9 s), piedra 31.10 s y fuego 55.80 s. Audio codificado con `-aac_coder fast`.
+
+```bash
+cd s4_e06
+npm install
+python3 audio.py                      # voz -14.5 LUFS, ducking, SFX y subtítulos (falla si algo no cumple)
+node render.cjs --stills 3,9.9,20.5,23.2,28,38.5,44,52.8,55.5,64,71,79
+node render.cjs                       # -> output/s4_e06_cementerio_del_talento_es.mp4
+python3 qc.py                         # ffprobe + mezcla + SFX clave + output/preview_s4_e06_es.jpg
+```
+
+## 42. Temporada 4 · E07: ACTÚA COMO QUIERES SER — formato narrado cinematográfico (español, 100 % original) (`s4_e07/`)
+
+Video vertical de exactamente 74.5 s (`output/s4_e07_actua_como_quieres_ser_es.mp4`). Séptimo episodio de la temporada 4: guion narrado (`voces_t4/s4_e07_voz.mp3`, 73.48 s) sobre el instrumental 28 (tramo 0.0–74.5 s), subtítulos editoriales sincronizados palabra a palabra y el estilo de siempre (stickman 2D de tinta kintsugi a 12 fps sobre escenas 3D a 30 fps, Noir Ámbar con contraste azul frío).
+
+El hilo conductor es **el holograma TÚ MAÑANA**: la misma figura, erguida y serena, dibujada en luz dorada punteada. Es una trama de puntos que recorta el trazo, con líneas de barrido y un brillo aditivo, y se vuelve sólida al fundirse.
+
+Diez decorados 3D:
+1. **Dormitorio de noche (0–10.6 s).** Azul frío. Él, encorvado (`TÚ HOY`), frente a su holograma (`TÚ MAÑANA`) a contraluz del ventanal con la ciudad. Se va irguiendo como él.
+2. **El mismo dormitorio al alba (10.6–21.3 s).** Sentado al pie de la cama, medio dormido; detrás, su holograma sentado y despierto.
+   - El despertador `06:00` de la mesita parpadea en rojo y él lo apaga de un toque (18.16 s).
+   - Se levanta de inmediato, de perfil, a la vez que el holograma.
+3. **Cuatro micro-escenas por corte seco:**
+   - **Gimnasio (21.3 s).** Press de mancuernas bajo un foco cálido, frente al holograma, que va un instante por delante.
+   - **Cocina (23.5 s).** Voltea el celular de la pantalla azul (99+): cae boca abajo y se apaga (24.36 s).
+   - **Calle al atardecer (26.05 s).** Camina de perfil junto a una persona cálida y deja atrás pantallas azules (`♥ 99+`, `1 VIDEO MÁS`, `NOTIFICACIONES (37)`, `SCROLL`) y siluetas mirando el celular.
+   - **Escritorio nocturno (28.75 s).** Trabaja con la lámpara ámbar mientras sus grietas kintsugi se encienden.
+4. **El estudio de los bloques (33.5–41 s).** Una pantalla de teléfono gigante marca `$0 · 0 RESULTADOS · PROGRESO 0%`. Él se agacha a la pila y asienta cinco bloques dorados, uno sobre otro, cada 1.3 s. Cada bloque sale de la pila y aterriza exactamente sobre el anterior.
+5. **Sala de mármol (41–51 s).** Entra de perfil (3/4) con los hombros erguidos por una gran puerta luminosa: columnas, arañas, cuadros y alfombra roja.
+   - Una caja de mudanza se vuelca desde lo alto de una pila y cae delante de él (47.0 s).
+   - No entra en pánico: respira, se agacha, la levanta y la deja en una consola.
+6. **Galería del alba (51–62.1 s).** Ventanales con haces de luz. El holograma camina delante con sus mismos pasos y, paso a paso, se acerca hasta superponerse a él.
+7. **El mirador al amanecer (62.1–74.5 s).** Balaustrada, olivos, la ciudad a sus pies y las montañas.
+   - En «deje de ser un ensayo» (66.18 s) el holograma se solidifica dentro de él con un destello dorado kintsugi.
+   - Sigue caminando de perfil hacia el sol, con un dolly-out continuo hasta el final.
+
+- **subtítulos:** 52 bloques de 1 a 6 palabras (palabra clave en oro ámbar), cuadrados con el arranque real de la voz y dentro de los márgenes seguros. La voz dice «a las 6»: el subtítulo pone `A LAS SEIS,`. El reloj `06:00` es 3D, de formato 24 h, y queda entero dentro del cuadro.
+- **entornos ricos con capas (regla 7):**
+  - dormitorio: ventanal con ciudad, cortinas, cama, mesita con despertador, estantería, cuadros, armario, escritorio, planta, alfombra y lámpara de pie;
+  - gimnasio: espejo, racks de mancuernas, barra en soporte, banco, kettlebells y cartel `DISCIPLINA`;
+  - cocina: encimera, armarios, ventana de la mañana, nevera, lámpara colgante, taza y plato;
+  - calle: fachadas, farolas, café con toldo y pantallas;
+  - estudio: columnas de hormigón, pedestales y focos;
+  - sala y galería de mármol;
+  - mirador con ciudad, montañas, nubes y polvo dorado.
+- **de perfil (regla 8):** todas las caminatas (calle, sala de mármol, galería y mirador) se ven de lado o a 3/4. La cámara nunca pasa por detrás.
+- **cero clipping (regla 9):**
+  - La mesita queda detrás de la cama, así el holograma sentado y de pie no la atraviesa.
+  - Sentado en la cama y en el taburete, el plano se adelanta (`pull`) y los pies quedan en el suelo.
+  - La mano va al despertador y al celular, y las manos van a cada bloque y a la caja.
+  - Revisado con recortes a resolución completa: cama (13 s), bloques (36.8 s) y caja (48.2–50 s).
+- **mezcla:** se valida en `audio.py` y sobre el MP4 en `qc.py`.
+  - SFX a −18.5..−21 dB: alarma digital apagada de un toque (17.61–18.16 s), celular bloqueándose boca abajo (24.36 s), teclado/lápiz en silencio (29.0–33.2 s), pasos firmes en mármol (desde 41.3 s), la caja que cae (47.0 s) y resonancia dorada en la fusión (66.18 s).
+  - Bloques que se asientan y pasos suaves, a −25..−28 dB.
+  - La música sube en las pausas clave y se vuelve más cálida desde «Porque aquí está el secreto» (51.2 s). Termina con un fade-out de 73.2 a 74.5 s.
+
+| Tiempo | Imagen | Audio |
+|---|---|---|
+| 0–10.6 s | Dormitorio de noche: `TÚ HOY` frente al holograma `TÚ MAÑANA` | — |
+| 10.6–21.3 s | Alba: despertador `06:00`, lo apaga de un toque y se levanta con su holograma | Alarma + toque (18.16 s) |
+| 21.3–33.5 s | Gimnasio, celular boca abajo, calle con persona cálida, escritorio nocturno | Celular (24.36 s), teclado (29.0 s) |
+| 33.5–41 s | Pantalla gigante `$0`; cinco bloques dorados, uno tras otro | Bloques que se asientan |
+| 41–51 s | Entra por la gran puerta de la sala de mármol; la caja cae y la recoge sereno | Pasos en mármol (41.3 s), caja (47.0 s) |
+| 51–62.1 s | Galería del alba: el holograma se acerca paso a paso | Música más cálida desde 51.2 s |
+| 62.1–74.5 s | Mirador: fusión dorada (66.18 s), camina hacia el sol, dolly-out | Resonancia dorada; fade-out 73.2–74.5 s |
+
+Mezcla: MP4 −14.5 LUFS integrados, pico real −1.9 dBFS; voz −14.5 LUFS. La voz queda entre 8.2 y 9.5 dB sobre la música en cada frase. Música bajo la voz −27.9..−25.6 dB; pausas clave −20.6..−19.4 dB; último segundo −16.6 dB. Picos de los SFX clave: celular 24.36 s, caja 47.00 s y resonancia dorada 66.33 s. Audio codificado con `-aac_coder fast`.
+
+```bash
+cd s4_e07
+npm install
+python3 audio.py                      # voz -14.5 LUFS, ducking, SFX y subtítulos (falla si algo no cumple)
+node render.cjs --stills 5,13,18.2,22,24.2,27,31,38.6,44,49.4,56,67
+node render.cjs                       # -> output/s4_e07_actua_como_quieres_ser_es.mp4
+python3 qc.py                         # ffprobe + mezcla + SFX clave + output/preview_s4_e07_es.jpg
+```
+
+## 43. Temporada 4 · E08: NADIE VIENE A SALVARTE — formato narrado cinematográfico (español, 100 % original) (`s4_e08/`)
+
+Video vertical de exactamente 78.8 s (`output/s4_e08_nadie_viene_a_salvarte_es.mp4`). Octavo episodio de la temporada 4: guion narrado (`voces_t4/s4_e08_voz.mp3`, 77.78 s) sobre el instrumental 30 (tramo 25.0–103.8 s), subtítulos editoriales sincronizados palabra a palabra y el estilo de siempre (stickman 2D de tinta kintsugi a 12 fps sobre escenas 3D a 30 fps, Noir Ámbar con contraste azul frío).
+
+Un solo decorado en capas, una parada de autobús de madrugada bajo la lluvia:
+- marquesina de chapa con cristal trasero, fluorescente y letrero LED `PRÓXIMO --:--`;
+- panel `LÍNEA 0 · SIN SERVICIO`, poste `BUS` y papelera;
+- banco de madera y el gran reloj de estación en el cristal;
+- acera de losas mojadas con charcos que reflejan las farolas frías, bordillo y carretera vacía con su línea discontinua;
+- valla y edificios oscuros con pocas ventanas;
+- a la derecha, un camino de losas entre rocas y hierba que se abre al horizonte del alba.
+
+Siete planos por fundido corto:
+1. **La parada (0–7.6 s).** Sentado en el banco, mira la acera vacía. Con el golpe sub de «Nadie viene a salvarte» (5.3 s) el fluorescente parpadea y la cámara tiembla.
+2. **Los espejismos (7.6–21.7 s).** Sobre la calzada aparecen en azul frío:
+   - un dado y billetes `$ 1000` flotando (8.4 s);
+   - una silueta punteada que le tiende la mano (12.1 s);
+   - el letrero LED `LUNES PERFECTO` (17.4 s).
+   
+   Cada uno se deshace en humo azul que sube; el último, antes, parpadea y se apaga. Él levanta la cabeza con cada uno y la vuelve a bajar.
+3. **El reloj (21.7–40.9 s).** Encorvado, codos en las rodillas, con el gran reloj detrás. De 27.7 a 39.7 s el minutero se acelera hasta girar sin piedad y luego frena.
+4. **Primer plano (40.9–47.2 s).** La cabeza hundida, solo, bajo la lluvia.
+5. **«Pero» (47.2–58 s).** La lluvia amaina, el cielo se aclara un poco y las grietas kintsugi de su pecho se encienden en ámbar. Al decir «significa» (53.1 s) se levanta del banco y se sacude el agua fría.
+6. **Sus manos (58–67.1 s).** Primer plano de sus propias manos abiertas frente a la cara, con venas doradas que brillan, sobre un latido tranquilo.
+7. **La linterna (67.1–78.8 s).** Se agacha y toma del asa la linterna que estaba apagada en el suelo. Al decir «Enciende» (70.3 s) un destello ámbar inunda la estación:
+   - la lluvia se seca;
+   - los charcos y el cielo pasan al alba;
+   - el sol se abre a la derecha.
+   
+   Camina de perfil por el camino de piedra con la luz en la mano mientras la cámara hace un dolly-out continuo.
+
+- **cero clipping (regla 9):**
+  - Sentado, el plano se adelanta (`pull`) y los pies quedan apoyados en el suelo delante del banco (IK de piernas).
+  - Al levantarse, los pies pasan a su sitio de pie; en el agachado, la mano derecha va al asa real de la linterna 3D, que desde ese instante se dibuja en su mano.
+  - Bajo la marquesina no llueve.
+  - Revisado con recortes a resolución completa: banco (3 s y 52 s), mano en la linterna (69 s) y la marcha (73.5 s).
+- **regla 8:** la única caminata es de perfil o 3/4 hacia la derecha; nunca de espaldas.
+- **mezcla:** se valida en `audio.py` y sobre el MP4 en `qc.py`.
+  - SFX a −18.5..−21.5 dB: lluvia nocturna sobre chapa y asfalto (0–46 s), golpe sub-bass seco (5.3 s), tictac de reloj que se acelera (27.7–39.7 s), latido tranquilo (58.1–66.0 s) y el CLICK-WHOOSH cálido de la linterna (70.3 s).
+  - El apoyo al levantarse y los pasos en el camino, a −27..−28 dB.
+  - La música sube en las pausas clave (tras «salvarte», «faltan», «fácil», «esperarte» y «decisión») y desde «Pero» (47.4 s) crece en una rampa larga hasta la linterna y el cierre. Termina con un fade-out de 77.5 a 78.8 s.
+
+| Tiempo | Imagen | Audio |
+|---|---|---|
+| 0–7.6 s | Parada nocturna bajo la lluvia; el fluorescente parpadea | Lluvia; golpe sub (5.3 s) |
+| 7.6–21.7 s | Espejismos azules: suerte, persona mágica, `LUNES PERFECTO`; se deshacen en humo | Lluvia |
+| 21.7–40.9 s | Encorvado; el gran reloj gira cada vez más rápido | Tictac acelerado (27.7–39.7 s) |
+| 40.9–47.2 s | Primer plano, cabeza hundida | Lluvia; pausa tras «esperarte» |
+| 47.2–58 s | La lluvia amaina, el pecho se enciende; se levanta (53.1 s) | Música en crecida desde 47.4 s |
+| 58–67.1 s | Sus manos abiertas con venas doradas | Latido (58.1–66.0 s) |
+| 67.1–78.8 s | Recoge y enciende la linterna (70.3 s); alba; camina de perfil, dolly-out | Click-whoosh; pasos; fade-out 77.5–78.8 s |
+
+Mezcla: MP4 −13.2 LUFS integrados, pico real −0.9 dBFS; voz −14.5 LUFS. La voz queda entre 8.2 y 9.4 dB sobre la música en cada frase. Música bajo la voz −29.1..−25.4 dB; pausas clave −20.1..−19.8 dB; último segundo −15.4 dB. Picos de los SFX clave: golpe sub 5.44 s, apoyo al levantarse 53.46 s y linterna 70.30 s. Audio codificado con `-aac_coder fast`.
+
+```bash
+cd s4_e08
+npm install
+python3 audio.py                      # voz -14.5 LUFS, ducking, SFX y subtítulos (falla si algo no cumple)
+node render.cjs --stills 3,9.5,14,19,30,44,50,55,62,69,71.5,77
+node render.cjs                       # -> output/s4_e08_nadie_viene_a_salvarte_es.mp4
+python3 qc.py                         # ffprobe + mezcla + SFX clave + output/preview_s4_e08_es.jpg
+```
+
+## 44. Temporada 4 · E09: EL PRECIO DEL SILENCIO — formato narrado cinematográfico (español, 100 % original) (`s4_e09/`)
+
+Video vertical de exactamente 79.6 s (`output/s4_e09_precio_del_silencio_es.mp4`). Noveno episodio de la temporada 4: guion narrado (`voces_t4/s4_e09_voz.mp3`, 78.63 s) sobre el instrumental 29 (tramo 0.0–79.6 s), subtítulos editoriales sincronizados palabra a palabra y el estilo de siempre (stickman 2D de tinta kintsugi a 12 fps sobre escenas 3D a 30 fps, Noir Ámbar con contraste azul frío).
+
+El hilo conductor es **el medidor `FUEGO`**, un HUD en la zona segura superior: barra con degradado de llama que parpadea en rojo cuando está casi vacía. Va de la mano de la llama de su pecho, que crece o se apaga con él.
+
+Tres decorados 3D en capas:
+- **El salón azul-gris:** papel pintado, ventanas de noche con cortinas, cuadros, aparador, planta, alfombra, lámpara colgante fría, la mesa con platos, copas y vela, y cuatro sillas con las siluetas.
+- **El dormitorio-escritorio nocturno:** escritorio con flexo apagado, corcho de bocetos, estantería, ventana con luz de luna, cama deshecha y calendario `MES 1`.
+- **El taller de ladrillo:** dos grandes hojas correderas de madera, banco de trabajo con tablero de herramientas, estanterías, tablones, caballetes, bloques de piedra, bombillas colgantes, el calendario de pared y el pedestal de la obra.
+
+Siete planos:
+1. **La mesa (0–23.65 s).** Sentado en su taburete en la cabecera (`pull`), cuenta su plan con entusiasmo a cuatro siluetas azules. Con cada frase (10.5, 13.8, 17.4 y 20.9 s):
+   - un chorro de chispas doradas sale de su pecho hacia la mesa;
+   - se vuelve estrellas azules que mueren en un segundo, mientras las siluetas aplauden un instante;
+   - el medidor cae `100% → 80% → 62% → 45% → 15%`.
+2. **El escritorio (23.65–33.2 s).** Frente a la hoja en blanco, a la luz de la luna. Con «hambre» y el combustible vaciándose (28.1 s) el medidor cae a `5%` y parpadea, y él apoya la cabeza sobre la mesa.
+3. **Las máscaras (33.2–44.35 s).** Dos de la mesa le sonríen con máscaras amables. Cuando se da la vuelta (41.3 s), sus grandes sombras en la pared se ríen en azul frío.
+4. **Se levanta (44.35–46.7 s).** Deja el taburete.
+5. **El taller (46.7–58.45 s).** Cierra la hoja corredera en silencio (`CLACK`, 47.6 s), camina de perfil al banco y voltea el celular boca abajo (50.9 s). Después se lleva la mano al pecho y las motas doradas entran en él.
+6. **Seis meses (58.45–66.55 s).** Time-lapse en luz ámbar creciente:
+   - el calendario pasa `MES 1 → MES 6`, con cada hoja levantándose;
+   - él esculpe con martillo y cincel, entre chispas, una gran llama dorada facetada que crece pieza a pieza;
+   - el medidor vuelve a `100%`.
+7. **La obra (66.55–79.6 s).** A los 66.9 s abre las dos hojas de par en par y la luz ámbar se derrama hacia fuera. Los cuatro de la mesa quedan en silencio mirando la obra. Él se aparta, se gira y queda sereno de perfil junto a ella, con un dolly-out continuo.
+
+- **cero clipping (regla 9):**
+  - Sentados (taburete, sillas y escritorio), los planos se adelantan (`pull`) y los pies quedan en el suelo con IK de piernas.
+  - Las siluetas de la mesa quedan detrás del tablero por profundidad real, y las de fuera quedan tras el muro hasta que se abren las puertas.
+  - La cabeza descansa sobre la mesa; las manos van al asa de la hoja, al celular, a la obra y a los tiradores.
+  - Revisado con recortes a resolución completa: mesa (12 s), escritorio (31 s), puerta (47.3 s) y máscaras (42.5 s).
+- **regla 8:** las caminatas (con la hoja, hacia el banco y al apartarse) son de perfil.
+- **mezcla:** se valida en `audio.py` y sobre el MP4 en `qc.py`.
+  - SFX a −18.5..−21 dB: aplausos huecos con burbujas que se apagan rápido (11.1–22 s), combustible que se vacía (28.1 s), cierre seco de la puerta (47.6 s), hojas del calendario (58.6–66 s) y resonancia cálida majestuosa al revelar la obra (66.9 s).
+  - Pasos suaves a −28 dB.
+  - La música sube en las pausas clave y crece desde «Guarda toda esa energía» (58.8 s). Termina con un fade-out de 78.2 a 79.6 s.
+
+| Tiempo | Imagen | Audio |
+|---|---|---|
+| 0–23.65 s | Mesa azul: cuenta el plan; chispas → estrellas azules; `FUEGO 100% → 15%` | Aplausos huecos (11.1–22 s) |
+| 23.65–33.2 s | Escritorio nocturno, hoja en blanco; `FUEGO 5%`; cabeza sobre la mesa | Combustible vaciándose (28.1 s) |
+| 33.2–46.7 s | Máscaras amables; las sombras se ríen al darse la vuelta; se levanta | Pausa tras «abandonas» |
+| 46.7–58.45 s | Cierra la puerta del taller, celular boca abajo, guarda la luz | `CLACK` (47.6 s) |
+| 58.45–66.55 s | Time-lapse `MES 1 → MES 6`, esculpe la obra dorada; `FUEGO 100%` | Hojas del calendario |
+| 66.55–79.6 s | Abre las puertas: los de la mesa miran en silencio; sereno de perfil, dolly-out | Resonancia (66.9 s); fade-out 78.2–79.6 s |
+
+Mezcla: MP4 −14.2 LUFS integrados, pico real −1.6 dBFS; voz −14.5 LUFS. La voz queda entre 8.1 y 9.8 dB sobre la música en cada frase. Música bajo la voz −26.6..−24.7 dB; pausas clave −21.8..−19.4 dB; último segundo −18.5 dB. Picos de los SFX clave: combustible 28.52 s, puerta 47.60 s y resonancia de la obra 67.35 s. Audio codificado con `-aac_coder fast`.
+
+```bash
+cd s4_e09
+npm install
+python3 audio.py                      # voz -14.5 LUFS, ducking, SFX y subtítulos (falla si algo no cumple)
+node render.cjs --stills 4,12,18,26,31,38,42.5,47.3,55,61,64.5,77
+node render.cjs                       # -> output/s4_e09_precio_del_silencio_es.mp4
+python3 qc.py                         # ffprobe + mezcla + SFX clave + output/preview_s4_e09_es.jpg
+```
+
+## 45. Temporada 4 · E10 (GRAN FINAL): EL DÍA QUE DECIDISTE NO RENDIRTE — formato narrado cinematográfico (español, 100 % original) (`s4_e10/`)
+
+Video vertical de exactamente 81.3 s (`output/s4_e10_dia_no_rendirte_es.mp4`). Episodio final de la temporada 4: guion narrado (`voces_t4/s4_e10_voz.mp3`, 80.25 s) sobre el instrumental 27 (tramo 0.0–81.3 s), subtítulos editoriales sincronizados palabra a palabra y el estilo de siempre (stickman 2D de tinta kintsugi a 12 fps sobre escenas 3D a 30 fps, Noir Ámbar con contraste azul frío).
+
+El hilo conductor son **las grietas**: doradas y tenues al principio (el que mira atrás ya es Kintsugi), oscuras en los recuerdos y bajo la lluvia, y llenándose de **oro líquido** en el clímax (40.1–47.9 s).
+
+Cuatro decorados 3D en capas:
+- **El puente monumental sobre el mar de nubes:**
+  - tablero de losas con camino central;
+  - tímpanos con arcos rebajados y dovelas, y pilas con tajamar que se hunden en las nubes;
+  - pretil trasero con paneles y farolas cada 4 m, y bordillo bajo delante (nunca tapa los pies);
+  - dos torres-puerta con ventanas encendidas y estandarte, y estatuas guardianas con lanza;
+  - mar de nubes en capas a distintas alturas, cordilleras lejanas y cielo por escena (crepúsculo, tormenta, oro, amanecer).
+- **El escritorio nocturno bajo la lluvia:** flexo apagado, corcho de bocetos, estantería, regueros de lluvia que corren por el cristal y la ciudad detrás.
+- **El pasillo de las tres puertas:**
+  - tres huecos reales con habitaciones cálidas detrás (301, 303, 305) y luz que se derrama en el suelo;
+  - fluorescentes fríos, tuberías, extintor, banco de espera, cartel `SALIDA` y ventana con lluvia.
+- **El dormitorio de noche:** la cama con almohadas, mesita con despertador `03:14`, ventanal con la luna y la ciudad, estantería, armario, escritorio, planta y alfombra.
+
+Ocho planos:
+1. **El puente al crepúsculo (0–11.75 s).** Camina despacio de perfil; se detiene y mira atrás por encima del hombro, sereno («noche», 8.1–10.7 s), y vuelve a mirar al frente.
+2. **Recuerdo 1, el escritorio (11.75–16.2 s).** Sentado (`pull`) en luz azul fría, agotado. Con «pecho apretado» apoya la cabeza sobre la mesa.
+3. **Recuerdo 2, las puertas (16.2–19.95 s).** Las tres puertas se cierran una tras otra (16.92, 17.72 y 18.5 s). Su luz cálida se apaga, la cámara tiembla un poco y él se encoge con cada golpe.
+4. **Recuerdo 3, la cama (19.95–25.95 s).** Acostado boca arriba sobre la manta, mirando el techo bajo la luna.
+5. **La tormenta en el puente (25.95–37.72 s).**
+   - Pasos pesados de perfil bajo la lluvia.
+   - Cae de rodillas sobre la piedra (31.6 s), con un golpe y un temblor de cámara.
+   - Las grietas oscuras le cruzan el cuerpo con «te rompiste por dentro».
+   - Con «volviste a intentarlo» apoya la mano en la piedra y se levanta (35.9–37.2 s).
+6. **El clímax Kintsugi (37.72–51.17 s).**
+   - Primer plano. A los 40.1 s entra un destello dorado y cada grieta se llena de oro líquido brillante.
+   - Las motas de oro suben y la lluvia se seca (42.3–45.1 s).
+   - El cielo pasa de tormenta azul a oro y el grading de frío a ámbar.
+   - Se mira el brazo dorado y luego se yergue con orgullo tranquilo («fuerte», «sereno»).
+7. **El corredor de fuego (51.17–61.32 s).**
+   - Camina de perfil, con paso majestuoso, bajo cuatro arcos de brasas, entre braseros y ascuas en el suelo.
+   - Lo ven en 3/4 por delante, nunca por detrás.
+   - Las ascuas doradas suben; la luz del fuego titila y lo ilumina más.
+   - Cruza el arco central a los 55.9 s, con el sonido de fuego y viento.
+8. **El mirador del amanecer (61.32–81.3 s).**
+   - Llega a la terraza redonda del extremo del puente: rosa de los vientos dorada en el suelo, balaustrada solo por detrás.
+   - Delante, un amanecer cósmico ámbar gigantesco: sol enorme con rayos, mar de nubes doradas, cordilleras y polvo de oro.
+   - Respira hondo (61.84 s) y mira el camino recorrido («Mira todo lo que ya sobreviviste»). Después gira de perfil hacia el horizonte, completamente dorado.
+   - Dolly-out majestuoso y continuo hasta el final.
+   - Cierre editorial `EL MEJOR CAPÍTULO / EMPIEZA HOY.` en la zona segura superior, desde «bajarte».
+
+- **cero clipping (regla 9):**
+  - Sentado en el taburete con `pull`, los pies en el suelo con IK y las manos sobre el tablero.
+  - Acostado: el plano 2D gira −90° sobre la cadera y apoya en el colchón, con la cabeza en la almohada.
+  - La rodilla y el pie se apoyan en la piedra con la altura calculada por la pose (`supportDepth`); la mano va a la piedra con IK.
+  - Revisado con recortes a resolución completa en el escritorio (15.5 s), la cama (23 s), la rodilla (32.5 s), la mano en la piedra (35.7 s), al levantarse (36.6 s), en el corredor (53 y 57 s) y en el mirador (62.5 s).
+- **reglas 3, 4 y 8:**
+  - Rim-light azul hielo en los recuerdos nocturnos y la tormenta; rim dorado frente al sol.
+  - Las farolas, los arcos y el pretil respetan la profundidad real.
+  - Todas las caminatas son de perfil o en 3/4 por delante.
+- **mezcla:** se valida en `audio.py` y sobre el MP4 en `qc.py`.
+  - SFX a −19..−21.5 dB:
+    - brisa de altura (0–11.6 s);
+    - lluvia fina en el escritorio (11.75–16.35 s);
+    - tres puertas que se cierran (16.92 / 17.72 / 18.5 s);
+    - lluvia sobre el puente (26.05–44.45 s);
+    - rodilla contra la piedra (31.6 s);
+    - latido calmo con resonancia dorada del Kintsugi (40.1–49.3 s);
+    - fuego y viento en el arco (55.3–58.5 s);
+    - respiración profunda con brisa luminosa y polvo de oro en la cumbre (61.3–81.3 s).
+  - Pasos suaves a −28 dB.
+  - Piano íntimo bajo la voz; sube en las pausas clave (tras «todo», «esfuerzo», «igual», «traicionarte» y «bajarte») y crece en un crescendo largo desde «Pero escúchame bien» (38.1 s). Fade-out de 79.5 a 81.3 s.
+
+| Tiempo | Imagen | Audio |
+|---|---|---|
+| 0–11.75 s | Puente sobre las nubes al crepúsculo; camina de perfil y mira atrás | Brisa de altura |
+| 11.75–25.95 s | Recuerdos azules: escritorio bajo la lluvia, tres puertas que se cierran, cama mirando el techo | Lluvia fina; tres puertas (16.9–18.5 s) |
+| 25.95–37.72 s | Tormenta en el puente: cae de rodillas, grietas oscuras, se levanta | Lluvia; rodilla (31.6 s) |
+| 37.72–51.17 s | Primer plano: las grietas se llenan de oro líquido; la lluvia se seca | Latido y resonancia dorada; empieza el crescendo |
+| 51.17–61.32 s | Corredor de arcos de brasas, de perfil | Fuego y viento en el arco (55.9 s) |
+| 61.32–81.3 s | Mirador del amanecer cósmico: respira, mira atrás, perfil al horizonte; dolly-out; `EL MEJOR CAPÍTULO EMPIEZA HOY.` | Respiración y brisa luminosa; fade-out 79.5–81.3 s |
+
+Mezcla: MP4 −12.8 LUFS integrados, pico real −1.6 dBFS; voz −14.5 LUFS. La voz queda entre 8.2 y 11.2 dB sobre la música en cada frase. Música bajo la voz −27.5..−25.0 dB; pausas clave −19.9..−19.0 dB; último segundo −18.1 dB. Picos de los SFX clave: primera puerta 16.98 s, rodilla 31.63 s y arco de brasas 56.47 s.
+
+```bash
+cd s4_e10
+npm install
+python3 audio.py                      # voz -14.5 LUFS, ducking, SFX y subtítulos (falla si algo no cumple)
+node render.cjs --stills 4,9.5,14,18,23,32.5,36.5,44,56,62.5,68,79
+node render.cjs                       # -> output/s4_e10_dia_no_rendirte_es.mp4
+python3 qc.py                         # ffprobe + mezcla + SFX clave + output/preview_s4_e10_es.jpg
+```
+
+## 46. Temporada 5 · E01: ¡DEJA DE PEDIR PERMISO! — estreno T5 PUNK, formato narrado de alto voltaje (español, 100 % original) (`s5_e01/`)
+
+- **Archivos:**
+  - Vídeo: `output/s5_e01_deja_de_pedir_permiso_es.mp4` (49.5 s, 1080x1920, 30 fps; stickman a 12 fps).
+  - Hoja de contacto (6x2): `output/preview_s5_e01_es.jpg`.
+- **Voz:** `voces_t5/s5_e01_voz.mp3` (48.26 s) a −14 LUFS, compresión 3:1, pico real ≤ −0.8 dBFS.
+- **Música:** «The Rebel Path» (cello), desde 155.42 s para que el regreso del tema caiga en el drop de 31.1 s.
+  - Bajo la voz −23.4..−26.2 dB; la voz queda siempre 7.5–8.7 dB por encima.
+  - Pausas y clímax −15.8..−17.3 dB.
+  - Silencio seco a −40 dB entre 30.40 y 31.05 s (recoge el martillo).
+  - Último segundo −12.1 dB.
+- **Paleta punk:** carbón `#0A0A0C`, crema `#F4EFEA`, rojo `#EC1D16`, amarillo `#FFD600`, ámbar `#FF9E00`, cobalto `#2E6BFF`.
+- **Tipografía póster (estilo @liesyoutell2):**
+  - Inter Display Black en bloques de 2–4 palabras que golpean (escala 1.4 → 1 en 0.1 s), claves en rojo o amarillo, sin contorno negro sucio.
+  - Serif itálica (Liberation Serif) entre comillas para las excusas; en la cápsula van en tarjetas crema con icono (aplausos, nube con flecha, sello verde APROBADO) que se acumulan.
+  - Insignias `[ PERMISO ]`, `[ SIN EXCUSA ]` y `[ ADORNO EDUCADO ]` (tachada), inclinadas ±2° con microvibración.
+  - La zona del texto cambia en cada plano y se elige sola para no tapar nunca una cabeza (regla 12), siempre dentro de la zona segura.
+- **Decorados 3D:**
+  - Taller industrial con neón cobalto, vigas en I, focos amarillos colgantes, banco de trabajo, bidones y palés.
+  - La cápsula-molde de cemento y vidrio grueso, con grietas que se acumulan con cada golpe.
+  - Calendario «TU VIDA» que arde.
+  - Puerta de acero gigante con bisagras que salen volando.
+  - Pasillo de jaulas con pasarela elevada: los grises miran desde arriba con ojos almendrados rojos y amarillos.
+  - Ciudad nocturna de neón: asfalto mojado, charcos, farolas y cables.
+- **Física y contactos (regla 9):**
+  - El puño toca el vidrio en cada golpe.
+  - La cara del martillo toca el vidrio exactamente en cada martillazo, con el swing dentro de la cápsula.
+  - 46 fragmentos de vidrio y cemento en carriles que no se cruzan ni caen en la línea por la que camina.
+  - La planta del pie se clava en la puerta en el instante de la patada; la puerta cae sobre su canto y queda plana, y él camina por encima.
+
+| Tiempo | Imagen | Audio |
+|---|---|---|
+| 0–8.3 s | Plano detalle del puño contra el vidrio de la cápsula; plano medio entre barrotes; 3/4 a través del vidrio; tarjetas de excusas | Puñetazos en el vidrio |
+| 8.3–10.0 s | Póster rojo ¡DESPIERTA!, grito y onda expansiva | Whoosh de póster |
+| 10.0–19.47 s | Pasillo de jaulas: camina encorvado de perfil con el cartel `[ PERMISO ]`; contrapicado de los que miran; primer plano | Pasos |
+| 19.47–23.8 s | Póster crema: reloj rojo que corre hacia atrás, reverencia | Reloj al revés |
+| 23.8–27.4 s | Plano detalle: los ojos se encienden en amarillo | — |
+| 27.4–30.4 s | Reloj de paletas 20 → 30 → 45 → 60 sobre el calendario que arde; ¡NADA! | Calendario ardiendo |
+| 30.4–31.1 s | Silencio seco: recoge el martillo, chispas ámbar | Silencio (−40 dB) |
+| 31.1–36.86 s | Drop: grietas de oro, martillazos; plano detalle del impacto | Subbajo y golpes |
+| 36.86–38.75 s | ¡RÓMPELO!: estalla el molde, destello crema de 3 fotogramas, sale | Martillazo de cemento y vidrio |
+| 38.75–42.95 s | ¡TÍRALA ABAJO!: patada frontal de perfil, cae la puerta, explosión de luz; camina por encima | Puerta derribada |
+| 42.95–45.1 s | Póster amarillo/negro con ondas de sonido y el sello tachado | Ondas de ruido |
+| 45.1–49.5 s | Travelling lateral por la ciudad de neón; clava el martillo; `SIN PERMISO` / `TOMA LO TUYO HOY` | Golpe final (48.3 s) |
+
+Mezcla: MP4 −13.0 LUFS integrados, pico real −0.8 dBFS; voz −14.0 LUFS. La voz queda entre 8.0 y 8.3 dB sobre la música en cada frase. Picos de los SFX clave: martillazo 36.91 s, patada 39.48 s y golpe final 48.33 s.
+
+```bash
+cd s5_e01
+npm install
+python3 audio.py                      # voz -14 LUFS, música punk con silencio seco, SFX y subtítulos (falla si algo no cumple)
+node render.cjs --stills 1.3,6.5,9,14,21.5,25.5,28.8,32.3,36.95,39.5,44,48.8
+node render.cjs                       # -> output/s5_e01_deja_de_pedir_permiso_es.mp4
+python3 qc.py                         # ffprobe + mezcla + SFX clave + output/preview_s5_e01_es.jpg
+```
+
+## 47. Temporada 5 · E02: ¡SUELTA ESA PANTALLA! — T5 PUNK, formato narrado de alto voltaje (español, 100 % original) (`s5_e02/`)
+
+- **Archivos:**
+  - Vídeo: `output/s5_e02_suelta_esa_pantalla_es.mp4` (47.4 s, 1080x1920, 30 fps; stickman a 12 fps).
+  - Hoja de contacto (6x2): `output/preview_s5_e02_es.jpg`.
+- **Voz:** `voces_t5/s5_e02_voz.mp3` (46.19 s) a −14 LUFS, pico real ≤ −0.8 dBFS.
+- **Música:** «32 - Opr» [T5 Punk], desde 106.52 s para que el drop caiga en 31.38 s.
+  - Bajo la voz −23..−25 dB; la voz queda siempre 7.9–8.3 dB por encima.
+  - Pausas −17 dB.
+  - Silencio seco a −40 dB entre 30.82 y 31.34 s (el puño se cierra sobre el cable).
+  - Último segundo −12 dB.
+- **Paleta:** negro `#07080D`, cian `#00E5FF`, magenta `#FF006E`, crema `#F4EFEA`, fuego `#FF5E00`, oro `#FFC300`.
+- **Tipografía póster (estilo @liesyoutell2):**
+  - Bloques de 2–4 palabras en mayúsculas ultra negras; claves en magenta, cian o naranja.
+  - Serif itálica entre comillas para la excusa «no tienes tiempo».
+  - Insignias `[ 03:00 HRS SCROLL ]`, `[ ❚❚ EN PAUSA ]` (parpadea sobre la cabeza), `[ 6" ]`, `[ 15 SEGUNDOS ]` y `[ EXCUSAS ]`.
+  - El texto nunca tapa una cabeza y siempre queda dentro de la zona segura.
+- **Decorados:**
+  - Cuarto oscuro con rejilla de neón cian, sofá, 7 pantallas flotantes con feed animado y tres pantallas gigantes (entrenan / construyen / VIVEN).
+  - Cables brillantes que lo atan al sofá.
+  - Teléfono monumental de 6" que estalla en 40 fragmentos de vidrio cian con chispas naranjas.
+  - Marco de pantalla gigante que él cruza de un salto, de perfil, hacia un amanecer naranja con camino, árboles y rocas.
+  - Escenario con LED, truss, telones, 7 focos naranja/magenta/cian y público en silueta.
+- **Pósters 2D:**
+  - Ojo con el feed reflejado en la pupila.
+  - Correa digital desde un teléfono gigante (magenta).
+  - Balanza: el trofeo SUEÑOS sale volando y la tarjeta `00:15` la desploma (crema).
+  - Máquina de excusas que imprime «No tengo tiempo.» y el ticket que arde (negro).
+  - Puño con venas kintsugi.
+  - SUDOR REAL / GOLPES REALES / RESULTADOS REALES (crema, magenta, naranja).
+- **Cámara:** caminatas de perfil o 3/4, con la cámara de lado, nunca por detrás; temblor en cada golpe; dos planos detalle (ojo y puño).
+
+| Tiempo | Imagen | Audio |
+|---|---|---|
+| 0–2.6 s | Plano detalle del ojo con el feed en la pupila, zoom-out | Zumbido de pantallas |
+| 2.6–13.62 s | Cuarto oscuro: hundido en el sofá entre pantallas; las tres pantallas gigantes; `[ ❚❚ EN PAUSA ]` | Zumbido, notificaciones |
+| 13.62–15.5 s | Póster magenta: correa desde el teléfono, ¡TE ESTÁN DOMESTICANDO! | Whoosh, zap |
+| 15.5–20.3 s | Teléfono monumental de 6" brillando en cian | Zumbido |
+| 20.3–23.3 s | Póster crema: la balanza, SUEÑOS → `[00:15]` | Caída de la balanza |
+| 23.3–26.5 s | La máquina imprime «No tengo tiempo.» con sello `[ EXCUSAS ]` | Impresora |
+| 26.5–30.78 s | Negro: el ticket arde; ¡SÍ TIENES TIEMPO! | Fuego |
+| 30.78–31.38 s | Silencio: el puño se cierra sobre el cable, venas naranjas | Silencio (−40 dB) |
+| 31.38–35.75 s | Drop: estrella el teléfono (vidrio cian, chispas, temblor); corre y salta a través de la pantalla | Vidrio, marco roto |
+| 35.75–38.2 s | Amanecer naranja: aterriza y camina de perfil | Pasos |
+| 38.2–42.35 s | SUDOR REAL / GOLPES REALES / RESULTADOS REALES | Golpes |
+| 42.35–47.4 s | Escenario con focos; brazos abiertos con aura kintsugi; `DEJA DE MIRAR` / `SÉ EL ESPECTÁCULO` | Golpe final (46.2 s) |
+
+Mezcla: MP4 −12.5 LUFS integrados, pico real −0.8 dBFS; voz −14.0 LUFS. La voz queda 8.0 dB sobre la música en cada frase (música −23.2..−25.7 dB bajo la voz). Picos de los SFX clave: chispazo del puño 30.89 s (pegado al estallido del teléfono de 31.4 s), salto a través de la pantalla 35.65 s y golpe final 46.21 s.
+
+```bash
+cd s5_e02
+npm install
+python3 audio.py                      # voz -14 LUFS, música con silencio seco, SFX y subtítulos (falla si algo no cumple)
+node render.cjs --stills 1,7,11,14.5,17.5,22.6,25.5,28,31,31.6,35.4,37,38.8,40,41.5,46.8
+node render.cjs                       # -> output/s5_e02_suelta_esa_pantalla_es.mp4
+python3 qc.py                         # ffprobe + mezcla + SFX clave + output/preview_s5_e02_es.jpg
+```
+
+## 48. Temporada 5 · E03: ¡QUE TE DUELA, PERO NO TE RINDAS! — T5 PUNK, formato narrado de alto voltaje (español, 100 % original) (`s5_e03/`)
+
+- **Archivos:**
+  - Vídeo: `output/s5_e03_que_te_duela_es.mp4` (46.2 s, 1080x1920, 30 fps; stickman a 12 fps).
+  - Hoja de contacto (6x2): `output/preview_s5_e03_es.jpg`.
+- **Voz:** `voces_t5/s5_e03_voz.mp3` (44.92 s) a −14 LUFS, con las respiraciones agitadas intactas y pico real ≤ −0.8 dBFS.
+- **Música:** «33 - Turbo Killer» [T5 Punk], desde 19.60 s.
+  - El intro contenido crece bajo la tormenta.
+  - La entrada salvaje del tema (39.23 s del archivo) cae exacta en el drop de 19.63 s.
+  - Bajo la voz −23.8..−29.3 dB; la voz queda siempre 8.2–9.1 dB por encima.
+  - Pausas −15.6..−17 dB.
+  - Silencio seco a −40 dB entre 19.00 y 19.58 s (plano detalle de los ojos ardiendo).
+  - Último segundo −12 dB.
+- **Paleta:** obsidiana `#09090B`, rojo sangre `#E51C23`, naranja forja `#FF6B00`, crema `#F6F1EA`, oro `#FFC300`, azul tormenta `#2855FF`.
+- **Tipografía póster (estilo @liesyoutell2):**
+  - Bloques de 1–4 palabras en mayúsculas ultra negras que golpean con micro-temblor; claves en rojo, azul o naranja.
+  - Sello crema en serif itálica con «una excusa bonita».
+  - Medidor `[ RESISTENCIA: 1% ]` rojo parpadeando que sube en la forja y estalla en `[ OVERDRIVE ]` dorado con el grito.
+  - Insignia `[ SIN NEGOCIAR ]`.
+  - El texto nunca tapa una cabeza y siempre queda dentro de la zona segura.
+- **Decorados 3D:**
+  - Pista industrial bajo tormenta azul: asfalto mojado con carriles y charcos, contenedores, valla de malla, farolas de sodio, bidones, tuberías y torre de focos.
+  - Lluvia inclinada, salpicaduras y relámpagos.
+  - Muro de acero de 91 placas remachadas con franja de peligro.
+  - Cama gigante con la almohada boxeadora (guantes rojos, guiño a la referencia).
+  - Forja con horno incandescente, yunque, cadenas, pilares con antorchas y suelo con canales de metal fundido.
+  - Burbujas `[ PARA YA ]` `[ RÍNDETE ]` `[ NO PUEDES ]`… orbitando al héroe.
+- **Pósters 2D:**
+  - Flash crema ¡BIEN!.
+  - Planos detalle de piernas con rayos, sien palpitando y manos en el asfalto.
+  - Rojo ¡PERFECTO! con ondas.
+  - Ojos ardiendo en naranja.
+  - Diagonal naranja/negro con yunque y chispas.
+  - Tarjeta FÁCIL = CUALQUIERA tachada en rojo y tarjeta negra CÓMODO = 0 VALOR partida en dos.
+  - Crema/rojo ¡LEVÁNTATE!.
+- **Física y cámara (reglas 7–9):**
+  - Los que se rinden caminan de perfil con pisadas reales.
+  - La carrera es de perfil con cámara lateral, y el puño toca el muro exactamente en el impacto (40.75 s).
+  - Las placas del centro salen volando hacia el cielo de fuego (contraplano desde el otro lado, de frente 3/4) y caen en el suelo como escombros.
+  - La cámara nunca queda detrás del muro; temblor en cada golpe.
+
+| Tiempo | Imagen | Audio |
+|---|---|---|
+| 0–1.94 s | Tormenta: una rodilla en el asfalto mojado, jadeando; `[ RESISTENCIA: 1% ]` | Lluvia, trueno |
+| 1.94–3.02 s | Flash crema ¡BIEN!, mirada feroz | Whoosh + golpe |
+| 3.02–7.7 s | Planos detalle: piernas con rayos, sien palpitando, manos en el asfalto | Latidos |
+| 7.7–9.62 s | Levanta la mirada; póster rojo ¡PERFECTO! con temblor brutal | Golpe |
+| 9.62–19.0 s | Los demás dan media vuelta y caminan de perfil hacia la cama gigante; sello «una excusa bonita»; él se queda solo frente al muro | Lluvia, truenos, sello |
+| 19.0–19.6 s | Silencio: sus ojos se encienden en naranja forja | Silencio (−40 dB) |
+| 19.6–20.87 s | Drop: ¡QUE DUELA!, yunque y chispas | Yunque |
+| 20.87–24.08 s | La forja: meteoros incandescentes lo golpean, las grietas kintsugi se encienden | Impactos |
+| 24.08–29.28 s | FÁCIL = CUALQUIERA (tachado) → CÓMODO = 0 VALOR (partida) | Tachón, tarjeta rota |
+| 29.28–37.49 s | Las burbujas de rendición lo rodean; se inclina y GRITA: onda dorada que las revienta; `[ OVERDRIVE ]` | Susurros, onda expansiva |
+| 37.49–39.75 s | ¡LEVÁNTATE! (crema/rojo); se sacude polvo de oro | Remate, polvo |
+| 39.75–41.73 s | Carrera de perfil, puñetazo: el muro se agrieta en rojo y revienta hacia el cielo de fuego | Muro de acero reventado |
+| 41.73–46.2 s | De pie entre los escombros con aura dorada; `QUE DUELA TODO` / `MENOS RENDIRTE` | Golpe final (44.75 s) |
+
+Mezcla: MP4 −11.7 LUFS integrados, pico real −0.8 dBFS; voz −14.0 LUFS. La voz queda 8.1–9.0 dB sobre la música en cada frase. Picos de los SFX clave: yunque del drop 19.63 s, muro reventado 40.82 s y golpe final 44.77 s.
+
+```bash
+cd s5_e03
+npm install
+python3 audio.py                      # voz -14 LUFS, música con silencio seco, SFX y subtítulos (falla si algo no cumple)
+node render.cjs --stills 1,2.5,9.2,11,17,19.3,20.2,22.3,28.6,36.3,41.3,45.5
+node render.cjs                       # -> output/s5_e03_que_te_duela_es.mp4
+python3 qc.py                         # ffprobe + mezcla + SFX clave + output/preview_s5_e03_es.jpg
+```
+
+## 49. Temporada 5 · E04: ¡EL TIEMPO TE ESTÁ PASANDO POR ENCIMA! — T5 PUNK, formato narrado de alto voltaje (español, 100 % original) (`s5_e04/`)
+
+- **Archivos:**
+  - Vídeo: `output/s5_e04_tiempo_te_pasa_encima_es.mp4` (39.3 s, 1080x1920, 30 fps; stickman a 12 fps).
+  - Hoja de contacto (6x2): `output/preview_s5_e04_es.jpg`.
+- **Voz:** `voces_t5/s5_e04_voz.mp3` (38.06 s) a −14 LUFS, pico real ≤ −0.8 dBFS.
+- **Música:** «34 - Future Club» [T5 Punk], desde 5.77 s.
+  - El hueco propio del tema coincide con el silencio, y su entrada cae exacta en el drop de 23.68 s.
+  - La voz queda siempre 8.2–9.7 dB por encima.
+  - Pausas −15.7..−17.2 dB.
+  - Silencio seco a −40 dB entre 22.90 y 23.62 s (la cara en silencio).
+  - Último segundo −12 dB.
+- **Paleta:** carbón `#090A0E`, amarillo `#FFE600`, rojo alarma `#FF1E27`, cobalto `#1E5BFF`, crema `#F4EFEA`.
+- **Tipografía póster:**
+  - Las 4 excusas en serif itálica sobre tarjetas de calendario crema.
+  - Desde 5.2 s, mayúsculas ultra negras con claves en rojo, amarillo o cobalto.
+  - Sello rojo gigante `[ ¡MENTIRA! ]` que rompe la crema.
+  - Contador `[ 2024 ]` → `[ 2027 ]` e insignia `[ HOY ]`.
+  - El texto nunca tapa una cabeza y siempre queda dentro de la zona segura.
+- **Decorados 3D (interior de un reloj de arena monumental):**
+  - Cristal cobalto de 16 facetas con costillas y aros de acero amarillo.
+  - Suelo y dunas de arena gris; chorro de arena infinito desde el cuello del reloj.
+  - Engranajes gigantes cobalto y amarillo girando.
+  - Avalancha de 14 hojas de calendario (LUNES, MAÑANA, 2024, 2025, 2026) que caen revoloteando y lo entierran hasta las rodillas.
+  - Faceta frontal hecha de 144 esquirlas triangulares, con grietas en telaraña amarilla y blanca.
+  - Afuera, plataforma de 48 baldosas luminosas multicolor que se encienden en ola, columnas de color y horizonte rojo, amarillo y cobalto.
+- **Pósters 2D:**
+  - Crema con tarjetas que caen y un reloj rojo desbocado.
+  - Amarillo/negro con despertador rojo gigante sonando.
+  - Plano detalle: un grano de arena se evapora entre sus dedos.
+  - Plano detalle en silencio de su cara decidida con venas kintsugi amarillas.
+  - Rojo ¡EMPIEZA MAL! con un puñetazo torpe contra el cristal.
+  - Tarjeta partida: `PLAN PERFECTO = 0` (gris, se agrieta) contra `PASO FEO HOY = x1000` (amarillo/cobalto).
+- **Física y cámara (reglas 7–9):**
+  - Carrera de perfil sobre una cinta de arena: los pies apoyados se deslizan con el suelo a la velocidad de la zancada, y la cámara es lateral.
+  - La cámara se queda siempre dentro del reloj y nunca detrás del cristal.
+  - El salto atraviesa el cristal de perfil (contraplano 3/4 desde fuera); las esquirlas y las chispas salen hacia la cámara con temblor y caen sobre la plataforma.
+
+| Tiempo | Imagen | Audio |
+|---|---|---|
+| 0–5.15 s | Tarjetas de calendario con cada excusa; él las aparta con el dedo; reloj rojo girando | Tic-tac rápido, tarjetas |
+| 5.15–5.95 s | Sello rojo ¡MENTIRA! con temblor; la crema se agrieta | Sello |
+| 5.95–13.56 s | Dentro del reloj de arena: avalancha de hojas, la arena lo entierra hasta las rodillas; `[ 2024 ]` → `[ 2027 ]` | Avalancha de hojas |
+| 13.56–15.31 s | Póster amarillo/negro: ¡EL RELOJ NO ESPERA A NADIE! | Alarma |
+| 15.31–21.8 s | Corre de perfil contra la arena; los engranajes giran | Arena y engranajes |
+| 21.8–22.9 s | Plano detalle: el grano se evapora entre sus dedos | Grano evaporado |
+| 22.9–23.62 s | Silencio: su cara decidida, venas amarillas | Silencio (−40 dB) |
+| 23.62–26.5 s | Frente al cristal; ¡EMPIEZA MAL!: primer puñetazo y grieta pequeña | Puñetazo al cristal |
+| 26.5–29.18 s | ¡HAZLO TEMBLANDO!: puños temblorosos, el cristal se raja en telaraña | Grieta |
+| 29.18–34.05 s | PASO FEO HOY = x1000 contra PLAN PERFECTO = 0 | — |
+| 34.05–35.6 s | Salto de perfil a través del cristal: esquirlas y chispas hacia la cámara | Explosión de cristal |
+| 35.6–39.3 s | Aterriza en la plataforma luminosa; `[ HOY ]`; `ROMPE EL CRISTAL` / `HOY MISMO` | Golpe final (38.2 s) |
+
+**Mezcla (QC sobre el MP4):** voz −14.0 LUFS; música bajo la voz −24.0..−28.2 dB (la voz 8.3–9.1 dB por encima); mezcla −12.7 LUFS, pico real −2.2 dBFS (AAC «twoloop»: el codificador «fast» generaba picos de +0.9 dBFS).
+
+```bash
+cd s5_e04
+npm install
+python3 audio.py                      # voz -14 LUFS, música con silencio seco, SFX y subtítulos (falla si algo no cumple)
+node render.cjs --stills 2,5.4,7.5,12.6,14.2,17,22.3,23.2,25.7,28.6,32.2,38.7
+node render.cjs                       # -> output/s5_e04_tiempo_te_pasa_encima_es.mp4
+python3 qc.py                         # ffprobe + mezcla + SFX clave + output/preview_s5_e04_es.jpg
+```
 
 
 ## 50. Temporada 5 · E05: ¡HAZ QUE SE TRAGUEN CADA DUDA! — T5 PUNK, formato narrado de alto voltaje (español, 100 % original) (`s5_e05/`)
