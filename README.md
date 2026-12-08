@@ -1459,3 +1459,51 @@ node render.cjs --stills 3,11,19,26.8,28.8,39,44.3,48.5,58,64.8,75
 node render.cjs                       # -> output/s4_e05_historias_no_son_rectas_es.mp4
 python3 qc.py                         # ffprobe + mezcla + SFX clave + output/preview_s4_e05_es.jpg
 ```
+
+## 41. Temporada 4 · E06: EL CEMENTERIO DEL TALENTO — formato narrado cinematográfico (español, 100 % original) (`s4_e06/`)
+
+Video vertical de exactamente 81.2 s (`output/s4_e06_cementerio_del_talento_es.mp4`). Sexto episodio de la temporada 4: guion narrado (`voces_t4/s4_e06_voz.mp3`, 80.17 s) sobre el instrumental 26 (segmento 10.0–91.2 s), subtítulos editoriales sincronizados palabra a palabra y el estilo de siempre (stickman 2D de tinta kintsugi a 12 fps sobre escenas 3D a 30 fps, Noir Ámbar con contraste azul frío).
+
+Nueve decorados 3D en siete escenas:
+1. **Sala de los monolitos (0–11.4 s).** Tres monolitos de piedra con letras azules frías (`TALENTO`, `EGO`, `ORGULLO`) entre columnas, arcos, cadenas, braseros apagados y niebla. Cada palabra recibe un golpe seco, un tajo de luz la cruza y el monolito se apaga. En «obsesión» (9.82 s) le estalla en el pecho una chispa dorada.
+2. **Cementerio del talento (11.4–22.6 s).** Cementerio azul con niebla: filas de lápidas con estrellas apagadas y epitafios (`TALENTO DESPERDICIADO`), cruces, mausoleo, árboles secos, verja de hierro y faroles fríos. Camina de perfil dejando un rastro de gotas de oro.
+3. **El ego y el escritorio (22.6–29.8 s).** En un teatro vacío, el EGO azul espera aplausos sobre su podio bajo un foco, frente a cuatro siluetas sentadas en sillas reales que aplauden en «aplaudan». Corte seco: él trabaja solo en un escritorio bajo un haz ámbar, sentado en su taburete, con el lápiz en la mano, un corcho con notas, estanterías y una ventana.
+4. **El muro (29.8–40.25 s).** Un muro alto de bloques. El ORGULLO, de brazos cruzados, se queda abajo. En 31.1 s cae una piedra pesada de lo alto del muro. Un mentor con farol desenrolla una escalera de cuerda; él sube peldaño a peldaño (manos y pies en cada travesaño) y el mentor le da la mano para coronar.
+5. **La calle y el taller a las 03:00 (40.25–57.0 s).** Calle mojada de noche con el neón `MOTIVACIÓN`, el cartel `PLAN PERFECTO`, farolas, cables y charcos. Pasa de perfil ante la ventana azul de una fiesta llena de siluetas bailando (52.6 s). Luego, bajo el rótulo `03:00`, trabaja en el taller con la lluvia de fondo: martillo sobre el yunque cada 0.5 s con chispas sincronizadas, y la fragua que prende en «siguen» (55.8 s).
+6. **La cuesta DIFÍCIL (57.0–67.3 s).** Ladera extruida bajo la tormenta, con rocas, banderas al viento, acantilados lejanos y el cartel `DIFÍCIL`. Hay relámpagos en «dolería», «golpe», «mayoría» y «apaga». Las siluetas azules se paran y dan media vuelta; él enciende un fuego ámbar en el pecho («fuego», 63.32 s) y sigue subiendo.
+7. **La campana del PROMEDIO (67.3–81.2 s).** Una campana de Gauss monumental y luminosa con 46 siluetas grises en el centro (`PROMEDIO`), líneas sigma y una cuadrícula. Él sube a un pico dorado más alto, que se eleva con cada pulso de subgrave, frente a un amanecer ámbar gigante, con un dolly-out continuo hasta el final.
+
+- **subtítulos:** 51 bloques de 2 a 6 palabras (palabra clave en oro ámbar), cuadrados con el arranque real de la voz y dentro de los márgenes seguros (izq. ≥ 90, der. ≥ 150, arriba ≥ 190, abajo ≥ 300 px). Los encuadres de la sala, el teatro, el escritorio y el taller dejan los pies por encima de la banda de subtítulos.
+- **entornos ricos con capas (regla 7):** cada decorado tiene suelo, primer plano, plano medio, fondo, niebla y partículas propias, como se describe arriba.
+- **de perfil (regla 8):** las caminatas del cementerio, el muro, la calle, la cuesta y el pico se ven de lado o a 3/4; nunca camina de espaldas.
+- **cero clipping (regla 9):**
+  - Las pisadas caen sobre el perfil real de cada suelo (`walkPlan` con IK de piernas, incluidas la cuesta y el pico).
+  - Sentado, la cadera se apoya en el taburete y las sillas reales (`pull` hacia cámara en los planos sentados).
+  - Manos y pies van a cada peldaño de la escalera.
+  - Las manos van al lápiz, al martillo y al yunque.
+  - Revisado con recortes a resolución completa: público del teatro (23.2 s), escritorio (28 s), escalera (38.5 s) y taller (55.5 s).
+- **mezcla:** se valida en `audio.py` y sobre el MP4 en `qc.py`.
+  - SFX a −18.5..−21 dB: tres golpes secos en TALENTO, EGO y ORGULLO (1.15 / 3.05 / 4.93 s), viento frío del cementerio desde 12.94 s, aplausos huecos con eco (23.9 s), piedra pesada (31.1 s), lluvia intensa (52.6–57.2 s), fuego que prende (55.8 s) y pulso de subgrave (72–80 s).
+  - Pasos a −28 dB en cada caminata y golpes de yunque suaves en el taller.
+  - La música baja a −25..−27 dB bajo la voz, sube a −18.6..−22.1 dB en las pausas clave y crece desde 57.2 s hasta el cierre (−16.4 dB tras la voz). Termina con un fade-out de 79.8 a 81.2 s.
+
+| Tiempo | Imagen | Audio |
+|---|---|---|
+| 0–11.4 s | Monolitos TALENTO / EGO / ORGULLO que se apagan; chispa de oro en el pecho (9.82 s) | 3 golpes secos (1.15 / 3.05 / 4.93 s) |
+| 11.4–22.6 s | Cementerio azul de estrellas apagadas; camina de perfil dejando gotas de oro | Viento frío desde 12.94 s |
+| 22.6–29.8 s | EGO en su podio esperando aplausos; corte al escritorio solitario bajo el haz ámbar | Aplausos huecos (23.9 s) |
+| 29.8–40.25 s | Muro alto: ORGULLO de brazos cruzados; el mentor tiende la escalera y él sube | Piedra pesada (31.1 s) |
+| 40.25–57.0 s | Calle mojada, ventana de la fiesta (52.6 s); taller 03:00, yunque y fragua | Lluvia (52.6–57.2 s), fuego (55.8 s) |
+| 57.0–67.3 s | Cuesta DIFÍCIL en la tormenta: los demás se retiran; fuego en el pecho y sigue | Relámpagos visuales, música en ascenso |
+| 67.3–81.2 s | Campana del PROMEDIO; el pico dorado frente al amanecer, dolly-out | Pulso de subgrave (72–80 s); fade-out 79.8–81.2 s |
+
+Mezcla: MP4 −14.2 LUFS integrados, pico real −1.1 dBFS; voz −14.5 LUFS. La voz queda entre 8.2 y 8.8 dB sobre la música en cada frase. Música bajo la voz −29.0..−25.5 dB; pausas clave −22.1..−18.6 dB; último segundo −16.4 dB. Picos de los SFX clave: aplausos 24.48 s (el eco crece desde 23.9 s), piedra 31.10 s y fuego 55.80 s. Audio codificado con `-aac_coder fast`.
+
+```bash
+cd s4_e06
+npm install
+python3 audio.py                      # voz -14.5 LUFS, ducking, SFX y subtítulos (falla si algo no cumple)
+node render.cjs --stills 3,9.9,20.5,23.2,28,38.5,44,52.8,55.5,64,71,79
+node render.cjs                       # -> output/s4_e06_cementerio_del_talento_es.mp4
+python3 qc.py                         # ffprobe + mezcla + SFX clave + output/preview_s4_e06_es.jpg
+```
