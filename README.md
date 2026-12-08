@@ -1636,3 +1636,40 @@ node render.cjs --stills 3,9.5,14,19,30,44,50,55,62,69,71.5,77
 node render.cjs                       # -> output/s4_e08_nadie_viene_a_salvarte_es.mp4
 python3 qc.py                         # ffprobe + mezcla + SFX clave + output/preview_s4_e08_es.jpg
 ```
+
+## 44. Temporada 4 · E09: EL PRECIO DEL SILENCIO — formato narrado cinematográfico (español, 100 % original) (`s4_e09/`)
+
+Video vertical de exactamente 79.6 s (`output/s4_e09_precio_del_silencio_es.mp4`). Noveno episodio de la temporada 4: guion narrado (`voces_t4/s4_e09_voz.mp3`, 78.63 s) sobre el instrumental 29 (tramo 0.0–79.6 s), subtítulos editoriales sincronizados palabra a palabra y el estilo de siempre (stickman 2D de tinta kintsugi a 12 fps sobre escenas 3D a 30 fps, Noir Ámbar con contraste azul frío).
+
+El hilo conductor es **el medidor `FUEGO`**, un HUD en la zona segura superior: barra con degradado de llama que parpadea en rojo cuando está casi vacía. Va de la mano de la llama de su pecho, que crece o se apaga con él.
+
+Tres decorados 3D en capas:
+- **El salón azul-gris:** papel pintado, ventanas de noche con cortinas, cuadros, aparador, planta, alfombra, lámpara colgante fría, la mesa con platos, copas y vela, y cuatro sillas con las siluetas.
+- **El dormitorio-escritorio nocturno:** escritorio con flexo apagado, corcho de bocetos, estantería, ventana con luz de luna, cama deshecha y calendario `MES 1`.
+- **El taller de ladrillo:** dos grandes hojas correderas de madera, banco de trabajo con tablero de herramientas, estanterías, tablones, caballetes, bloques de piedra, bombillas colgantes, el calendario de pared y el pedestal de la obra.
+
+Siete planos:
+1. **La mesa (0–23.65 s).** Sentado en su taburete en la cabecera (`pull`), cuenta su plan con entusiasmo a cuatro siluetas azules. Con cada frase (10.5, 13.8, 17.4 y 20.9 s):
+   - un chorro de chispas doradas sale de su pecho hacia la mesa;
+   - se vuelve estrellas azules que mueren en un segundo, mientras las siluetas aplauden un instante;
+   - el medidor cae `100% → 80% → 62% → 45% → 15%`.
+2. **El escritorio (23.65–33.2 s).** Frente a la hoja en blanco, a la luz de la luna. Con «hambre» y el combustible vaciándose (28.1 s) el medidor cae a `5%` y parpadea, y él apoya la cabeza sobre la mesa.
+3. **Las máscaras (33.2–44.35 s).** Dos de la mesa le sonríen con máscaras amables. Cuando se da la vuelta (41.3 s), sus grandes sombras en la pared se ríen en azul frío.
+4. **Se levanta (44.35–46.7 s).** Deja el taburete.
+5. **El taller (46.7–58.45 s).** Cierra la hoja corredera en silencio (`CLACK`, 47.6 s), camina de perfil al banco y voltea el celular boca abajo (50.9 s). Después se lleva la mano al pecho y las motas doradas entran en él.
+6. **Seis meses (58.45–66.55 s).** Time-lapse en luz ámbar creciente:
+   - el calendario pasa `MES 1 → MES 6`, con cada hoja levantándose;
+   - él esculpe con martillo y cincel, entre chispas, una gran llama dorada facetada que crece pieza a pieza;
+   - el medidor vuelve a `100%`.
+7. **La obra (66.55–79.6 s).** A los 66.9 s abre las dos hojas de par en par y la luz ámbar se derrama hacia fuera. Los cuatro de la mesa quedan en silencio mirando la obra. Él se aparta, se gira y queda sereno de perfil junto a ella, con un dolly-out continuo.
+
+- **cero clipping (regla 9):**
+  - Sentados (taburete, sillas y escritorio), los planos se adelantan (`pull`) y los pies quedan en el suelo con IK de piernas.
+  - Las siluetas de la mesa quedan detrás del tablero por profundidad real, y las de fuera quedan tras el muro hasta que se abren las puertas.
+  - La cabeza descansa sobre la mesa; las manos van al asa de la hoja, al celular, a la obra y a los tiradores.
+  - Revisado con recortes a resolución completa: mesa (12 s), escritorio (31 s), puerta (47.3 s) y máscaras (42.5 s).
+- **regla 8:** las caminatas (con la hoja, hacia el banco y al apartarse) son de perfil.
+- **mezcla:** se valida en `audio.py` y sobre el MP4 en `qc.py`.
+  - SFX a −18.5..−21 dB: aplausos huecos con burbujas que se apagan rápido (11.1–22 s), combustible que se vacía (28.1 s), cierre seco de la puerta (47.6 s), hojas del calendario (58.6–66 s) y resonancia cálida majestuosa al revelar la obra (66.9 s).
+  - Pasos suaves a −28 dB.
+  - La música sube en las pausas clave y crece desde «Guarda toda esa energía» (58.8 s). Termina con un fade-out de 78.2 a 79.6 s.
