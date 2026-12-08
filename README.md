@@ -1963,3 +1963,67 @@ node render.cjs --stills 1,2.5,9.2,11,17,19.3,20.2,22.3,28.6,36.3,41.3,45.5
 node render.cjs                       # -> output/s5_e03_que_te_duela_es.mp4
 python3 qc.py                         # ffprobe + mezcla + SFX clave + output/preview_s5_e03_es.jpg
 ```
+
+## 49. Temporada 5 · E04: ¡EL TIEMPO TE ESTÁ PASANDO POR ENCIMA! — T5 PUNK, formato narrado de alto voltaje (español, 100 % original) (`s5_e04/`)
+
+- **Archivos:**
+  - Vídeo: `output/s5_e04_tiempo_te_pasa_encima_es.mp4` (39.3 s, 1080x1920, 30 fps; stickman a 12 fps).
+  - Hoja de contacto (6x2): `output/preview_s5_e04_es.jpg`.
+- **Voz:** `voces_t5/s5_e04_voz.mp3` (38.06 s) a −14 LUFS, pico real ≤ −0.8 dBFS.
+- **Música:** «34 - Future Club» [T5 Punk], desde 5.77 s.
+  - El hueco propio del tema coincide con el silencio, y su entrada cae exacta en el drop de 23.68 s.
+  - La voz queda siempre 8.2–9.7 dB por encima.
+  - Pausas −15.7..−17.2 dB.
+  - Silencio seco a −40 dB entre 22.90 y 23.62 s (la cara en silencio).
+  - Último segundo −12 dB.
+- **Paleta:** carbón `#090A0E`, amarillo `#FFE600`, rojo alarma `#FF1E27`, cobalto `#1E5BFF`, crema `#F4EFEA`.
+- **Tipografía póster:**
+  - Las 4 excusas en serif itálica sobre tarjetas de calendario crema.
+  - Desde 5.2 s, mayúsculas ultra negras con claves en rojo, amarillo o cobalto.
+  - Sello rojo gigante `[ ¡MENTIRA! ]` que rompe la crema.
+  - Contador `[ 2024 ]` → `[ 2027 ]` e insignia `[ HOY ]`.
+  - El texto nunca tapa una cabeza y siempre queda dentro de la zona segura.
+- **Decorados 3D (interior de un reloj de arena monumental):**
+  - Cristal cobalto de 16 facetas con costillas y aros de acero amarillo.
+  - Suelo y dunas de arena gris; chorro de arena infinito desde el cuello del reloj.
+  - Engranajes gigantes cobalto y amarillo girando.
+  - Avalancha de 14 hojas de calendario (LUNES, MAÑANA, 2024, 2025, 2026) que caen revoloteando y lo entierran hasta las rodillas.
+  - Faceta frontal hecha de 144 esquirlas triangulares, con grietas en telaraña amarilla y blanca.
+  - Afuera, plataforma de 48 baldosas luminosas multicolor que se encienden en ola, columnas de color y horizonte rojo, amarillo y cobalto.
+- **Pósters 2D:**
+  - Crema con tarjetas que caen y un reloj rojo desbocado.
+  - Amarillo/negro con despertador rojo gigante sonando.
+  - Plano detalle: un grano de arena se evapora entre sus dedos.
+  - Plano detalle en silencio de su cara decidida con venas kintsugi amarillas.
+  - Rojo ¡EMPIEZA MAL! con un puñetazo torpe contra el cristal.
+  - Tarjeta partida: `PLAN PERFECTO = 0` (gris, se agrieta) contra `PASO FEO HOY = x1000` (amarillo/cobalto).
+- **Física y cámara (reglas 7–9):**
+  - Carrera de perfil sobre una cinta de arena: los pies apoyados se deslizan con el suelo a la velocidad de la zancada, y la cámara es lateral.
+  - La cámara se queda siempre dentro del reloj y nunca detrás del cristal.
+  - El salto atraviesa el cristal de perfil (contraplano 3/4 desde fuera); las esquirlas y las chispas salen hacia la cámara con temblor y caen sobre la plataforma.
+
+| Tiempo | Imagen | Audio |
+|---|---|---|
+| 0–5.15 s | Tarjetas de calendario con cada excusa; él las aparta con el dedo; reloj rojo girando | Tic-tac rápido, tarjetas |
+| 5.15–5.95 s | Sello rojo ¡MENTIRA! con temblor; la crema se agrieta | Sello |
+| 5.95–13.56 s | Dentro del reloj de arena: avalancha de hojas, la arena lo entierra hasta las rodillas; `[ 2024 ]` → `[ 2027 ]` | Avalancha de hojas |
+| 13.56–15.31 s | Póster amarillo/negro: ¡EL RELOJ NO ESPERA A NADIE! | Alarma |
+| 15.31–21.8 s | Corre de perfil contra la arena; los engranajes giran | Arena y engranajes |
+| 21.8–22.9 s | Plano detalle: el grano se evapora entre sus dedos | Grano evaporado |
+| 22.9–23.62 s | Silencio: su cara decidida, venas amarillas | Silencio (−40 dB) |
+| 23.62–26.5 s | Frente al cristal; ¡EMPIEZA MAL!: primer puñetazo y grieta pequeña | Puñetazo al cristal |
+| 26.5–29.18 s | ¡HAZLO TEMBLANDO!: puños temblorosos, el cristal se raja en telaraña | Grieta |
+| 29.18–34.05 s | PASO FEO HOY = x1000 contra PLAN PERFECTO = 0 | — |
+| 34.05–35.6 s | Salto de perfil a través del cristal: esquirlas y chispas hacia la cámara | Explosión de cristal |
+| 35.6–39.3 s | Aterriza en la plataforma luminosa; `[ HOY ]`; `ROMPE EL CRISTAL` / `HOY MISMO` | Golpe final (38.2 s) |
+
+**Mezcla (QC sobre el MP4):** voz −14.0 LUFS; música bajo la voz −24.0..−28.2 dB (la voz 8.3–9.1 dB por encima); mezcla −12.7 LUFS, pico real −2.2 dBFS (AAC «twoloop»: el codificador «fast» generaba picos de +0.9 dBFS).
+
+```bash
+cd s5_e04
+npm install
+python3 audio.py                      # voz -14 LUFS, música con silencio seco, SFX y subtítulos (falla si algo no cumple)
+node render.cjs --stills 2,5.4,7.5,12.6,14.2,17,22.3,23.2,25.7,28.6,32.2,38.7
+node render.cjs                       # -> output/s5_e04_tiempo_te_pasa_encima_es.mp4
+python3 qc.py                         # ffprobe + mezcla + SFX clave + output/preview_s5_e04_es.jpg
+```
