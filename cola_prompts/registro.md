@@ -44,3 +44,4 @@
 | 2026-12-08 14:34 UTC | 46_s5_e05_traguen_cada_duda.md | OK: output/s5_e05_traguen_cada_duda_es.mp4 (43.8 s, -13.1 LUFS, QC OK) | ad149f7 |
 | 2026-12-08 15:30 UTC | 47_s5_e06_eso_es_colorear.md | OK: output/s5_e06_eso_es_colorear_es.mp4 (65.3 s, -13.2 LUFS, QC OK) | b1ba846 |
 | 2026-12-08 15:56 UTC | 48_s5_e07_hambre_aplasta_talento.md | OK: output/s5_e07_hambre_aplasta_talento_es.mp4 (68.6 s, -13.4 LUFS, QC OK) | 4a995db |
+| 2026-12-08 16:25 UTC | 49_s5_e08_sin_motivacion_videos.md | OK: output/s5_e08_sin_motivacion_videos_es.mp4 (64.7 s, -12.7 LUFS, QC OK) | e8fbf75 |
