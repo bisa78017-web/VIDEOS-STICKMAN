@@ -105,7 +105,7 @@ async function main() {
     execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', list, '-i', path.join(BUILD, 'audio_final.wav'),
       '-map', '0:v', '-map', '1:a',
       '-vf', 'noise=c0s=7:c0f=t+u,format=yuv420p',
-      '-c:v', 'libx264', '-preset', 'slow', '-crf', '19', '-maxrate', '16M', '-bufsize', '32M', '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-r', String(tl.fps),
+      '-c:v', 'libx264', '-preset', 'slow', '-crf', '19', '-maxrate', '10.5M', '-bufsize', '21M', '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-r', String(tl.fps),
       '-c:a', 'aac', '-aac_coder', 'twoloop', '-b:a', '192k', '-ar', '48000', '-t', String(tl.duration), '-movflags', '+faststart', OUT], { stdio: 'inherit' });
     console.log('->', OUT);
   } finally {

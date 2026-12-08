@@ -2161,3 +2161,71 @@ node render.cjs --stills 1.5,4.6,9.4,15.5,19.6,22.6,26,31,33.4,44.5,50.3,62
 node render.cjs                       # -> output/s5_e06_eso_es_colorear_es.mp4
 python3 qc.py                         # ffprobe + mezcla + SFX clave + output/preview_s5_e06_es.jpg
 ```
+
+## 52. Temporada 5 · E07: ¿«TALENTO»? ¡EL HAMBRE APLASTA AL TALENTO! — T5 PUNK, formato narrado de alto voltaje (español, 100 % original) (`s5_e07/`)
+
+- **Archivos:**
+  - Vídeo: `output/s5_e07_hambre_aplasta_talento_es.mp4` (68.6 s, 1080x1920, 30 fps; stickman a 12 fps).
+  - Hoja de contacto (6x2): `output/preview_s5_e07_es.jpg`.
+- **Voz:** `voces_t5/s5_e07_voz.mp3` (67.46 s) a −14 LUFS, pico real ≤ −0.8 dBFS.
+- **Música:** «37 - V Theme» [T5 Punk], en dos tramos empalmados.
+  - **Tramo A** (archivo 8.98 s en adelante): el golpe industrial cae en el primer cuadro.
+  - **Tramo B** (desde 47.9 s del vídeo): el mismo golpe vuelve a caer exacto en el drop de 48.74 s («Lo que te falta…»).
+  - La voz queda siempre 8.1–9.4 dB por encima; pausas −16.0..−17.3 dB; último segundo −12 dB.
+  - Silencio seco entre 48.00 y 48.70 s.
+- **Paleta:** carbón `#09090C`, rojo sangre `#E51C23`, crema `#F5F0E8`, naranja brasa `#FF6B00`, azul acero `#2B6CFF`, oro `#FFC300`.
+- **Tipografía póster:**
+  - Bloques de 2–4 palabras en mayúsculas ultra negras, con claves en rojo o naranja.
+  - Burlas en serif cursiva entre comillas: «talento», «dotada», «natural».
+  - Insignias `[ APLAUSOS: 0 ]` y `[ NADIE TE ELIGIÓ ]`.
+  - Los subtítulos van arriba o abajo, nunca sobre la cabeza, las piernas, el contador, el marcador ni las tarjetas `1 vs 1,000` (regla 12b).
+- **Decorados 3D (estadio nocturno):**
+  - Pista de tartán con calles, césped oscuro y vallas publicitarias (`1,000 HORAS`, `SIN EXCUSAS`, `DÍA 1`, `ENTRENA`).
+  - Gradas de asientos azules vacías, cinco torres de focos y marcador LED.
+  - La corona dorada de «talento» en la pista, bajo un cañón de luz roja.
+  - Cierre: el bloque dorado `1,000 HORAS` con las letras grises rotas de TALENTO tiradas a sus pies.
+- **Pósters 2D:**
+  - El bebé stickman con coronita que llora, intenta pararse y se cae de cara.
+  - Papel tapiz rojo `NADIE NACE BUENO` mientras él ruge en tinta negra.
+  - Fiesta roja que se pierde contra el gimnasio crema: él solo, bajo la lámpara, levantando la barra.
+  - La etiqueta `$???` que arde; plano detalle de los ojos en llamas (¡HAMBRE!).
+  - La bota naranja que aplasta la corona gris (¡AL TALENTO!).
+  - Velocímetro al rojo con `INTENTO 1·2·3` que cae en el tercer intento.
+  - Gráfica punteada hacia la bandera `LO QUE QUIERES` con `TÚ PARASTE AQUÍ`.
+  - Silencio gris; en el drop, el stickman que se levanta y las casillas de ENTRENAMIENTO que se llenan letra a letra.
+  - Cuadrícula de 100 días con `DÍA N`, y la tarjeta gris `ELLOS: TALENTO 1` aplastada por `TÚ: HORAS 1,000`.
+- **Física y cámara (reglas 7–9):**
+  - Camina de perfil hacia la corona, carga la pierna y la patea: las piezas salen en parábola con gravedad y rebotan.
+  - Corre de perfil por la pista con el contador de horas encima; jadea con las manos en las rodillas bajo el foco.
+  - La carrera: el corredor gris con corona sale con ventaja y él lo alcanza y lo pasa con estela de fuego (marcador 1-0 → 10-0).
+  - Planos de perfil o 3/4 que siguen al corredor, nunca desde atrás; temblor en cada golpe.
+
+| Tiempo | Imagen | Audio |
+|---|---|---|
+| 0–5.0 s | Estadio nocturno en rojo: patea la corona de «talento» | Golpe industrial, patada (1.25 s) |
+| 5.0–10.45 s | Póster: el bebé con corona llora y se cae de cara | Llanto |
+| 10.45–12.3 s | Papel tapiz rojo NADIE NACE BUENO | Golpe |
+| 12.3–16.62 s | Corre por la pista; contador 523 → 1,000 HORAS | Contador, zancadas |
+| 16.62–19.85 s | Fiesta roja / gimnasio crema vacío | Eco del gimnasio |
+| 19.85–22.06 s | Jadea bajo el foco del estadio; `[ APLAUSOS: 0 ]` | Un aplauso solo |
+| 22.06–27.3 s | La etiqueta `$???` arde; los ojos en llamas, ¡HAMBRE! | Etiqueta ardiendo |
+| 27.3–35.0 s | La carrera: lo alcanza y lo pasa con fuego; 1-0 → 10-0; `[ NADIE TE ELIGIÓ ]` | Zancadas, adelanta |
+| 35.0–37.5 s | La bota aplasta la corona: ¡AL TALENTO! | Aplasta (35.56 s) |
+| 37.5–41.45 s | Velocímetro, INTENTO 1·2·3 tachado | Velocímetro |
+| 41.45–48.0 s | Gráfica: TÚ PARASTE AQUÍ → LO QUE QUIERES | — |
+| 48.0–48.74 s | Silencio gris | Silencio seco |
+| 48.74–52.5 s | Drop: se levanta; ENTRENAMIENTO letra a letra | Drop industrial, letras |
+| 52.5–57.9 s | Cuadrícula de 100 días, DÍA N | Casillas |
+| 57.9–62.4 s | ELLOS 1 vs TÚ 1,000 | «Mil» aplasta (61.3 s) |
+| 62.4–68.6 s | Sobre el bloque dorado 1,000 HORAS; `DÍA 1 EMPIEZA HOY` / `SAL A SUPERARLOS` | Golpe final (67.5 s) |
+
+**Mezcla (QC sobre el MP4):** voz −14.0 LUFS; música bajo la voz −24.3..−27.1 dB (la voz 8.1–9.4 dB por encima); mezcla −13.4 LUFS, pico real −2.8 dBFS; SFX clave en su sitio (patada 1.29 s, drop 48.75 s, golpe final 67.52 s). Vídeo a ≤ 10.5 Mb/s (79.7 MB).
+
+```bash
+cd s5_e07
+npm install
+python3 audio.py                      # voz -14 LUFS, música empalmada con silencio seco, SFX y subtítulos (falla si algo no cumple)
+node render.cjs --stills 1.6,6.5,11.2,14.0,17.5,21.0,26.3,31.5,36.0,45.0,55.0,66.5
+node render.cjs                       # -> output/s5_e07_hambre_aplasta_talento_es.mp4
+python3 qc.py                         # ffprobe + mezcla + SFX clave + output/preview_s5_e07_es.jpg
+```
