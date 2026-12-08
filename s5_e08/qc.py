@@ -11,7 +11,7 @@ ROOT = os.path.dirname(HERE)
 BUILD = os.path.join(HERE, 'build')
 MP4 = os.path.join(ROOT, 'output', 's5_e08_sin_motivacion_videos_es.mp4')
 SHEET = os.path.join(ROOT, 'output', 'preview_s5_e08_es.jpg')
-TIMES = [1.6, 6.5, 11.2, 14.0, 17.5, 21.0, 26.3, 31.5, 36.0, 45.0, 55.0, 66.5]
+TIMES = [1.5, 9.5, 14.0, 21.0, 25.5, 28.9, 33.0, 37.5, 43.0, 50.5, 57.0, 62.0]
 SR = 48000
 
 
@@ -51,7 +51,7 @@ def mix_check():
     print('SFX:', ' | '.join(f"{k} {d['t']} s {d['db']} dB" for k, d in tl['sfx'].items()))
     sfx = mono(os.path.join(BUILD, 'stem_sfx.wav'))
     hits = []
-    KEYS = ('kick', 'drop', 'final')  # patada a la corona, drop industrial, golpe final
+    KEYS = ('cero', 'drop', 'muevete', 'final')  # ¡CERO HECHO!, drop, explosión ¡MUÉVETE!, golpe final
     for k in KEYS:
         t0 = tl['ev'][k]; seg = np.abs(sfx[int((t0 - 0.6) * SR):int((t0 + 0.6) * SR)])
         hits.append(t0 - 0.6 + int(np.argmax(seg)) / SR)
