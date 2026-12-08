@@ -1206,10 +1206,10 @@ function badge(txt, x, y, rot, crossed, t0, t, fr, sc = 1) {
   const pop = 1 + 0.4 * (1 - easeOut(prog(t, t0, t0 + 0.12)));
   ctx.save(); ctx.translate(x + jit(fr, 3, 2.5), y + jit(fr, 4, 2.5)); ctx.rotate(rot + jit(fr, 5, 0.006)); ctx.scale(pop * sc, pop * sc); ctx.globalAlpha = a;
   ctx.font = `900 58px ${SANS}`; ctx.letterSpacing = '3px'; const w = ctx.measureText(txt).width + 60, h = 96;
-  if (crossed) { ctx.strokeStyle = PK.red; ctx.lineWidth = 9; ctx.strokeRect(-w / 2, -h / 2, w, h); ctx.fillStyle = PK.red; }
+  if (crossed) { ctx.strokeStyle = PK.mag; ctx.lineWidth = 9; ctx.strokeRect(-w / 2, -h / 2, w, h); ctx.fillStyle = PK.mag; }
   else { ctx.fillStyle = PK.coal; ctx.fillRect(-w / 2, -h / 2, w, h); ctx.strokeStyle = PK.cream; ctx.lineWidth = 4; ctx.strokeRect(-w / 2 + 9, -h / 2 + 9, w - 18, h - 18); ctx.fillStyle = PK.cream; }
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(txt, 0, 4);
-  if (crossed) { const u = easeOut(prog(t, t0 + 0.15, t0 + 0.35)); ctx.strokeStyle = PK.red; ctx.lineWidth = 16; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-w / 2 - 10, 18); ctx.lineTo(-w / 2 - 10 + (w + 20) * u, -14); ctx.stroke(); }
+  if (false && crossed) { const u = easeOut(prog(t, t0 + 0.15, t0 + 0.35)); ctx.strokeStyle = PK.red; ctx.lineWidth = 16; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-w / 2 - 10, 18); ctx.lineTo(-w / 2 - 10 + (w + 20) * u, -14); ctx.stroke(); }
   ctx.restore();
   return [x - w / 2 * sc, y - h / 2 * sc, x + w / 2 * sc, y + h / 2 * sc];
 }
@@ -1273,7 +1273,7 @@ function poster(t, set, fr) {
     // tarjeta [00:15]
     if (card > 0) { const cy2 = pr[1] - 100 - 700 * (1 - card); ctx.save(); ctx.translate(pr[0], cy2); ctx.rotate(0.08 + tilt); ctx.fillStyle = PK.mag; ctx.fillRect(-120, -80, 240, 160); ctx.fillStyle = PK.cream; ctx.font = `900 76px ${SANS}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('00:15', 0, 4); ctx.restore(); }
     RESERVED.push([cx - L - 160, cy - 600, cx + L + 160, cy + 460]);
-    if (t >= EV.segundos) badge('[ 15 SEGUNDOS ]', 540, cy - 640, 0.035, false, EV.segundos, t, fr);
+    if (t >= EV.segundos) badge('[ 15 SEGUNDOS ]', 540, cy + 560, 0.035, false, EV.segundos, t, fr);
   } else if (set === 'ticket' || set === 'burn') {
     // la máquina de excusas imprime «No tengo tiempo.»; en negro, el ticket arde
     const burn = set === 'burn';
@@ -1293,7 +1293,7 @@ function poster(t, set, fr) {
       }
     }
     if (!burn || bu < 0.6) { ctx.save(); ctx.globalAlpha = 1 - smooth(prog(bu, 0.3, 0.6)); ctx.fillStyle = burn ? '#1a1b22' : PK.coal; rrect(ctx, mx - 330, my - 90, 660, 230, 30); ctx.fill(); ctx.fillStyle = '#05060a'; ctx.fillRect(mx - 270, my - 82, 540, 22); ctx.fillStyle = PK.cream; ctx.font = `900 46px ${SANS}`; ctx.textAlign = 'center'; ctx.fillText('EXCUSAS', mx, my + 60); ctx.fillStyle = PK.mag; ctx.beginPath(); ctx.arc(mx + 270, my + 60, 14, 0, 7); ctx.fill(); ctx.restore(); }
-    if (!burn && t >= EV.tiempo - 0.3) { badge('[ EXCUSAS ]', mx + 120, ty + 120, -0.12, true, EV.tiempo - 0.3, t, fr, 1.2); }
+    if (!burn && t >= EV.tiempo - 0.3) { badge('[ EXCUSAS ]', mx + 110, ty - 80, -0.12, true, EV.tiempo - 0.3, t, fr, 1.2); }
     if (burn) { for (let k = 0; k < 40; k++) { const r = mulberry32(k), ph = (t * (0.3 + 0.4 * r()) + r()) % 1; ctx.fillStyle = k % 3 ? PK.fire : PK.mag; ctx.globalAlpha = 1 - ph; ctx.beginPath(); ctx.arc(mx - 300 + r() * 600 + 30 * Math.sin(t * 3 + k), my - 100 - ph * 900, 4 + 4 * r(), 0, 7); ctx.fill(); } ctx.globalAlpha = 1; }
     RESERVED.push([mx - 340, Math.min(ty, my - 520) - 40, mx + 340, my + 150]);
   } else if (set === 'fist') {
