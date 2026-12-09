@@ -3189,3 +3189,49 @@ python3 qc.py                         # ffprobe + mezcla + SFX clave + output/pr
 | 69.3–73.8 s | En la meta, el brazo en alto: `TÚ vs TÚ HACE 30 DÍAS` / `JUEGA TU PROPIO PARTIDO` | Póster final, golpe final (72.62 s) |
 
 **Mezcla (QC sobre el MP4):** −13.3 LUFS integrados, pico −2.3 dBFS, voz (stem) −14.0 LUFS; música bajo la voz −26.8..−24.4 dB; la voz 8.0–9.2 dB por encima; último segundo −12.0 dB. SFX clave (pico): impacto de «¡En NADA!» 31.14 s (31.12), drop 36.04 s (36.02), cinta de meta 68.35 s (68.06) y golpe final 72.64 s (72.62). Tamaño 98.2 MB.
+
+## 69. Temporada 7 · E04: ¿«FIN DE SEMANA LIBRE»? ¡TIRAS 100 DÍAS AL AÑO! — T7 TOP, formato narrado de alto voltaje (español, 100 % original) (`s7_e04/`)
+
+- **Archivos:**
+  - Vídeo: `output/s7_e04_fin_de_semana_100_dias_es.mp4` (75.5 s, 1080x1920, 30 fps; stickman a 12 fps).
+  - Hoja de contacto (6x2): `output/preview_s7_e04_es.jpg`.
+- **Voz:** `voces_t7/s7_e04_voz.mp3` (74.28 s) a −14 LUFS; tiempos por palabra de Whisper en `voz_palabras.json`.
+- **Música:** «53 - Lovely Bastards (Instrumental) - ZWE1HVNDER» [T7 Top], en tres tramos.
+  - Tramo A desde el inicio del archivo.
+  - Tramo B cosido para que la elevación del archivo (99.20 s) caiga justo en el DROP (36.25 s, «¿Cómo diablos…?»).
+  - Tramo C fundido en 41.01 s para que el segundo golpe (76.85 s del archivo) caiga con el borrador (41.46 s).
+  - Silencio seco de 35.50 a 36.22 s después de «¡a la basura!».
+  - La voz queda siempre 8.1–8.6 dB por encima de la música.
+- **Ajuste a la voz real:** los tres pasos del letrero `AÑO` con cada vuelta (0.90 / 3.27 / 5.64 s); el sello `CAMPEÓN DEL CÍRCULO` con «campeón» (5.34 s); los cuatro bloques LUN–JUE con cada paso (9.53–14.49 s) y la pose de dios en 15.25 s; el reloj `18:00` con «seis» (16.91 s); el derrumbe de los bloques con «domingo» (20.30 s); el sello `DÍA 0` con «cero» (25.26 s); el conteo hasta 100 con «cien» (32.48 s); el borrador entra con «borrar» (41.89 s) y él lo agarra con «cinco» (44.17 s); el empujón con «viernes» (52.30 s); el ascenso dorado de ocho pasos entre 62.32 y 67.64 s; el golpe final cae en 73.84 s.
+- **Paleta:** carbón `#08090C`, verde neón `#00FF85`, rojo sangre `#E51C23`, naranja fuego `#FF5E00`, crema `#F5F0E8` y oro `#FFB703`.
+- **Tipografía póster:**
+  - Póster oscuro `VIERNES`: el reloj LED `18:00` / `A LAS 6 DE LA TARDE` y la tarjeta `ME LO MEREZCO`.
+  - Póster crema `SACA LA CUENTA, genio.`: el calendario de 52 semanas con los SÁB/DOM en rojo, `104 DÍAS DE FIN DE SEMANA`, `≈30 % DE TU AÑO`, el contador hasta `100 DÍAS ENTEROS` y el bote `A LA BASURA`, que se oscurece en el silencio.
+  - Póster Flip #1 rojo: `¿CÓMO DIABLOS?`, el marcador `TÚ 0 – 100 DÍAS`, el pastel `LUN-VIE` / `30 % SÁB+DOM` y el sello `1/3 EN TU CONTRA`.
+  - Póster Flip #2 crema: `REGLA INTELIGENTE` / `para este fin de semana:` / `DISFRUTA`, las tarjetas `1 COMIDA ✓` y `1 SALIDA ✓`, y `48 HORAS DE DESCONTROL` tachado.
+  - Etiquetas: `SIN DINERO` / `SIN SUEÑO` / `HINCHADO DE BASURA`, `OTRA VEZ`, `CUEVA` y `ROBOT SIN VIDA` tachados, `CELEBRAR ✓`, el sello `AUTODESTRUIRTE ✗`, la lista `✓ SUEÑO` / `✓ AGUA` / `✓ 1 HÁBITO SAGRADO`, `LUNES = AVANZAR` y `NO RECONSTRUIR`.
+  - Cierre: `PROTEGE TUS 100 DÍAS` (crema) / `DISFRUTA SIN DESTRUIRTE` (negro sobre barra verde neón).
+- **Entornos 3D (reglas extra: ricos y en capas):**
+  - **La pista circular:** anillo de tartán con bordes de neón, isla central con la flecha ↻, el letrero LED `AÑO` que cuenta las vueltas, la pared curva de anuncios, gradas escalonadas y una cercha con 16 focos.
+  - **La escalera de la semana:** la tira de película gigante al fondo con fotogramas `LUN`…`DOM` (los del fin de semana, `BORRADO`), andamios con neones, el proyector con su haz, los bloques LUN–VIE que se iluminan al pisarlos y caen hacia atrás el domingo, la basura (pizza, latas, papas, cartera `$0`), la baldosa `DÍA 0` y, al final, los siete bloques dorados con `SÁB` y `DOM` `SAGRADO`, los iconos ☾ / H₂O / ★ y la `CIMA` con la bandera `PROGRESO`.
+  - **La mesa de dibujo:** papel milimetrado, mesa de madera, bocetos, el lápiz gigante, la regla, el sacapuntas con virutas, la taza, el flexo y los cinco pisos dorados LUN–VIE que el borrador rojo `SÁB · DOM` intenta borrar.
+- **Física y cámara (reglas 7–9):**
+  - En la pista corre **de perfil** en círculos; en la escalera sube bloque a bloque con el pie de apoyo y el de arrastre en cada escalón, posa de dios, se derrumba con los bloques y queda tirado en el suelo.
+  - En la mesa forcejea con el borrador desde el lado, lo celebra y lo empuja fuera; en el ascenso final sube los ocho bloques dorados con las venas de oro y alza el brazo en la cima.
+  - Primerísimos planos: la cara en la pista, el pie sobre el bloque, la cara en el suelo, el sello `DÍA 0`, la cara contra el borrador y la cara en el ascenso dorado.
+  - Sacudida de cámara en el derrumbe, `DÍA 0`, el drop, el borrador, el agarre, el empujón, el Flip #2, la cima, «sígueme» y el golpe final.
+
+| Tiempo | Imagen | Audio |
+|---|---|---|
+| 0–6.55 s | La pista circular: corre en círculos, el letrero `AÑO` cuenta las vueltas; `CAMPEÓN DEL CÍRCULO` | Zancadas, tres pasos de año |
+| 6.55–16.0 s | La escalera: sube LUN–JUE paso a paso con la tira de película detrás; pose de dios | Proyector, subida, checks, «dios» |
+| 16.0–19.85 s | Póster oscuro `VIERNES`: el reloj `18:00` y `ME LO MEREZCO` | Flip, reloj, suspiro |
+| 19.85–26.8 s | La escalera: los bloques caen, él en el suelo entre la basura; `DÍA 0`, `OTRA VEZ` | Derrumbe, caída, basura, zumbador |
+| 26.8–36.25 s | Póster crema `SACA LA CUENTA`: calendario, `≈30 %`, `100 DÍAS A LA BASURA`; silencio seco | Flip, lápiz, conteo, −40 dB |
+| 36.25–41.46 s | Póster Flip #1 rojo: `¿CÓMO DIABLOS?`, marcador y pastel, `1/3 EN TU CONTRA` | DROP (36.25 s), silbato, marcador |
+| 41.46–53.55 s | La mesa de dibujo: el borrador `SÁB · DOM` borra la semana; lo agarra, `CUEVA` / `ROBOT SIN VIDA`, `CELEBRAR ✓`, lo empuja | 2.º drop (41.46 s), borrador, agarre, forcejeo, empujón |
+| 53.55–61.75 s | Póster Flip #2 crema: `REGLA INTELIGENTE`, `1 COMIDA ✓`, `1 SALIDA ✓`, `48 HORAS` tachado | Flip, una, cruz |
+| 61.75–71.0 s | El ascenso dorado: `✓ SUEÑO`, `✓ AGUA`, `✓ 1 HÁBITO SAGRADO`, `SÁB`/`DOM` `SAGRADO`, `LUNES = AVANZAR`, la `CIMA` | Subida de oro, cima |
+| 71.0–75.5 s | En la cima, el brazo en alto: `PROTEGE TUS 100 DÍAS` / `DISFRUTA SIN DESTRUIRTE` | Póster final, golpe final (73.84 s) |
+
+**Mezcla (QC sobre el MP4):** −13.0 LUFS integrados, pico −1.1 dBFS, voz (stem) −14.0 LUFS; música bajo la voz −26.7..−24.0 dB; la voz 8.1–8.6 dB por encima; último segundo −11.9 dB. SFX clave (pico): drop 36.26 s (36.25), 2.º drop 41.47 s (41.46), agarre 43.61 s (44.17) y golpe final 73.85 s (73.84). Tamaño 98.5 MB.
