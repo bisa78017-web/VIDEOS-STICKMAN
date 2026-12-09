@@ -2908,3 +2908,72 @@ node render.cjs --stills 1.4,4.6,15.6,19.8,25.2,30.2,37.6,42.6,44.9,50.9,58.1,71
 node render.cjs                       # -> output/s6_e08_ganate_el_descanso_es.mp4
 python3 qc.py                         # ffprobe + mezcla + SFX clave + output/preview_s6_e08_es.jpg
 ```
+
+## 64. Temporada 6 · E09: ¿«NO TE APOYAN»? ¡CAMBIA DE MESA! — T6 PUNK, formato narrado de alto voltaje (español, 100 % original) (`s6_e09/`)
+
+- **Archivos:**
+  - Vídeo: `output/s6_e09_cambia_de_mesa_es.mp4` (67.5 s, 1080x1920, 30 fps; stickman a 12 fps).
+  - Hoja de contacto (6x2): `output/preview_s6_e09_es.jpg`.
+- **Voz:** `voces_t6/s6_e09_voz.mp3` (66.32 s) a −14 LUFS. Whisper colocó «Exacto» en 31.48 s; el análisis de energía lo sitúa en 30.94–31.42 s y así queda en `voz_palabras.json`.
+- **Música:** «49 - Division Ruine - Carpenter Brut» [T6 Punk], en dos tramos.
+  - Tramo A desde el inicio del archivo (el stomp arranca en el primer cuadro) hasta el silencio.
+  - Tramo B cosido dentro del silencio, de modo que el bombo fuerte del 145.98 s del archivo cae justo en el drop (32.09 s, «¡No puedes volar con gente que ama la jaula!»).
+  - Silencio seco de 30.10 a 30.92 s (−40 dB) entre «¿…se exigen de verdad?» y «Exacto.».
+  - La voz queda siempre 8.2–9.0 dB por encima de la música (−27.6..−24.7 dB); pausas −17/−16 dB; último segundo −12.2 dB.
+- **Ajuste a la voz real:**
+  - El hueco real tras «de verdad» va de 30.08 a 30.92 s; el silencio seco queda en 30.10–30.92 s, como pedía el prompt.
+  - El corte negro de `EXACTO.` entra en 30.92 s (la palabra suena en 30.94 s, el prompt decía 30.96 s).
+  - La voz dice además «no des discursos» (44.38–45.3 s), que no estaba en el prompt: es la tercera ficha tachada (`ODIO`, `DRAMA`, `DISCURSOS`).
+  - La silla retrocede en 45.75 s, con «Simplemente» (el prompt decía ~45.7 s y el SFX ~46 s).
+- **Paleta:** carbón `#08090C`, rojo sangre `#E51C23`, cian eléctrico `#00E5FF`, crema `#F5F0E8` y oro `#FFB703`.
+- **Tipografía póster:**
+  - Gancho: globos `JAJAJA` sobre las cabezas de las 4 siluetas y el plano luminoso `MI META` sobre la mesa.
+  - La alarma: la insignia tachada `[ SIN EXCUSAS ]`; etiquetas en serif cursiva sobre las manos del barro: «bromitas», «¿tú? jaja», «no te creas tanto», «bájale», «sé realista».
+  - Póster Flip #1 crema: `TUS 5 PERSONAS` + serif «de esta semana»; cinco siluetas `#1 … #5` que se marcan `[ ✗ ]` en rojo una por una (y se vuelven grises), las preguntas `¿CONSTRUYEN TU FUTURO?` / `¿SE EXIGEN DE VERDAD?` y el sello `0 / 5`.
+  - Corte negro: `EXACTO.` gigante con sombra roja y `0 DE 5`.
+  - Póster Flip #2 rojo sangre: la jaula abierta de golpe y el pájaro dorado que sale disparado con estela de oro; `¡CAMBIA` / `DE MESA!` con sacudida.
+  - La mesa de los chismes: globos `CHISMES` (rojo), `QUEJAS` (cian) y `FIESTAS` (oro); el contador `EN 2 AÑOS · DÍA 000 → 730` y el sello `IGUAL A ELLOS`; las fichas tachadas `ODIO`, `DRAMA`, `DISCURSOS`.
+  - La mesa nueva: la lista `TUS 2 HORAS` con checks dorados (`LIBROS`, `PROYECTOS`, `GIMNASIOS`, `PERSONAS`) y el medidor `ESTÁNDAR` con la flecha que sube.
+  - Cierre: `SIN DRAMA · SIN ODIO` (crema) / `CAMBIA DE MESA` (oro sobre barra roja).
+- **Entornos 3D (reglas extra: ricos y en capas):**
+  - **La mesa nocturna azul/gris:**
+    - Azulejo gris azulado, vigas en el techo, la ventana a la ciudad de noche, el neón azul `SIEMPRE IGUAL`, la barra con botellas, la tele con estática, el póster «LUNES OTRA VEZ» y el tablero de dardos.
+    - La mesa con latas, papas, cartas y celulares que brillan («jaja»); taburetes detrás, la silla del extremo y la silla del héroe (se desliza hacia atrás).
+    - La lámpara colgante fría y la ALARMA roja del techo: cúpula que se enciende y dos haces que giran sobre la mesa (foco rojo giratorio).
+    - El barro que crece bajo los pies del héroe (vapor y salpicadura) y 5 manos grises 3D (antebrazo, palma, cuatro dedos que se cierran y pulgar) que salen una a una.
+    - La pared derecha con LA PUERTA: hoja abierta hacia la luz nueva (cian arriba, ámbar abajo) que se derrama por el suelo.
+  - **La mesa nueva (cian/oro):** ventanal del amanecer con la ciudad que despierta, librero alto lleno, el neón `SUBE EL ESTÁNDAR`, la pizarra `PLAN · 2 AÑOS` (canvas en vivo: LEER → CREAR → ENTRENAR), la mesa de madera clara con filo de oro, pilas de libros, un libro abierto, el plano cian `PROYECTO`, la laptop `CAPÍTULO 7`, la maqueta, el rincón de pesas (rack con barra, mancuernas y banco), plantas, lámparas doradas y alfombra cian. Tres constructores luminosos (más grandes que el héroe): uno lee, otro teclea y otro hace curl con mancuernas.
+  - **La escalera dorada:** 18 escalones de oro (textura kintsugi) con filo luminoso que se enciende al pisarlo, vigas diagonales y pasamanos de oro, el sol que asoma arriba, polvo de oro y la ciudad lejana al amanecer. Abajo, la plaza gris con el neón `PROMEDIO` y la multitud gris que camina en plano hacia él.
+- **Física y cámara (reglas 7–9):**
+  - En el gancho, de pie al final de la mesa, baja el plano luminoso y lo aplana con las dos manos (IK sobre el tablero); se endereza con «¿Y qué demonios esperabas?».
+  - Se enciende en oro con «mejorar» (chispas); la alarma ciega a las siluetas, que se tapan los ojos.
+  - En el barro se planta (se hunde 5 cm) y resiste mientras las manos grises lo intentan jalar.
+  - En la mesa de los chismes está sentado al extremo (las piernas bajo el tablero); se vuelve gris con «en dos años» y recupera el color con «no los odies».
+  - Con «Simplemente» empuja la silla hacia atrás, se levanta sereno con venas kintsugi doradas, da un paso hacia la cámara y sale caminando de perfil (4 pasos con IK) por la puerta hacia la luz.
+  - En la mesa nueva, la mano baja y se apoya en el tablero (destello cian); con «el más pequeño del cuarto» mira hacia arriba a los constructores.
+  - Sube de perfil la escalera: 11 pasos con IK, un pie en cada escalón; arriba, el puño al cielo.
+  - Primerísimos planos: las manos sobre el plano, la cara que se enciende en oro, las manos del barro, la mano en la mesa nueva y la cara del «más pequeño».
+  - Sacudida de cámara en la sirena, el barro, el jalón, `EXACTO`, el drop, la jaula, `IGUAL A ELLOS`, la silla, la mano y el golpe final.
+
+| Tiempo | Imagen | Audio |
+|---|---|---|
+| 0–6.45 s | Mesa nocturna: 4 siluetas que se ríen (`JAJAJA`), el héroe aplana su plano `MI META` | Risas de la mesa |
+| 6.45–13.9 s | Se enciende en oro; la alarma roja gira y ciega a las siluetas | Brillo, sirena corta (10.87 s) |
+| 13.9–20.08 s | El barro y las manos grises con sus «bromitas»; `[ SIN EXCUSAS ]` | Barro, jalón, risas |
+| 20.08–30.92 s | Póster Flip #1 crema: `TUS 5 PERSONAS`, cinco `[ ✗ ]`, `0 / 5`; silencio seco | Golpe de póster, 5 tajos (24.95–29.55 s); −40 dB (30.10–30.92 s) |
+| 30.92–32.09 s | Corte negro: `EXACTO.` | Golpe seco (30.94 s) |
+| 32.09–34.85 s | Póster Flip #2 rojo: la jaula abierta, el pájaro dorado, `¡CAMBIA DE MESA!` | Drop (32.09 s), la jaula, aleteo |
+| 34.85–48.2 s | La mesa de los chismes: `CHISMES / QUEJAS / FIESTAS`, `EN 2 AÑOS`, `ODIO / DRAMA / DISCURSOS`; la silla, las venas de oro y la salida por la puerta | Staccato, contador, sello; silla (45.75 s), pasos, puerta |
+| 48.2–58.2 s | La mesa nueva: la mano en el tablero, `TUS 2 HORAS`, `ESTÁNDAR`, los constructores | Mano en la mesa, pops, brillo |
+| 58.2–67.5 s | La escalera dorada de perfil; la multitud gris al `PROMEDIO`; `SIN DRAMA · SIN ODIO` / `CAMBIA DE MESA` | Pasos de escalera, calidez, golpe final (66.05 s) |
+
+**Mezcla (QC sobre el MP4):** −12.8 LUFS integrados, pico −1.4 dBFS, voz (stem) −14.0 LUFS; música bajo la voz −27.6..−24.7 dB; la voz 8.2–9.0 dB por encima. SFX clave (pico): `EXACTO` 31.01 s (evento 30.94), drop 32.12 s (32.09), la silla 46.18 s (el golpe al final del deslizamiento que empieza en 45.75) y golpe final 66.06 s (66.05). Tamaño 90.2 MB.
+
+```bash
+cd s6_e09
+npm install
+python3 audio.py                      # voz -14 LUFS, música en dos tramos con silencio seco y drop, SFX y subtítulos (falla si algo no cumple)
+node render.cjs --stills 1.4,3.8,11.6,17.4,25.2,31.3,33.4,38.4,41.6,47.2,53.5,64.8
+node render.cjs                       # -> output/s6_e09_cambia_de_mesa_es.mp4
+python3 qc.py                         # ffprobe + mezcla + SFX clave + output/preview_s6_e09_es.jpg
+```
