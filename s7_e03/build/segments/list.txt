@@ -1,3 +1,0 @@
-file '/home/user/VIDEOS-STICKMAN/s7_e03/build/segments/seg_0.mkv'
-file '/home/user/VIDEOS-STICKMAN/s7_e03/build/segments/seg_1.mkv'
-file '/home/user/VIDEOS-STICKMAN/s7_e03/build/segments/seg_2.mkv'

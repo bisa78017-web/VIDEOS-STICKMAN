@@ -3145,7 +3145,7 @@ python3 qc.py                         # ffprobe + mezcla + SFX clave + output/pr
 - **Archivos:**
   - Vídeo: `output/s7_e03_comparacion_fotos_falsas_es.mp4` (73.8 s, 1080x1920, 30 fps; stickman a 12 fps).
   - Hoja de contacto (6x2): `output/preview_s7_e03_es.jpg`.
-- **Voz:** `voces_t7/s7_e03_voz.mp3` (72.54 s) a −14 LUFS; tiempos por palabra de Whisper en `voz_palabras.json`.
+- **Voz:** `voces_t7/s7_e03_voz.mp3` (72.58 s) a −14 LUFS; tiempos por palabra de Whisper en `voz_palabras.json`.
 - **Música:** «52 - The Perfect Girl (Instrumental) - Mareux» [T7 Top], en dos tramos.
   - Tramo A desde el inicio del archivo.
   - Tramo B cosido para que la elevación del archivo (98.60 s) caiga justo en el DROP (36.02 s, «¡Estás comparando…!»).
