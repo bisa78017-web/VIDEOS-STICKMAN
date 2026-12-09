@@ -2719,3 +2719,60 @@ node render.cjs --stills 1.6,4.6,12.6,19.2,21.4,26.8,31.4,36.2,39.9,46.6,50.8,61
 node render.cjs                       # -> output/s6_e05_sin_dinero_excusas_es.mp4
 python3 qc.py                         # ffprobe + mezcla + SFX clave + output/preview_s6_e05_es.jpg
 ```
+
+## 61. Temporada 6 · E06: ¿«SIN ENERGÍA»? ¡TRATAS TU CUERPO COMO BASURERO! — T6 PUNK, formato narrado de alto voltaje (español, 100 % original) (`s6_e06/`)
+
+- **Archivos:**
+  - Vídeo: `output/s6_e06_sin_energia_basurero_es.mp4` (71.3 s, 1080x1920, 30 fps; stickman a 12 fps).
+  - Hoja de contacto (6x2): `output/preview_s6_e06_es.jpg`.
+- **Voz:** `voces_t6/s6_e06_voz.mp3` (70.10 s) a −14 LUFS.
+- **Música:** «46 - Run - Hotline Miami» [T6 Punk], en dos tramos.
+  - Tramo A desde el inicio del archivo hasta el silencio.
+  - Tramo B cosido dentro del silencio, de modo que la entrada fuerte del tema (19.53 s del archivo) cae justo en el drop (33.36 s).
+  - Silencio seco de 31.00 a 32.42 s (−40 dB) tras «¿Uno?»; `EXACTO.` en negro a 32.42 s.
+  - La voz queda siempre 8.1–9.0 dB por encima de la música (−24.1..−26.7 dB); pausas −17/−16 dB; último segundo −11.8 dB.
+- **Ajuste a la voz real:** «¿Uno?» dura 30.54–30.92 s y «Exacto» suena en 32.50 s, así que el silencio va de 31.00 a 32.42 s (no 30.80–31.48). El drop de 33.36 s coincide con «No estás enfermo». La voz incluye además «Deja de buscar píldoras mágicas… sentado en el sofá» (44–50.3 s), que se cuenta en la pista con píldoras que estallan y un sofá que el personaje salta; el protocolo arranca en 54.4 s.
+- **Paleta:** carbón `#08090C`, lima `#B8FF00`, rojo `#FF1E27`, azul `#00D4FF`, crema `#F5F0E8` y oro `#FFB703`.
+- **Tipografía póster:**
+  - Día en staccato sobre crema/rojo: `CELULAR` (teléfono 6:00), `0 ML` de agua, la dona `+40 g` con los terrones que caen, y en la oficina `8 HRS ENCORVADO` / `3 CAFÉS`.
+  - Reloj `15:00` con batería al 10 % y la cita serif «no sé por qué ando tan agotado».
+  - `EXACTO.` lima sobre negro en el silencio.
+  - Póster Flip #1 rojo: `TU CUERPO HOY` (motor ahogado en humo, `BASURERO`) contra `LO QUE LE EXIGES` (pistones lima, `FERRARI`).
+  - Póster Flip #2 crema: `PROTOCOLO DE MAÑANA` + `SIN EXCUSAS`, `[ 2 VASOS AGUA ]` azul, `[ 10 MIN SOL ]` oro, `[ 20 MIN SUDOR ]` lima y sello `7 DÍAS`.
+  - Cierre: `AGUA · SOL · SUDOR` / `ENCIENDE EL MOTOR HOY` en barra lima.
+- **Entornos 3D (reglas extra: ricos y en capas):**
+  - **El salón:** parquet, alfombra manchada, papel pintado a rayas, persianas cerradas sobre la ciudad, TV «¿SIGUES VIENDO?», sillón de terciopelo, torre de pizzas, latas y papas, montaña de bolsas de basura, lámpara roja, carteles `NO MOLESTAR` y `GYM 0/30`; foco lima/rojo y batería `8%`.
+  - **La oficina:** moqueta, paneles de techo, persianas bajadas con el cartel `SOL: 0 MIN`, cubículos, monitor `REPORTE_FINAL_v9.xlsx`, planta muerta, dispensador `VACÍO`, impresora y las tres tazas de café con vapor.
+  - **El interrogatorio:** hormigón, espejo unidireccional, tablero `EVIDENCIA`, puerta de acero, LED `VASOS DE AGUA HOY`, cámara con luz REC, carpeta `EXPEDIENTE TU CUERPO`, jarra vacía y el vaso con polvo y telaraña; la lámpara se balancea tras el golpe en la mesa.
+  - **La pista nocturna:** tartán, calles, marcas, 40 vallas publicitarias, gradas, 5 torres de focos que se encienden en «fabrica», LED `ENERGÍA n%`, meta `ENERGÍA FABRICADA`; las bolsas BASURA/SOFÁ/AZÚCAR atadas que se cortan, las píldoras y el sofá «ESPERANDO…».
+  - **El paseo al amanecer:** tablones, arena, mar, barandilla, 9 palmeras, farolas, bancos, fuente `AGUA`, barras `20 MIN`, skyline, gaviotas y el sol.
+- **Física y cámara (reglas 7–9):**
+  - Hundido en el sillón con la lata; teclea con IK sobre el teclado, mira las persianas y tiembla con el café.
+  - Se sobresalta con el golpe en la mesa, se encoge, se encoge de hombros con «cero» y levanta un dedo con «¿uno?».
+  - Arranca agachado y corre de perfil (zancada 0.8 m, 0.2 s por paso) arrastrando las bolsas, que se cortan; salta el sofá con arco de 0.95 m y aterriza; la cámara siempre de lado o 3/4 de frente.
+  - Al amanecer, primerísimo plano de la cara con luz dorada; trota de perfil y termina con los brazos en alto.
+  - Primerísimos planos: la cara en el salón, el vaso vacío en el silencio y la cara al amanecer; sacudida de cámara en «rápido», el corte de las bolsas, el aterrizaje, «fabrica» y el golpe final.
+
+| Tiempo | Imagen | Audio |
+|---|---|---|
+| 0–7.86 s | El salón: batería `8%`, hundido en el sillón con la lata | Batería baja, latidos |
+| 7.86–12.78 s | Staccato: `CELULAR`, `0 ML`, la dona `+40 g` | Cortes, celular, vaso vacío, azúcar |
+| 12.78–19.0 s | La oficina: `8 HRS ENCORVADO`, `3 CAFÉS` | Teclado, tazas |
+| 19.0–23.74 s | Reloj `15:00`, batería 10 %, «no sé por qué ando tan agotado» | Tictac |
+| 23.74–31.0 s | Interrogatorio: golpe en la mesa, `VASOS DE AGUA HOY: 0`, «¿Uno?» | Mesa (23.79 s), zumbadores |
+| 31.0–33.36 s | Silencio seco sobre el vaso vacío; `EXACTO.` | −40 dB, golpe «exacto» (32.5 s) |
+| 33.36–39.5 s | DROP: Póster Flip #1 `BASURERO` / `FERRARI` | Drop, rugido de motor (38.4 s) |
+| 39.5–54.3 s | La pista: carrera de perfil, bolsas cortadas, píldoras, salto del sofá, focos `ENERGÍA = MOVIMIENTO` | Zancadas, bolsas, píldoras, salto, focos |
+| 54.3–63.96 s | Póster Flip #2 `PROTOCOLO DE MAÑANA`: agua, sol, sudor, `7 DÍAS` | Agua, sol, chisporroteo |
+| 63.96–71.3 s | El amanecer: cara dorada, batería a `100% OVERDRIVE`, trote y `ENCIENDE EL MOTOR HOY` | Siete días, carga, pasos, golpe final (69.95 s) |
+
+**Mezcla (QC sobre el MP4):** −12.8 LUFS integrados, pico −1.4 dBFS, voz (stem) −14.0 LUFS; música bajo la voz −26.7..−24.1 dB; la voz 8.1–9.0 dB por encima; SFX clave en 32.51 / 33.39 / 38.40 s (eventos 32.5 / 33.36 / 38.42); el pico del cierre cae en «hoy» (69.50 s), justo antes del golpe final (69.95 s). Tamaño 91.5 MB.
+
+```bash
+cd s6_e06
+npm install
+python3 audio.py                      # voz -14 LUFS, música en dos tramos con silencio seco y drop, SFX y subtítulos (falla si algo no cumple)
+node render.cjs --stills 1.0,9.0,10.7,13.9,17.6,21.5,27.2,31.6,36.8,47.95,57.3,68.6
+node render.cjs                       # -> output/s6_e06_sin_energia_basurero_es.mp4
+python3 qc.py                         # ffprobe + mezcla + SFX clave + output/preview_s6_e06_es.jpg
+```
