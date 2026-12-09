@@ -1,0 +1,22 @@
+# S6E05 — «¿"Sin Dinero"? ¡Tienes Internet y Excusas!» (Temporada 6 · Modo PUNK · `@liesyoutell2` + 3D Multicolor)
+
+## 0. REFERENCIAS Y FORMATO
+Estética ganadora de Temporada 5 (`referencias_t5/storyboard_liesyoutell2_ref1.jpg`, `ref2.jpg`, `ref3.jpg`): tipografía póster cinética + Poster Flips + paleta multicolor vibrante + **nuestro stickman 2D orgánico a 12 fps** en **entornos 3D ricos a 30 fps**.
+- Formato: **1080×1920 vertical (9:16), 30 fps** · Duración total: **`63.7 s`** (voz real `62.52 s`).
+- Voz obligatoria: **`voces_t6/s6_e05_voz.mp3`** (`62.52 s`, 48 kHz mono).
+- Música obligatoria: **`beats edit/45 - In The Face Of Evil - Magic Sword [T6 Punk].mp3`** (hustle synth épico desde `0.0 s`, Hard Silence Drop en `34.70–35.70 s` y clímax en `35.76 s`).
+- Salida final: `output/s6_e05_sin_dinero_excusas_es.mp4` + `output/preview_s6_e05_es.jpg`.
+
+## 1. PALETA MULTICOLOR PUNK
+1. **Negro Carbón (`#08090E`)** · 2. **Dorado Eléctrico (`#FFD000`)** · 3. **Turquesa Neón (`#00F0FF`)** · 4. **Rojo Señal (`#EC1D16`)** · 5. **Papel Crema (`#F5F0E8`)**.
+
+## 2. GUION Y SINCRONIZACIÓN VISUAL EXACTA (`0.0 s` → `63.7 s`)
+Usa Whisper (`s6_e05/voz_palabras.json`) sobre `voces_t6/s6_e05_voz.mp3`.
+- **`0.00–5.76 s` (Hook sarcástico):** *"¿No tienes dinero para empezar? ¡Claro! «Cuando tenga capital arranco», ¿verdad, tiburón?"* → Nuestro stickman sacando los bolsillos vacíos frente a un cofre cerrado `«CAPITAL»` mientras un sello crema imprime `«¿VERDAD, TIBURÓN?»` en serif cursiva roja.
+- **`5.76–20.55 s` (El historial del banco):** *"Mírate el historial del banco: no tienes dinero para un libro ni una herramienta, pero sí tienes para suscripciones que ni usas, para comida a domicilio, y para quemar el fin de semana tratando de impresionar gente. ¡NO TE FALTA CAPITAL, TE FALTA PRIORIDAD!"* → **Poster Flip #1 en Papel Crema `#F5F0E8`** estilo estado de cuenta / recibo gigante con cargos rojos bajando rápido (`LIBRO: $0 ✗` vs `SUSCRIPCIONES: -$45 ✓`, `DELIVERY: -$80 ✓`, `FIESTA: -$120 ✓`) → en `17.5 s`, golpe rojo/negro: `¡TE FALTA / PRIORIDAD!` con *camera-shake*.
+- **`20.55–35.76 s` (El superpoder gratis en la mano + HARD SILENCE DROP `34.70–35.70 s`):** *"Hoy tienes en la mano un teléfono con internet que te da más poder, más alcance y más herramientas gratis que las que tenía un millonario hace veinte años. Pero sigues esperando que alguien venga a financiarte las ganas. ¡EL CAPITAL SE CONSTRUYE, NO SE ESPERA!"* → **Extreme Close-Up** 3D del smartphone de nuestro stickman brillando en **Turquesa Neón y Dorado**, desplegando una red global de nodos y herramientas gratuitas que eclipsa una oficina gigante de 2005; en `34.70–35.70 s` silencio seco (**música a `-40 dB`**).
+- **`35.76–49.92 s` (Protocolo con $0 + DROP en `35.76 s`):** *"Nadie te va a dar dinero por tus ideas bonitas; te pagan por resolver problemas reales. Protocolo con cero dólares: elige UNA habilidad que el mercado pague, entrénala dos horas diarias durante treinta días usando todo lo que hoy es gratis, manda cincuenta mensajes reales ofreciendo tu trabajo."* → **DROP ÉPICO EN `35.76 s`!** Escena 3D de taller futurista turquesa/dorado: nuestro stickman con aura **Kintsugi dorada** forja una llave luminosa (`SOLUCIÓN REAL`), luego **Poster Flip #2 en Dorado Eléctrico `#FFD000` y Negro** mostrando los 3 pasos limpios (`[$0 · 1 HABILIDAD]` → `[2 HRS × 30 DÍAS]` → `[50 MENSAJES]`) disparando 50 avioncitos de luz turquesa hacia el horizonte 3D!
+- **`49.92–63.70 s` (Cierre callejero):** *"No te falta dinero, te falta calle, hambre y cero excusas. Guarda esto y arranca hoy con lo que tienes. Sígueme, mañana te quito la siguiente excusa."* → Travelling lateral **de perfil** del stickman caminando con determinación mientras detrás sus 50 mensajes se convierten en bloques dorados que levantan un negocio 3D luminoso + póster final: `PROTOCOLO $0` (turquesa) / `ARRANCA CON LO QUE TIENES` (negro sobre barra dorada).
+
+## 3. LAS 12 REGLAS + REGLA 12B
+Cumplir estrictamente las 12 reglas + 12b (safe-zone TikTok `left>=90, right>=150, top>=190, bottom>=300`, cero solapamiento con recibo/tarjetas/cabeza/piernas, tildes impecables, `depthTest` + rim-light, 12 fps orgánico, 3D rico 30 fps, caminatas de perfil, cero clipping, 2+ Extreme Close-Ups, camera-shake). Mezcla: voz `~-14.0 LUFS`, beat `45 - In The Face Of Evil` en `-23..-25 dB`, Hard Silence `-40 dB` en `34.70–35.70 s`, `voz >= +7.5 dB` siempre, SFX de caja registradora (`9–14 s`), impacto seco (`17.5 s`) y disparo de mensajes (`46–49 s`).

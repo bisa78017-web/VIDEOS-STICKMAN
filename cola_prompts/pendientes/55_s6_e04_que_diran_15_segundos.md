@@ -1,0 +1,22 @@
+# S6E04 — «¿"Qué Dirán"? ¡A Nadie Le Importas Tanto!» (Temporada 6 · Modo PUNK · `@liesyoutell2` + 3D Multicolor)
+
+## 0. REFERENCIAS Y FORMATO
+Estética ganadora de Temporada 5 (`referencias_t5/storyboard_liesyoutell2_ref1.jpg`, `ref2.jpg`, `ref3.jpg`): tipografía póster cinética + Poster Flips + paleta multicolor vibrante + **nuestro stickman 2D orgánico a 12 fps** en **entornos 3D ricos a 30 fps**.
+- Formato: **1080×1920 vertical (9:16), 30 fps** · Duración total: **`65.4 s`** (voz real `64.22 s`).
+- Voz obligatoria: **`voces_t6/s6_e04_voz.mp3`** (`64.22 s`, 48 kHz mono — risa burlona, «¡Bájate de la nube, celebridad!», «¡15 SEGUNDOS!» y «¡Qué negocio tan patético!»).
+- Música obligatoria: **`beats edit/44 - Overdrive - Lazerhawk [T6 Punk].mp3`** (energía synth rebelde desde `0.0 s`, Hard Silence Drop en `24.85–25.35 s` y explosión en `48.24 s`).
+- Salida final: `output/s6_e04_que_diran_15_segundos_es.mp4` + `output/preview_s6_e04_es.jpg`.
+
+## 1. PALETA MULTICOLOR PUNK
+1. **Negro Escenario (`#08070D`)** · 2. **Magenta Neón (`#FF007F`)** · 3. **Lima Ácido (`#C8FF00`)** · 4. **Papel Crema (`#F5F0E8`)** · 5. **Rojo Señal + Oro Kintsugi (`#EC1D16` / `#FFB703`)**.
+
+## 2. GUION Y SINCRONIZACIÓN VISUAL EXACTA (`0.0 s` → `65.4 s`)
+Usa Whisper (`s6_e04/voz_palabras.json`) sobre `voces_t6/s6_e04_voz.mp3`.
+- **`0.00–6.61 s` (Hook burlón):** *"¿Te da miedo el qué dirán? ¡Bájate de la nube, celebridad! ¡A nadie le importas tanto!"* → Estadio 3D magenta/negro con alfombra roja exagerada y flashes de cámaras sobre nuestro stickman con gafas de diva; en `2.51 s`, un pinchazo revienta la nube/alfombra y todo el estadio resulta ser de cartón cayendo al suelo (`¡A NADIE LE IMPORTAS TANTO!`).
+- **`6.61–19.27 s` (En qué piensa la gente):** *"Crees que tienes un estadio entero mirándote con lupa... La gente piensa en sus deudas, piensa en su ex, piensa en qué va a cenar esta noche. ¡NO EN TI!"* → 3 burbujas cómicas estilo `@liesyoutell2` sobre Papel Crema encima de siluetas caminando sin mirarlo (`[ DEUDAS ]`, `[ SU EX ]`, `[ ¿PIZZA O TACOS? ]`) → en `17.64 s`, **Poster Flip #1 en Magenta Neón `#FF007F`**: `¡NO EN TI!` gigante en lima ácido con *camera-shake*.
+- **`19.27–29.74 s` (15 SEGUNDOS + HARD SILENCE DROP `24.85–25.35 s`):** *"Si mañana publicas un video, lanzas tu proyecto o haces el ridículo, ¿sabes cuánto tiempo se van a acordar de ti?"* → silencio seco `24.85–25.35 s` (**música a `-40 dB`**) → `25.38 s`: *"¡QUINCE SEGUNDOS! Deslizan el dedo y se olvidaron de que existes."* → Reloj/cronómetro limpio gigante `00:15 → 00:00` en rojo/lima; en `27.0 s` un dedo gigante hace *swipe up* y la escena se desliza fuera de pantalla en 0.2 s!
+- **`29.74–48.24 s` (El negocio patético + los que se burlan están abajo):** *"¿Y tú vas a sacrificar tus sueños, tu dinero y tu futuro entero por no incomodar durante quince segundos a diez personas que ni siquiera admiras? ¡Qué negocio tan patético! Los que se burlan siempre están abajo..."* → Balanza gráfica inclinada brutalmente (`TU FUTURO ENTERO` vs `15 SEGUNDOS DE OPINIÓN`) + corte 3D vertical en dos pisos: abajo en penumbra siluetas riéndose en sofás; arriba en luz **Lima Ácido y Oro Kintsugi**, constructores trabajando concentrados sin mirar hacia abajo.
+- **`48.24–65.40 s` (Reto de hoy + Cierre imparable):** *"Reto de hoy: haz UNA cosa que te dé vergüenza. Sube ese video, manda ese mensaje, pregunta, intenta. Sobrevive a esos quince segundos y te vuelves imparable. ¡QUE HABLEN LO QUE QUIERAN! Sígueme si ya dejaste de vivir para el público."* → **DROP EN `48.24 s`!** **Extreme Close-Up** del dedo de nuestro stickman presionando un botón gigante brillante `[ PUBLICAR ]` → salen ondas expansivas magenta/lima/oro, el cronómetro `15s` estalla en confeti dorado y nuestro stickman camina **de perfil** libre e imparable con póster final: `SOBREVIVE 15 SEGUNDOS` (crema) / `QUE HABLEN LO QUE QUIERAN` (negro sobre barra lima ácido).
+
+## 3. LAS 12 REGLAS + REGLA 12B
+Cumplir estrictamente las 12 reglas + 12b (safe-zone TikTok `left>=90, right>=150, top>=190, bottom>=300`, cero solapamiento con tarjetas/cabeza/piernas, relojes limpios `x: 130..950`, tildes impecables, `depthTest` + rim-light, 12 fps orgánico, 3D rico 30 fps, caminatas de perfil, cero clipping, 2+ Extreme Close-Ups, camera-shake). Mezcla: voz `~-14.0 LUFS`, beat `44 - Overdrive` en `-23..-25 dB`, Hard Silence `-40 dB` en `24.85–25.35 s`, `voz >= +7.5 dB` siempre, SFX de flash de cámara (`1 s`), swipe rápido (`27 s`) y botón explosivo (`50 s`).

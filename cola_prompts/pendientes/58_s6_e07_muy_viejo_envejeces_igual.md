@@ -1,0 +1,22 @@
+# S6E07 — «¿"Muy Viejo"? ¡Vas a Envejecer Igual!» (Temporada 6 · Modo PUNK · `@liesyoutell2` + 3D Multicolor)
+
+## 0. REFERENCIAS Y FORMATO
+Estética ganadora de Temporada 5 (`referencias_t5/storyboard_liesyoutell2_ref1.jpg`, `ref2.jpg`, `ref3.jpg`): tipografía póster cinética + Poster Flips + paleta multicolor vibrante + **nuestro stickman 2D orgánico a 12 fps** en **entornos 3D ricos a 30 fps**.
+- Formato: **1080×1920 vertical (9:16), 30 fps** · Duración total: **`70.6 s`** (voz real `69.43 s`).
+- Voz obligatoria: **`voces_t6/s6_e07_voz.mp3`** (`69.43 s`, 48 kHz mono).
+- Música obligatoria: **`beats edit/47 - Miami Disco - Perturbator [T6 Punk].mp3`** (pulso eléctrico arrollador desde `0.0 s`, Hard Silence Drop en `23.15–23.58 s` y clímax en `38.82 s`).
+- Salida final: `output/s6_e07_muy_viejo_envejeces_igual_es.mp4` + `output/preview_s6_e07_es.jpg`.
+
+## 1. PALETA MULTICOLOR PUNK
+1. **Negro Carbón (`#08090E`)** · 2. **Amarillo Eléctrico (`#FFE600`)** · 3. **Rojo Alarma (`#FF1E27`)** · 4. **Azul Cobalto (`#1E5BFF`)** · 5. **Papel Crema + Oro Kintsugi (`#F5F0E8` / `#FFB703`)**.
+
+## 2. GUION Y SINCRONIZACIÓN VISUAL EXACTA (`0.0 s` → `70.6 s`)
+Usa Whisper (`s6_e07/voz_palabras.json`) sobre `voces_t6/s6_e07_voz.mp3`.
+- **`0.00–9.15 s` (Hook cómico):** *"¿Ya estoy muy viejo para empezar? ¡Por favor! ¡Tienes veinticinco o treinta años y hablas como si tuvieras noventa y ocho, abuelo!"* → Sobre Papel Crema, nuestro stickman joven (`25 AÑOS`) camina exageradamente encorvado con un bastón ridículo mientras cae el sello rojo `[ ¿ABUELO? ]` y en `5.0 s` tira el bastón de una patada.
+- **`9.15–17.86 s` (50 años por delante):** *"¿Te quedan cincuenta años de vida por delante y ya quieres tirar la toalla porque «se te pasó el tren»? ¡Qué excusa tan barata!"* → Barra de progreso de vida gigante azul/amarilla llena solo hasta el `30%` (`QUEDAN +50 AÑOS`) mientras un tren 3D pasa iluminado y nuestro stickman ve que el próximo tren viene justo detrás (`«se te pasó el tren»` en serif cursiva tachada).
+- **`17.86–38.82 s` (Matemática que duele + HARD SILENCE DROP `23.15–23.58 s`):** *"Escucha esta matemática simple que te va a doler: dentro de cinco años vas a tener cinco años más... ¡VAS A ENVEJECER IGUAL! La única diferencia es si llegas con el cuerpo, el negocio y la habilidad que querías, o sentado diciendo otra vez «ay, ya es muy tarde»."* → En `23.15–23.58 s` silencio seco (**música a `-40 dB`**) → **Poster Flip #1 en Amarillo Eléctrico `#FFE600` y Negro**: `+5 AÑOS` monumental + `¡VAS A ENVEJECER IGUAL!` con *camera-shake* → Split-screen 3D vertical/horizontal limpio (sin texto encima de las tarjetas!): izquierda azul frío sentado envejeciendo en el mismo sofá (`«ya es tarde»`) vs derecha oro/amarillo Kintsugi en la cima de un edificio construido en 5 años.
+- **`38.82–52.32 s` (Clímax: TE FRENA TU EGO + DROP en `38.82 s`):** *"¡LA EDAD NO TE FRENA, TE FRENA TU EGO! Te da vergüenza volver a ser principiante... Pero en un año nadie se acuerda cuándo empezaste, solo ven hasta dónde llegaste."* → **DROP EN `38.82 s`!** **Extreme Close-Up** de nuestro stickman quitándose una máscara/corona pesada llamada `[ EGO ]` y poniéndose una insignia humilde `[ DÍA 1 · PRINCIPIANTE ]` que empieza a brillar en oro y azul cobalto mientras sube escalones 3D **de perfil** (`MES 1 → MES 6 → MES 12`).
+- **`52.32–70.60 s` (Protocolo hoy + Cierre):** *"Elige hoy esa cosa que «hubieras querido empezar hace cinco años». Empiézala esta maldita tarde. En trescientos sesenta y cinco días te vas a dar las gracias. ¡El mejor día era ayer, el segundo mejor es HOY! Sígueme y deja de jubilarte antes de empezar."* → **Poster Flip #2 en Rojo Alarma `#FF1E27`**: `AYER` tachado en blanco / `HOY` gigante en amarillo eléctrico → **Extreme Close-Up** de una mano firmando `DÍA 1` sobre un calendario 3D `365 DÍAS` + póster final: `ENVEJECES IGUAL` (crema) / `EMPIEZA ESTA TARDE` (negro sobre barra amarilla).
+
+## 3. LAS 12 REGLAS + REGLA 12B
+Cumplir estrictamente las 12 reglas + 12b (safe-zone TikTok `left>=90, right>=150, top>=190, bottom>=300`, cero solapamiento con tarjetas/cabeza/piernas, relojes/números limpios `x: 130..950`, tildes impecables, `depthTest` + rim-light, 12 fps orgánico, 3D rico 30 fps, caminatas de perfil, cero clipping, 2+ Extreme Close-Ups, camera-shake). Mezcla: voz `~-14.0 LUFS`, beat `47 - Miami Disco` en `-23..-25 dB`, Hard Silence `-40 dB` en `23.15–23.58 s`, `voz >= +7.5 dB` siempre, SFX de tren (`13 s`), golpe seco (`23.6 s`) y máscara cayendo (`40 s`).

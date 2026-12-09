@@ -1,0 +1,23 @@
+# S6E03 — «¿"Sobrepensando"? ¡Estás Huyendo!» (Temporada 6 · Modo PUNK · `@liesyoutell2` + 3D Multicolor)
+
+## 0. REFERENCIAS Y FORMATO
+Estética ganadora de Temporada 5 (`referencias_t5/storyboard_liesyoutell2_ref1.jpg`, `ref2.jpg`, `ref3.jpg`): tipografía póster cinética + Poster Flips + paleta multicolor vibrante + **nuestro stickman 2D orgánico a 12 fps** en **entornos 3D ricos a 30 fps**.
+- Formato: **1080×1920 vertical (9:16), 30 fps** · Duración total: **`68.4 s`** (voz real `67.15 s`).
+- Voz obligatoria: **`voces_t6/s6_e03_voz.mp3`** (`67.15 s`, 48 kHz mono — incluye susurro rápido «¿y si falla? ¿y si se ríen?» y golpe seco «¡NI UNA!»).
+- Música obligatoria: **`beats edit/43 - Riot - Dance With The Dead [T6 Punk].mp3`** (urgencia rock-synth desde `0.0 s`, Hard Silence Drop en `25.15–26.05 s`, drop salvaje en `37.03 s`).
+- Salida final: `output/s6_e03_sobrepensando_huyendo_es.mp4` + `output/preview_s6_e03_es.jpg`.
+
+## 1. PALETA MULTICOLOR PUNK
+1. **Negro Carbón (`#08090E`)** · 2. **Naranja Eléctrico (`#FF5E00`)** · 3. **Azul Eléctrico (`#2563EB`)** · 4. **Amarillo Neón (`#FFE600`)** · 5. **Papel Crema + Oro Kintsugi (`#F5F0E8` / `#FFB703`)**.
+
+## 2. GUION Y SINCRONIZACIÓN VISUAL EXACTA (`0.0 s` → `68.4 s`)
+Usa Whisper (`s6_e03/voz_palabras.json`) sobre `voces_t6/s6_e03_voz.mp3`.
+- **`0.00–6.33 s` (Hook):** *"¿Sobrepensando? ¡No eres «muy analítico», estás paralizado de miedo, maestro!"* → Cuarto 3D azul eléctrico donde nuestro stickman está congelado en el centro rodeado de un laberinto giratorio de flechas y signos `?` mientras cae el sello `«MUY ANALÍTICO»` tachado en naranja.
+- **`6.33–19.75 s` (El disco rayado + guerras imaginarias):** *"Escucha el disco rayado en tu cabeza: ¿y si falla? ¿y si se ríen? ¿y si pierdo? ¿y si no sale perfecto? ¡Llevas dos años peleando guerras imaginarias en la ducha mientras tu vida real no se mueve ni un milímetro!"* → **Extreme Close-Up** de un disco de vinilo rayado girando frenético dentro de su cabeza con las 4 preguntas en serif cursiva saltando alrededor → corte a nuestro stickman dando espadazos al aire vacío contra sombras inexistentes mientras un odómetro 3D marca `[ AVANCE REAL: 0.0 mm ]`.
+- **`19.75–27.26 s` (Interrogatorio + HARD SILENCE DROP `25.15–26.05 s`):** *"¡Rápido! Dime una sola vez que darle vueltas a un problema durante tres semanas lo haya resuelto..."* → silencio brutal `25.15–26.05 s` (**música a `-40 dB`**) → `26.09 s`: **GRITO:** *"¡NI UNA!"* → **Poster Flip #1 en Naranja Eléctrico `#FF5E00`**: `¡NI UNA!` monumental en negro/amarillo con *camera-shake*.
+- **`27.26–37.03 s` (Huir con traje elegante):** *"Sobrepensar se siente como trabajo, pero es solo huir con traje elegante. Tu cerebro inventa cien catástrofes para mantenerte sentado donde no duele."* → **Poster Flip #2 en Papel Crema**: nuestro stickman corriendo en una rueda de hámster con una corbata elegante mientras carteles de catástrofes ficticias (`METEORITO`, `RIDÍCULO`, `FIN DEL MUNDO`) flotan inofensivos.
+- **`37.03–49.64 s` (Clímax + DROP en `37.03 s`):** *"¡LA ACCIÓN MATA LA ANSIEDAD! No vas a pensar tu salida de este hoyo. Tienes que MOVERTE para salir de él. Cinco minutos actuando te dan más claridad que cinco meses pensando."* → **DROP ROCK-SYNTH EN `37.03 s`!** Nuestro stickman con aura **Kintsugi dorada/naranja** salta fuera de un cráter 3D azul/negro rompiendo las nubes mentales a puñetazos (`5 MIN ACCIÓN > 5 MESES PENSANDO` en dos bloques limpios sin subtítulos encima!).
+- **`49.64–68.40 s` (Protocolo 10 minutos + Cierre):** *"Temporizador de diez minutos hoy. Escribe el peor escenario real. Escribe el paso más pequeño que puedes dar ahora mismo. Y hazlo antes de que tu mente empiece a negociar otra vez. ¡SAL DE TU CABEZA Y ENTRA A LA REALIDAD! Guarda esto. Sígueme y muévete ya."* → Temporizador limpio `10:00` en amarillo neón, **Extreme Close-Up** del lápiz tachando el miedo y marcando `PASO #1`, y nuestro stickman atravesando un marco luminoso **de perfil** saliendo de la cabeza-laberinto hacia un horizonte 3D brillante + póster final: `LA ACCIÓN MATA LA ANSIEDAD` (crema) / `MUÉVETE YA` (amarillo sobre naranja).
+
+## 3. LAS 12 REGLAS + REGLA 12B
+Cumplir estrictamente las 12 reglas + 12b (safe-zone TikTok `left>=90, right>=150, top>=190, bottom>=300`, cero solapamiento con tarjetas/cabeza/piernas, tildes impecables, `depthTest` + rim-light, 12 fps orgánico, 3D rico 30 fps, caminatas de perfil, cero clipping, 2+ Extreme Close-Ups, camera-shake). Mezcla: voz `~-14.0 LUFS`, beat `43 - Riot` en `-23..-25 dB`, Hard Silence `-40 dB` en `25.15–26.05 s`, `voz >= +7.5 dB` siempre, SFX de aguja de vinilo rayada (`9 s`), impacto seco (`26.09 s`) y temporizador (`50 s`).

@@ -1,0 +1,22 @@
+# S6E09 — «¿"No Te Apoyan"? ¡Cambia de Mesa!» (Temporada 6 · Modo PUNK · `@liesyoutell2` + 3D Multicolor)
+
+## 0. REFERENCIAS Y FORMATO
+Estética ganadora de Temporada 5 (`referencias_t5/storyboard_liesyoutell2_ref1.jpg`, `ref2.jpg`, `ref3.jpg`): tipografía póster cinética + Poster Flips + paleta multicolor vibrante + **nuestro stickman 2D orgánico a 12 fps** en **entornos 3D ricos a 30 fps**.
+- Formato: **1080×1920 vertical (9:16), 30 fps** · Duración total: **`67.5 s`** (voz real `66.32 s`).
+- Voz obligatoria: **`voces_t6/s6_e09_voz.mp3`** (`66.32 s`, 48 kHz mono).
+- Música obligatoria: **`beats edit/49 - Division Ruine - Carpenter Brut [T6 Punk].mp3`** (stomp épico oscuro desde `0.0 s`, Hard Silence Drop en `30.10–30.92 s` y drop potente en `32.09 s`).
+- Salida final: `output/s6_e09_cambia_de_mesa_es.mp4` + `output/preview_s6_e09_es.jpg`.
+
+## 1. PALETA MULTICOLOR PUNK
+1. **Negro Carbón (`#08090C`)** · 2. **Rojo Sangre (`#E51C23`)** · 3. **Cian Eléctrico (`#00E5FF`)** · 4. **Papel Crema (`#F5F0E8`)** · 5. **Oro Kintsugi (`#FFB703`)**.
+
+## 2. GUION Y SINCRONIZACIÓN VISUAL EXACTA (`0.0 s` → `67.5 s`)
+Usa Whisper (`s6_e09/voz_palabras.json`) sobre `voces_t6/s6_e09_voz.mp3`.
+- **`0.00–6.45 s` (Hook):** *"¿Tus amigos no te apoyan? ¿Se ríen cuando les cuentas tu meta? ¿Y qué demonios esperabas?"* → Mesa nocturna 3D azul/gris rodeada de 4 siluetas riéndose con burbujas `«jajaja»` mientras nuestro stickman apoya su plano luminoso sobre la mesa (Regla 9 `pull` real).
+- **`6.45–20.11 s` (La alarma en la cara):** *"Escucha la verdad que nadie te dice: cuando tú decides mejorar, les prendes una alarma en la cara a los que quieren seguir igual. Si tú sales del barro, ellos se quedan sin excusas. Por eso te jalan para abajo con «bromitas»."* → Al iluminarse nuestro stickman en oro, una luz de alarma roja gira sobre la mesa cegando a las siluetas cómodas; manos grises salen del barro intentando jalarlo hacia abajo con etiquetas en serif cursiva `«bromitas»`.
+- **`20.11–32.09 s` (Prueba de las 5 personas + HARD SILENCE DROP `30.10–30.92 s`):** *"¡Rápido! Piensa en las cinco personas con las que más hablas esta semana: ¿cuántas están construyendo el futuro que tú quieres? ¿Cuántas entrenan, leen, crean y se exigen de verdad?"* → silencio seco `30.10–30.92 s` (**música a `-40 dB`**) → `30.96 s`: *"Exacto."* → **Poster Flip #1 en Papel Crema `#F5F0E8`**: 5 siluetas alineadas (`#1 #2 #3 #4 #5`) marcándose con `[ ✗ ]` en rojo una por una; en `30.96 s`, corte negro con `EXACTO.` gigante.
+- **`32.09–48.23 s` (Clímax: NO PUEDES VOLAR EN LA JAULA + DROP en `32.09 s`):** *"¡NO PUEDES VOLAR CON GENTE QUE AMA LA JAULA! Si te sientas todos los días en una mesa donde solo se habla de chismes, quejas y fiestas, adivina en qué te vas a convertir en dos años. No los odies, no hagas drama... Simplemente ¡CAMBIA DE MESA!"* → **DROP EN `32.09 s`!** **Poster Flip #2 en Rojo Sangre `#E51C23`**: jaula abierta con pájaro/aura dorada saliendo disparada (`¡CAMBIA / DE MESA!`) + *camera-shake*. En `45.7 s`, nuestro stickman empuja su silla hacia atrás sin pelear, se levanta sereno con venas **Kintsugi doradas** y sale caminando **de perfil** por la puerta hacia luz cian y ámbar.
+- **`48.23–67.50 s` (La nueva mesa + Cierre):** *"Reduce el tiempo donde te apagan. Invierte esas dos horas en libros, proyectos, gimnasios y personas que te suban el estándar aunque al principio te sientas el más pequeño del cuarto. Mejor caminar solo hacia arriba que ir muy acompañado directo al promedio. Guarda esto, sígueme y elige bien tu mesa."* → **Extreme Close-Up** de la mano de nuestro stickman apoyándose en una mesa nueva iluminada en cian/oro llena de libros, planos y constructores luminosos → travelling final **de perfil** subiendo una escalera 3D dorada solitaria pero majestuosa + póster final: `SIN DRAMA · SIN ODIO` (crema) / `CAMBIA DE MESA` (oro sobre barra roja).
+
+## 3. LAS 12 REGLAS + REGLA 12B
+Cumplir estrictamente las 12 reglas + 12b (safe-zone TikTok `left>=90, right>=150, top>=190, bottom>=300`, cero solapamiento con las 5 siluetas/cabeza/piernas, tildes impecables, `depthTest` + rim-light, 12 fps orgánico, 3D rico 30 fps, caminatas de perfil, cero clipping en mesa/sillas, 2+ Extreme Close-Ups, camera-shake). Mezcla: voz `~-14.0 LUFS`, beat `49 - Division Ruine` en `-23..-25 dB`, Hard Silence `-40 dB` en `30.10–30.92 s`, `voz >= +7.5 dB` siempre, SFX de sirena corta (`11 s`), silla retrocediendo (`46 s`) y puerta cerrándose suave.
