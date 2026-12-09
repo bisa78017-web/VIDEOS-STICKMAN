@@ -2977,3 +2977,59 @@ node render.cjs --stills 1.4,3.8,11.6,17.4,25.2,31.3,33.4,38.4,41.6,47.2,53.5,64
 node render.cjs                       # -> output/s6_e09_cambia_de_mesa_es.mp4
 python3 qc.py                         # ffprobe + mezcla + SFX clave + output/preview_s6_e09_es.jpg
 ```
+
+## 65. Temporada 6 · E10 (GRAN FINAL): ¿«MAÑANA CAMBIO»? ¡MAÑANA NO EXISTE! — T6 PUNK, formato narrado de alto voltaje (español, 100 % original) (`s6_e10/`)
+
+- **Archivos:**
+  - Vídeo: `output/s6_e10_manana_no_existe_es.mp4` (66.3 s, 1080x1920, 30 fps; stickman a 12 fps).
+  - Hoja de contacto (6x2): `output/preview_s6_e10_es.jpg`.
+- **Voz:** `voces_t6/s6_e10_voz.mp3` (65.11 s) a −14 LUFS; tiempos por palabra de Whisper, afinados con la energía de la voz, en `voz_palabras.json`.
+- **Música:** «50 - Escape From Midwich Valley - Carpenter Brut» [T6 Punk], en dos tramos.
+  - Tramo A desde el inicio del archivo hasta el silencio.
+  - Tramo B cosido dentro del silencio, de modo que la explosión del 320.80 s del archivo cae justo en el drop (24.74 s, «¡Mañana no existe!»).
+  - Silencio seco de 23.85 a 24.70 s (−40 dB) tras «…igual que hoy».
+  - La voz queda siempre 8.1–8.2 dB por encima de la música (−27.0..−24.3 dB); pausas −17/−16 dB; último segundo −12.1 dB.
+- **Ajuste a la voz real:**
+  - Las 4 hojas del gancho caen con cada «Mañana…» real (0.04 / 2.02 / 3.14 / 4.68 s) y el sello `¡MENTIRA!` entra en 6.53 s.
+  - La cadena revienta en 60.75 s, con «cadena» (el prompt decía ~59.5 s).
+  - El golpe final cae en 64.95 s, con «excusas».
+- **Paleta:** negro `#07070B`, rojo alarma `#FF1E27`, amarillo eléctrico `#FFE600`, violeta `#9D4EDD`, crema `#F5F0E8` y oro `#FFB703`.
+- **Tipografía póster:**
+  - Gancho crema: el reloj de pared que corre y las 4 hojas de calendario `MAÑANA` («empiezo la dieta», «entreno (sin falta)», «suelto el celular», «lanzo mi proyecto»), tachadas por el sello `¡MENTIRA!`.
+  - El espejo: las etiquetas `YO DE MAÑANA` (violeta, sobre el reflejo) y `YO DE HOY` (amarillo), y el sello `= LA MISMA PERSONA`.
+  - La capa: las fichas doradas `✓ GANAS`, `✓ DISCIPLINA`, `✓ CERO MIEDO` que se tachan y salen volando; el sello `SPOILER:` + `MISMA PEREZA`.
+  - Póster Flip #1 rojo: la hoja `MAÑANA · algún día…` tachada y `¡MAÑANA / NO EXISTE!` en amarillo.
+  - Póster Flip #2 crema: el cheque del «Banco de las promesas» a «Mi yo del futuro» (la firma se escribe sola), el sello `SIN FONDOS` y las manos con venas kintsugi que lo parten; detrás, la hoja `EL ÚNICO DÍA · HOY`.
+  - La cadena: la cuenta regresiva `QUEDA DE ESTA HORA` y la lista `CIERRA LA PANTALLA` / `HAZ EL TRABAJO` / `CUMPLE LA PROMESA` con checks dorados.
+  - Cierre: `MAÑANA NO EXISTE` (crema) / `ROMPE LA CADENA HOY` (amarillo sobre barra roja), lejos de la cabeza y del puño.
+- **Entornos 3D (reglas extra: ricos y en capas):**
+  - **El cuarto de la procrastinación (violeta/negro):**
+    - La cama deshecha, el despertador `MAÑANA 07:00`, la mesa alta con la laptop (`MI PROYECTO · HOY`) y el celular que brilla.
+    - La ventana a la ciudad de noche con luna, el neón `MAÑANA`, notas amarillas «mañana / el lunes / en enero / luego» por todas partes, el calendario de pared tachado, el librero, la caja `DISCIPLINA (sin abrir)`, cables, alfombra con anillos de neón, planta y lámpara.
+    - El espejo de pie en la pared del fondo, con un nicho detrás donde vive el «yo de mañana»: idéntico, tirado en un puf con el celular.
+    - La capa roja de superhéroe en el piso y el bloque `MAÑANA 100 KG` con la argolla de la cadena.
+  - **El calendario infinito (cielo violeta/negro):** cientos de hojas `MAÑANA` flotando hasta el horizonte, más las tres cercanas `LUNES 7 · empiezo`, `PRÓXIMO MES 1 · ahora sí` y `ENERO 1 · año nuevo, yo nuevo`. Todas arden con un disolvente de píxeles y brasas. La meseta rota con rocas, columnas, hojas caídas, montañas y niebla; sube el monolito dorado `HOY` con reloj analógico (que gira y se clava en las 15:00) y pantalla LED roja `15:00`.
+  - **La cima al amanecer:** la plataforma hexagonal de oro con la aguja, los eslabones rotos en el suelo, nubes, crestas y picos, el sol multicolor con rayos y banderas roja, violeta y amarilla.
+- **Física y cámara (reglas 7–9):**
+  - Ante el espejo se deja caer en el puf (el cuerpo sobre el asiento, sin atravesarlo) con el celular.
+  - Acostado en la cama, se incorpora, salta con la capa, flota y cae sentado en el borde; la capa se desinfla en humo gris.
+  - En la meseta estira la mano hacia «mañana», mira arder las hojas, señala el reloj y apoya la mano en el costado del monolito (IK sobre la superficie).
+  - En la mesa alta: el celular bajo la mano, lo cierra de un golpe, teclea con las dos manos (IK en el teclado) y se endereza.
+  - Con «Rompe» se gira hacia la argolla y jala hacia arriba: la cadena queda tensa a su lado, nunca sobre la cara; revienta el eslabón del medio (sale girando entre chispas), la mitad de la argolla cae y rebota en el piso, y la mitad de la muñeca oscila como péndulo.
+  - Primerísimos planos: la cara del reflejo, la cara del héroe, el reloj del monolito, el celular y el teclado, y la cadena al reventar.
+  - Sacudida de cámara en `¡MENTIRA!`, la capa, el `SPOILER`, el drop, las hojas que arden, el monolito, `SIN FONDOS`, el rasgón, el golpe a la pantalla, el reventón y el golpe final.
+
+| Tiempo | Imagen | Audio |
+|---|---|---|
+| 0–7.62 s | Póster crema: el reloj que corre, 4 hojas `MAÑANA`, sello `¡MENTIRA!` | Hojas, tic-tac, sello (6.49 s) |
+| 7.62–13.3 s | El espejo: el «yo de mañana» en el puf; `YO DE MAÑANA` / `YO DE HOY` / `= LA MISMA PERSONA` | Brillo del espejo, notificaciones |
+| 13.3–23.85 s | La cama, la capa de superhéroe, las fichas doradas; `SPOILER: MISMA PEREZA` y la capa que se desinfla | Destello, checks, rayón de aguja, desinflado |
+| 23.85–24.74 s | Silencio seco | −40 dB (23.85–24.70 s) |
+| 24.74–25.95 s | Póster Flip #1 rojo: `¡MAÑANA NO EXISTE!` | Drop (24.74 s) |
+| 25.95–41.5 s | El calendario infinito que arde; sube el monolito `HOY` a las 15:00; arden `LUNES`, `PRÓXIMO MES` y `ENERO` | Fuego, el monolito, campana, tres quemas |
+| 41.5–48.3 s | Póster Flip #2 crema: el cheque, `SIN FONDOS`, las manos kintsugi lo parten: `HOY` | Firma, sello (44.12 s), rasgón |
+| 48.3–52.42 s | La mano sobre el monolito: «la única hora garantizada es ESTA» | Golpe de la hora |
+| 52.42–61.62 s | La mesa alta: cuenta regresiva, cierra la pantalla, teclea, la lista; la cadena revienta | Cadena tensa, golpe, teclado, reventón (60.75 s) |
+| 61.62–66.3 s | La cima dorada al amanecer, el puño en alto; `MAÑANA NO EXISTE` / `ROMPE LA CADENA HOY` | Póster final, golpe final (64.95 s) |
+
+**Mezcla (QC sobre el MP4):** −12.9 LUFS integrados, pico −2.8 dBFS, voz (stem) −14.0 LUFS; música bajo la voz −27.0..−24.3 dB; la voz 8.1–8.2 dB por encima. SFX clave (pico): `¡MENTIRA!` 6.40 s (el sello arranca en 6.49 s; evento 6.53), drop 24.76 s (24.74), la cadena 60.76 s (60.75) y golpe final 64.96 s (64.95). Tamaño 89.2 MB.
