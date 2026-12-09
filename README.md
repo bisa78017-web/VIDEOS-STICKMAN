@@ -2840,3 +2840,71 @@ node render.cjs --stills 1.0,8.6,10.6,13.6,21.2,27.6,32.0,40.6,46.0,53.8,60.4,69
 node render.cjs                       # -> output/s6_e07_muy_viejo_envejeces_igual_es.mp4
 python3 qc.py                         # ffprobe + mezcla + SFX clave + output/preview_s6_e07_es.jpg
 ```
+
+## 63. Temporada 6 · E08: ¿«UN DESCANSO»? ¡GÁNATE EL DESCANSO! — T6 PUNK, formato narrado de alto voltaje (español, 100 % original) (`s6_e08/`)
+
+- **Archivos:**
+  - Vídeo: `output/s6_e08_ganate_el_descanso_es.mp4` (74.0 s, 1080x1920, 30 fps; stickman a 12 fps).
+  - Hoja de contacto (6x2): `output/preview_s6_e08_es.jpg`.
+- **Voz:** `voces_t6/s6_e08_voz.mp3` (72.79 s) a −14 LUFS; números en cifras en los subtítulos (15, 40, 2, 10, 100 %, 90, 10).
+- **Música:** «48 - Knock Knock - Scattle» [T6 Punk], en dos tramos.
+  - Tramo A desde el inicio del archivo hasta el silencio.
+  - Tramo B cosido dentro del silencio, de modo que el golpe del 8.75 s del archivo cae justo en el drop (43.91 s, «¡Gánate el descanso!»).
+  - Silencio seco de 43.20 a 43.88 s (−40 dB) tras «igual de vacío»; golpe seco en el drop.
+  - La voz queda siempre 8.1–9.3 dB por encima de la música (−25.2..−27.6 dB); pausas −17/−16 dB; último segundo −12.1 dB.
+- **Ajuste a la voz real:**
+  - El hueco real tras «vacío» va de 43.43 a 43.88 s; el silencio seco se coloca en 43.20–43.88 s, como pedía el prompt, y el drop en 43.91 s.
+  - El tramo de 17.8 a 21.55 s («Y al final del día dices: uf, estoy agotadísimo») no va en el Póster Flip #1, sino en el sofá de noche con el celular sobre la cara. Así el póster crema dura 12 s en vez de 16 y la serif «uf, estoy agotadísimo» suena sobre la imagen del sofá.
+  - El reloj `10 HORAS` cae en «posponiendo una tarea» (28.95–29.9 s) y aplasta la cajita `TAREA: 1 HR` justo en «tarea».
+- **Paleta:** carbón `#08080C`, naranja `#FF5E00`, magenta `#FF006E`, crema `#F5F0E8`, oro `#FFB703` y blanco.
+- **Tipografía póster:**
+  - Gancho: la lista `HOY` con 5 casillas vacías y `[ 0 / 5 COMPLETADAS ]`.
+  - Póster Flip #1 crema: `TU JORNADA DE` + serif «alto rendimiento»; gráfico de barras `15m TRABAJO` diminuta (naranja), `40m PAUSA` (magenta, con el celular y el sello «merecida»), `120m CULPA` gigante negra con rayas magenta y el monigote tirado encima mirando el techo.
+  - Noche: serif «uf, estoy agotadísimo» e insignia `[ BATERÍA: 100% ]`.
+  - Escritorio: `CANSADO DE TRABAJAR` tachado y sello naranja `CANSADO DE EVITAR`; etiquetas `10 HORAS` / `TAREA: 1 HR`; `ESTRÉS PRODUCTIVO` tachado; medidor `CULPA ACUMULADA` hasta el 99 %.
+  - Dormitorio: la batería `VACÍO` que parpadea.
+  - Póster Flip #2 naranja/negro: `¡GÁNATE EL` / `DESCANSO!` con sacudida y el sofá con candado dorado.
+  - Taller: la pizarra `PENDIENTES DE HOY` con 5 checks dorados, la barra hasta `100%` y el sello `100% HECHO`; insignia `[ CULPA: 0% ]`.
+  - Enfoque: el temporizador `90:00 → 00:00` (naranja, oro al terminar), `[ SIN CELULAR ]` y `[ SIN PAUSITAS ]`.
+  - Cierre: `[ 5 / 5 HECHO ]`, la corona dorada `0% CULPA`, `90 MIN` / `ENFOQUE TOTAL` y `PRIMERO SUDOR / LUEGO SOFÁ` en barra naranja.
+- **Entornos 3D (reglas extra: ricos y en capas):**
+  - **El salón:**
+    - Paredes berenjena con moldura y un ventanal a la ciudad de noche con luna.
+    - El sofá enorme de terciopelo (tres cojines, respaldo, brazos, cojines naranja/oro y manta) y la mesita con latas y `PAPAS XXL`.
+    - Lámpara de pie naranja, plantas, alfombra de rayas, la pizarra `TAREAS HOY` (0/5 → 5/5), notas «MAÑANA / LUEGO / EL LUNES», pósteres `TRABAJA DURO` y «☾ 5 MIN MÁS», estantería con el trofeo que se vuelve de oro.
+    - El escritorio: la laptop con tapa articulada (reels o el informe en vivo), el celular `♥ 99+ REELS`, el cajón, la taza, la lámpara, la silla de oficina, la cajita `TAREA: 1 HR` y el reloj 3D `10 HORAS` con campanas.
+  - **El dormitorio:** la cama con edredón y almohada, el despertador `23:47 → 07:00`, la mesita con la lámpara, la ropa tirada, las pantuflas, la estantería, el escritorio y la ventana nocturna. Las 5 TAREAS PENDIENTES cuelgan del techo como tarjetas magenta y proyectan sombras en la pared; bajan y laten en «te pudre la cabeza de remordimiento».
+  - **El taller:** muro de ladrillo, suelo de piedra con franjas doradas, la pizarra de tareas (canvas en vivo), el neón `HECHO > PERFECTO`, el panel de herramientas, el banco de trabajo, cajas, barriles, 5 lámparas industriales naranjas que se encienden con cada check y un ventanal al atardecer.
+- **Física y cámara (reglas 7–9):**
+  - El héroe entra de perfil arrastrando los pies (3 pasos con IK), alza los brazos como en una tragedia y se desploma de espaldas en el sofá (1.55 s); se seca con la mano un sudor imaginario (gotas que saltan).
+  - Por la noche, acostado, sostiene el celular sobre la cara; con «uf» se tapa los ojos con el brazo.
+  - En el escritorio se sienta detrás de la mesa (las piernas quedan debajo), desliza reels, se agarra la cabeza; humo magenta de culpa sale de su cabeza; el reloj cae del techo y aplasta la cajita.
+  - En la cama, acostado bajo las tareas colgantes; con «te levantas» se sienta, vacío.
+  - En el taller camina 10 pasos de perfil junto a la pizarra y pone cada check con IK de la mano sobre su casilla.
+  - En el enfoque teclea, agarra el celular con IK y lo mete al cajón, y cierra la tapa de la laptop con la mano.
+  - Con la campana se levanta, camina de perfil al sofá y se tira en él como un rey, con la corona `0% CULPA`.
+  - Primerísimos planos: la cara del «uf», la cabeza humeante (CULPA ACUMULADA), la cara bajo las tareas, la cara en el silencio, la mano del check, la cara del enfoque y la tapa que se cierra.
+  - Sacudida de cámara en el desplome, el reloj que cae, el latido, el drop, el 100 %, la campana y el golpe final.
+
+| Tiempo | Imagen | Audio |
+|---|---|---|
+| 0–5.74 s | Salón de noche: entra arrastrando los pies, se desploma en el sofá, se seca el sudor; lista `[ 0 / 5 COMPLETADAS ]` | Pasos, golpe en el sofá (1.55 s), suspiro |
+| 5.74–17.8 s | Póster Flip #1 crema: `TU JORNADA DE` «alto rendimiento», barras `15m / 40m / 120m`, el monigote sobre la CULPA | Golpe de póster, bloques, notificación |
+| 17.8–21.55 s | Sofá de noche con el celular sobre la cara; «uf, estoy agotadísimo» | «Uf» |
+| 21.55–36.1 s | Escritorio: `CANSADO DE TRABAJAR` → `EVITAR`, humo de culpa, el reloj `10 HORAS` aplasta `TAREA: 1 HR`, `CULPA ACUMULADA` | Swipes, tachón, humo, tictac, reloj que cae (29.9 s), latido |
+| 36.1–43.91 s | Dormitorio: las tareas colgando, se sienta vacío, batería `VACÍO`; silencio seco | Corazón, alarma 07:00; −40 dB (43.20–43.88 s) |
+| 43.91–45.9 s | Póster Flip #2 naranja: `¡GÁNATE EL DESCANSO!` | Drop |
+| 45.9–54.1 s | Taller: 5 checks dorados de perfil, `100% HECHO`, `[ CULPA: 0% ]` | Pasos, 5 dings dorados (48.0–51.8 s), confeti |
+| 54.1–64.0 s | Enfoque: `90:00 → 00:00`, el celular al cajón, `[ SIN PAUSITAS ]`, cierra la laptop | Temporizador, cajón, laptop |
+| 64.0–74.0 s | La campana: el salón se inunda de oro, camina al sofá, corona `0% CULPA`, `90 MIN ENFOQUE TOTAL` / `PRIMERO SUDOR · LUEGO SOFÁ` | Campana limpia (64.0 s), pasos, golpe final (72.62 s) |
+
+**Mezcla (QC sobre el MP4):** −12.8 LUFS integrados, pico −2.7 dBFS, voz (stem) −14.0 LUFS; música bajo la voz −27.6..−25.2 dB; la voz 8.1–9.3 dB por encima. SFX clave (pico): el reloj que cae 29.62 s (el silbido de caída; el impacto, en el evento 29.9 s), drop 43.92 s (43.91), campana 64.50 s (la cola de la campana con los pasos hacia el sofá; evento 64.0) y golpe final 72.63 s (72.62). Tamaño 96.5 MB.
+
+```bash
+cd s6_e08
+npm install
+python3 audio.py                      # voz -14 LUFS, música en dos tramos con silencio seco y drop, SFX y subtítulos (falla si algo no cumple)
+node render.cjs --stills 1.4,4.6,15.6,19.8,25.2,30.2,37.6,42.6,44.9,50.9,58.1,71.0
+node render.cjs                       # -> output/s6_e08_ganate_el_descanso_es.mp4
+python3 qc.py                         # ffprobe + mezcla + SFX clave + output/preview_s6_e08_es.jpg
+```
