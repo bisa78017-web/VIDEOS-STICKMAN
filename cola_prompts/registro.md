@@ -52,3 +52,4 @@
 | 2026-12-09 06:08 UTC | 54_s6_e03_sobrepensando_huyendo.md | OK: output/s6_e03_sobrepensando_huyendo_es.mp4 (68.4 s, -13.6 LUFS, QC OK) | 027362f |
 | 2026-12-09 07:16 UTC | 55_s6_e04_que_diran_15_segundos.md | OK: output/s6_e04_que_diran_15_segundos_es.mp4 (65.4 s, -12.8 LUFS, QC OK) | c5d68cb |
 | 2026-12-09 10:04 UTC | 56_s6_e05_sin_dinero_excusas.md | OK: output/s6_e05_sin_dinero_excusas_es.mp4 (63.7 s, -12.6 LUFS, QC OK) | c3db3ff |
+| 2026-12-09 11:15 UTC | 57_s6_e06_sin_energia_basurero.md | OK: output/s6_e06_sin_energia_basurero_es.mp4 (71.3 s, -12.8 LUFS, QC OK) | 42c3baf |
