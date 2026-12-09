@@ -60,3 +60,4 @@
 | 2026-12-09 18:07 UTC | 62_s7_e01_no_estas_perdido.md | OK: output/s7_e01_no_estas_perdido_es.mp4 (64.1 s, -13.8 LUFS, QC OK) | f36f196 |
 | 2026-12-09 20:10 UTC | 63_s7_e02_equipo_caro_ganatelo.md | OK: output/s7_e02_equipo_caro_ganatelo_es.mp4 (73.7 s, -13.3 LUFS, QC OK) | d1001d7 |
 | 2026-12-09 21:31 UTC | 64_s7_e03_comparacion_fotos_falsas.md | OK: output/s7_e03_comparacion_fotos_falsas_es.mp4 (73.8 s, -13.3 LUFS, QC OK) | 97d3c27 |
+| 2026-12-09 22:12 UTC | 65_s7_e04_fin_de_semana_100_dias.md | OK: output/s7_e04_fin_de_semana_100_dias_es.mp4 (75.5 s, -13.0 LUFS, QC OK) | 44ead1e |
