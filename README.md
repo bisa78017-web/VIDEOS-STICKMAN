@@ -3033,3 +3033,59 @@ python3 qc.py                         # ffprobe + mezcla + SFX clave + output/pr
 | 61.62–66.3 s | La cima dorada al amanecer, el puño en alto; `MAÑANA NO EXISTE` / `ROMPE LA CADENA HOY` | Póster final, golpe final (64.95 s) |
 
 **Mezcla (QC sobre el MP4):** −12.9 LUFS integrados, pico −2.8 dBFS, voz (stem) −14.0 LUFS; música bajo la voz −27.0..−24.3 dB; la voz 8.1–8.2 dB por encima. SFX clave (pico): `¡MENTIRA!` 6.40 s (el sello arranca en 6.49 s; evento 6.53), drop 24.76 s (24.74), la cadena 60.76 s (60.75) y golpe final 64.96 s (64.95). Tamaño 89.2 MB.
+
+## 66. Temporada 7 · E01: ¿«SIN PROPÓSITO»? ¡SÍ SABES, PERO TE DA MIEDO! — T7 TOP, formato narrado de alto voltaje (español, 100 % original) (`s7_e01/`)
+
+- **Archivos:**
+  - Vídeo: `output/s7_e01_no_estas_perdido_es.mp4` (64.1 s, 1080x1920, 30 fps; stickman a 12 fps).
+  - Hoja de contacto (6x2): `output/preview_s7_e01_es.jpg`.
+- **Voz:** `voces_t7/s7_e01_voz.mp3` (62.90 s) a −14 LUFS; tiempos por palabra de Whisper en `voz_palabras.json`, corregidos a mano donde Whisper falló («fallar» 27.28 s, que no detectó, y «¡Exacto!» 30.94 s, que puso tarde).
+- **Música:** «51 - Metamorphosis (Instrumental) - INTERWORLD» [T7 Top], en dos tramos.
+  - Tramo A desde el golpe del 10.93 s del archivo hasta el silencio.
+  - Tramo B cosido de modo que el siguiente drop del archivo (54.84 s) cae justo en el DROP (34.02 s, «¡No estás perdido!»).
+  - Silencio seco de 30.35 a 30.90 s (−40 dB) antes de «¡Exacto!».
+  - La voz queda siempre 8.2–8.4 dB por encima de la música.
+- **Ajuste a la voz real:** las tres tarjetas se encienden con «hábito» (11.15 s), «conversación» (13.69 s) y «proyecto» (17.27 s); la bombilla estalla con «¡Exacto!» (30.94 s); la pirámide de 90 bloques se apila entre «difícil» y «seguidos» (48.96–50.51 s); el bloque `HOY` se asienta con «real» (58.72 s); el golpe final cae en 62.88 s.
+- **Paleta:** negro `#08080D`, violeta `#9D4EDD`, amarillo eléctrico `#FFE600`, rojo alarma `#FF1E27`, crema `#F5F0E8` y oro `#FFB703`.
+- **Tipografía póster:**
+  - Gancho: el sello `DEJA EL TEATRO` y la etiqueta `LO QUE SÍ SABES` sobre la puerta iluminada.
+  - Póster crema `SÍ SABES`: las tarjetas `[1] EL HÁBITO`, `[2] LA CONVERSACIÓN`, `[3] EL PROYECTO` (apagadas en gris hasta que la voz las nombra), cada una con su línea en serif cursiva.
+  - Póster rojo: `NO TE FALTA / CLARIDAD` (tachada) → `¡TE FALTA / CORAJE!` en amarillo sobre losa negra, con sacudida.
+  - El contrato dorado con la cláusula en serif y el sello rojo `GARANTÍA: 0% FALLO`; el reloj rojo de 5 segundos que cuenta 5 → 0.
+  - `EXACTO.` gigante en amarillo cuando estalla la bombilla.
+  - Póster Flip #1 rojo: la brújula plana que se clava y `¡NO ESTÁS / PERDIDO, / ESTÁS / COBARDE!`.
+  - La lupa: las fichas `✓ NO DUELE`, `✓ NO TE EXPONE`, `✓ NADIE TE JUZGA` y el sello `BUSCAR = ESCONDERTE`.
+  - La obra: el contador `DÍA 01 → DÍA 90` mientras se apila la pirámide.
+  - Póster Flip #2 amarillo y negro: `REGLA DE HOY` / `DEJA DE ENCONTRARTE` (tachado rojo) / `EMPIEZA A` / `CONSTRUIRTE` en losa negra, con bloquecitos dorados apilándose.
+  - Cierre: `DEJA EL TEATRO` (crema) / `CONSTRÚYETE HOY` (negro sobre barra amarilla), lejos de la cabeza y del puño.
+- **Entornos 3D (reglas extra: ricos y en capas):**
+  - **El teatro:** escenario de tablas con candilejas, proscenio dorado con escudo `T7`, telón principal de terciopelo rojo que se abre en el gancho, cortinas laterales recogidas y bambalina con borlas; telón de fondo pintado (cielo violeta con estrellas), luna, nubes y árboles de cartón con sus puntales; la tramoya con varas de luces, cuerdas, sacos de arena, escalera y «luz fantasma»; baúles `UTILERÍA` / `FRÁGIL` / `ACTO III` y perchero de vestuario; la platea en sombra.
+    - La brújula gigante sobre su trípode (la aguja gira loca y se clava hacia la puerta), la puerta iluminada con el neón `SALIDA` y la flecha de neón en el piso.
+    - El contrato dorado y el reloj de 5 s que bajan de la tramoya, la bombilla gigante que cuelga de su cable, la lupa de papel crema «buscando mi pasión», la follow-spot y los reflectores que barren el escenario.
+  - **La obra al amanecer:** terreno de tierra con losa de cimentación y varillas, grúa torre, andamios, sacos de cemento, carretilla, conos, vallas con balizas, el cartel `OBRA EN CONSTRUCCIÓN · responsable: TÚ`, el palé con los bloques que esperan y el skyline; el sol sale mientras se construye.
+    - La pirámide de 90 bloques dorados con vetas kintsugi (rótulos `DÍA 1 / 30 / 60 / 90`) y el neón `90 DÍAS`.
+- **Física y cámara (reglas 7–9):**
+  - El actor «perdido» con los brazos al cielo, se encoge de pánico ante la puerta y se lleva la mano a la frente bajo la follow-spot.
+  - Señala a cámara con «¡Rápido!», lee el contrato que baja (se mece hasta quedar quieto) y mira el reloj.
+  - Congelado en el silencio bajo la bombilla; con «¡Exacto!» se enciende a tope entre chispas y él se toca la cabeza.
+  - Agachado detrás de la lupa, solo asoma la cabeza por el borde del aro y se encoge cada vez que pasa un reflector.
+  - Acostado boca arriba en la tierra; de rodillas en el palé, las manos con venas de oro agarran el bloque por su cara (IK sobre la superficie, el actor por delante del bloque), se levanta y lo alza sobre la cabeza mientras los 90 bloques caen en su lugar uno a uno.
+  - En la cima, de pie sobre el bloque de la izquierda, baja el bloque `HOY` y lo asienta sobre el `DÍA 90` (las manos siguen la cara del bloque hasta soltarlo) y alza el puño.
+  - Primerísimos planos: el sello del contrato, el reloj de 5 s, la cara asomada tras la lupa, las manos en el bloque y el bloque `HOY`.
+  - Sacudida de cámara en la brújula clavada, el pánico, `CORAJE`, el sello, `¡EXACTO!`, el drop, `COBARDE`, la pirámide, `CONSTRUIRTE`, el bloque `HOY` y el golpe final.
+
+| Tiempo | Imagen | Audio |
+|---|---|---|
+| 0–10.0 s | El teatro: se abre el telón; la brújula se clava hacia la puerta `SALIDA`; `DEJA EL TEATRO`, `LO QUE SÍ SABES`; la mano en la frente bajo la follow-spot | Telón, trinquete, clavada, golpe de pánico, foco |
+| 10.0–20.08 s | Póster crema: `SÍ SABES` y las tres tarjetas que se encienden | Pops de las tarjetas |
+| 20.08–23.15 s | Póster rojo: `CLARIDAD` tachada → `¡TE FALTA CORAJE!` | Tachón, golpe |
+| 23.15–30.35 s | El contrato dorado baja: `GARANTÍA: 0% FALLO`; el reloj de 5 s | Papel, sello, tic-tac |
+| 30.35–30.90 s | Silencio seco bajo la bombilla apagada | −40 dB |
+| 30.90–34.02 s | La bombilla estalla: `EXACTO.` | Chispazo (30.94 s) |
+| 34.02–36.3 s | Póster Flip #1 rojo: `¡NO ESTÁS PERDIDO, ESTÁS COBARDE!` | Drop (34.02 s) |
+| 36.3–43.95 s | La lupa de papel y los reflectores; `✓ NO DUELE…`, `BUSCAR = ESCONDERTE` | Papel, barridos |
+| 43.95–51.55 s | La obra: acostado → las manos de oro agarran el bloque → la pirámide de 90 días | Agarre, 90 bloques |
+| 51.55–55.15 s | Póster Flip #2: `DEJA DE ENCONTRARTE / EMPIEZA A CONSTRUIRTE` | Flip, tachón, golpe |
+| 55.15–64.1 s | La cima al amanecer: el bloque `HOY`, el puño; `DEJA EL TEATRO` / `CONSTRÚYETE HOY` | Bloque (58.77 s), póster final, golpe final (62.88 s) |
+
+**Mezcla (QC sobre el MP4):** −13.8 LUFS integrados, pico −2.3 dBFS, voz (stem) −14.0 LUFS; música bajo la voz −26.8..−25.8 dB; la voz 8.2–8.4 dB por encima; último segundo −12.0 dB. SFX clave (pico): drop 34.03 s (34.02), `CONSTRUIRTE` 54.68 s (54.68) y golpe final 62.89 s (62.88); el chispazo de «¡Exacto!» arranca en 30.94 s (el pico medido, 30.65 s, es el último tic del reloj de 5 s). Tamaño 86.1 MB.
