@@ -3139,3 +3139,53 @@ python3 qc.py                         # ffprobe + mezcla + SFX clave + output/pr
 | 66.2–73.7 s | El taller con la cámara dorada: señala, el puño; `GÁNATE EL EQUIPO` / `USA LO QUE TIENES HOY` | Póster final, golpe final (72.34 s) |
 
 **Mezcla (QC sobre el MP4):** −13.3 LUFS integrados, pico −3.4 dBFS, voz (stem) −14.0 LUFS; música bajo la voz −27.8..−23.9 dB; la voz 8.1–9.8 dB por encima; último segundo −12.1 dB. SFX clave (pico): claqueta 4.20 s (4.20), drop 38.00 s (37.98), golpe metálico de la REGLA 50.25 s (50.24) y golpe final 72.36 s (72.34). Tamaño 95.7 MB.
+
+## 68. Temporada 7 · E03: ¿«COMPARÁNDOTE»? ¡TE ENVENENAS CON FOTOS FALSAS! — T7 TOP, formato narrado de alto voltaje (español, 100 % original) (`s7_e03/`)
+
+- **Archivos:**
+  - Vídeo: `output/s7_e03_comparacion_fotos_falsas_es.mp4` (73.8 s, 1080x1920, 30 fps; stickman a 12 fps).
+  - Hoja de contacto (6x2): `output/preview_s7_e03_es.jpg`.
+- **Voz:** `voces_t7/s7_e03_voz.mp3` (72.54 s) a −14 LUFS; tiempos por palabra de Whisper en `voz_palabras.json`.
+- **Música:** «52 - The Perfect Girl (Instrumental) - Mareux» [T7 Top], en dos tramos.
+  - Tramo A desde el inicio del archivo.
+  - Tramo B cosido para que la elevación del archivo (98.60 s) caiga justo en el DROP (36.02 s, «¡Estás comparando…!»).
+  - Silencio seco de 30.25 a 31.10 s (−40 dB) después de «¿en qué mejoró tu vida real?».
+  - La voz queda siempre 8.0–9.2 dB por encima de la música.
+- **Ajuste a la voz real:** el humo sale del teléfono con «veneno» (6.40 s); la etiqueta `[ ALQUILADO · $199/HR ]` cuelga con «alquilado» (12.45 s); el cuaderno `METAS` se cierra con «metas» (15.13 s); el Flip #1 entra en 19.12 s y el interruptor `METAS` pasa a `OFF` con «foto falsa» (20.78 s); la lámpara de interrogatorio cae con «¡Rápido!» (23.67 s); el impacto seco de «¡En NADA!» cae en 31.12 s; las 10 cuentas se dejan de seguir una a una entre 53.59 y 56.45 s; la cinta de meta se rompe con «carrera» (68.06 s); el golpe final cae en 72.62 s.
+- **Paleta:** negro profundo `#07070C`, magenta ácido `#FF006E`, cian eléctrico `#00E5FF`, rojo alarma `#FF1E27`, crema `#F5F0E8` y oro kintsugi `#FFB703`.
+- **Tipografía póster:**
+  - Póster crema `MÍRATE EL VENENO QUE TE METES`: el matraz de veneno con la etiqueta `♥ LIKES` y la calavera; el post `@vida.perfecta19` (`19 AÑOS`, ♥ 98.7K, `#rico #19años #mindset`) con la etiqueta roja colgando `[ ALQUILADO · $199/HR ]`.
+  - Póster Flip #1 magenta: `¡TE ARRUINASTE LA SEMANA POR UNA` / `FOTO FALSA` / `3 SEGUNDOS` y el interruptor `METAS` que pasa a `OFF`.
+  - Póster oscuro `¡EN NADA!`: la batería que cae de 100 % a 0 % y las etiquetas `ENERGÍA`, `ENFOQUE` y `GANAS` tachadas en rojo, con el sello `SIN GANAS`.
+  - En el *backstage*: `TU CAPÍTULO 1` sobre él, el sello `DEUDAS`, `FRACASOS` e `INICIO PAGADO`.
+  - Póster Flip #2 crema: `LIMPIEZA n/10` / `HOY MISMO` y la lista de 10 cuentas (`@lujo.diario`, `@cuerpo.filtro`, `@millonario19`…) que pasan de `[ DEJAR DE SEGUIR ✗ ]` a `ELIMINADA ✓`.
+  - Pista: la sombra lleva `HACE 30 DÍAS` y él `+1% HOY`.
+  - Cierre: `TÚ vs TÚ HACE 30 DÍAS` (crema) / `JUEGA TU PROPIO PARTIDO` (blanco sobre barra magenta).
+- **Entornos 3D (reglas extra: ricos y en capas):**
+  - **El cuarto tóxico:** piso de madera, alfombra, tiras de neón magenta/cian, ventana a la ciudad de noche, pósters `LUJO` y `#MINDSET`, el neón `LIKE ♥`, el contador LED `COMPARACIONES` que no para de subir y el reloj que gira.
+    - El sofá, la mesita, la lámpara de pie y la planta; el escritorio con la laptop, la lámpara de escritorio, el cuaderno dorado `METAS 2026` cuya tapa se cierra, el bote de basura y la lámpara de interrogatorio que baja del techo.
+  - **El *backstage* del cartel:** por delante, el cartel luminoso `vida perfecta` (atardecer, palmeras, coche, figura posando, ♥ 98.4K) con marquesina de bombillas y el neón `CAPÍTULO 20 · FILTRO`.
+    - Por detrás: el triplay, los listones y los tirantes, sacos de arena, facturas rojas pegadas (`PRÉSTAMO -$20.000 IMPAGO`, `LEASING AUTO $199/H DEUDA`, `ALQUILER VENCIDO`, `MOROSO`), la pila `FRACASO`, la caja `PROYECTOS FALLIDOS`, el trofeo, la bolsa de dinero `PAGÓ: PAPÁ`, trípodes de luz, la cámara en su trípode y cajas de producción.
+  - **La pista:** tartán con carriles y marcas `DÍA`, gradas, anuncios (`TÚ vs TÚ`, `+1% HOY`, `JUEGA TU PARTIDO`), reflectores magenta/cian, seis pantallas con *feeds* ajenos que se apagan con «¡Apaga!» y el arco `META: TU CARRERA` con la cinta y el marcador LED.
+- **Física y cámara (reglas 7–9):**
+  - En el cuarto, tose con el humo, cierra el cuaderno, camina **de perfil** hasta el sofá y se deja caer; en el interrogatorio mira hacia la lámpara.
+  - En el *backstage* camina por detrás del cartel y traga saliva; la cámara orbita **de perfil** desde el cartel perfecto hasta los soportes, las deudas y la bolsa de dinero.
+  - En la pista corre **de perfil** contra su sombra gris `HACE 30 DÍAS`, la alcanza con «uno por ciento» y la adelanta con «vas ganando», con el aura kintsugi dorada y cian; rompe la cinta con «carrera» y alza el brazo en el cierre.
+  - Primerísimos planos: la cara entre el humo, el cuaderno `METAS`, la cara bajo la lámpara en el silencio, la batería de energía, su cara de frente a la bolsa de dinero y la carrera hombro con hombro con la sombra.
+  - Sacudida de cámara en el Flip #1, «¡Rápido!», «¡En NADA!», el drop, los filtros, el Flip #2, «vas ganando», «¡Apaga!», la cinta, «sígueme» y el golpe final.
+
+| Tiempo | Imagen | Audio |
+|---|---|---|
+| 0–5.95 s | El cuarto tóxico: abre el teléfono y sale el humo venenoso magenta/verde hacia su cara | Humo, zumbido |
+| 5.95–13.45 s | Póster crema: el matraz de veneno; el post `@vida.perfecta19` y la etiqueta `[ ALQUILADO · $199/HR ]` | Flip, likes, obturador, etiqueta (12.70 s) |
+| 13.45–19.12 s | El cuarto: se siente basura, cierra el cuaderno `METAS`, camina de perfil al sofá; el reloj gira | Papel, tapa, pasos, tictac, sofá |
+| 19.12–23.6 s | Póster Flip #1 magenta: `FOTO FALSA / 3 SEGUNDOS`, `METAS` → `OFF` | Flip, golpe, interruptor |
+| 23.6–30.25 s | El interrogatorio: cae la lámpara; `¿EN QUÉ MEJORÓ TU VIDA REAL?` | Golpe, lámpara, conteo |
+| 30.25–31.10 s | Silencio seco bajo la lámpara | −40 dB |
+| 31.08–36.02 s | Póster oscuro `¡EN NADA!`: la batería cae a 0 %; `ENERGÍA`, `ENFOQUE`, `GANAS` tachadas | Impacto seco (31.12 s), descarga, batería muerta |
+| 36.02–51.06 s | El *backstage*: el cartel `CAPÍTULO 20 · FILTRO` por delante y, por detrás, soportes, `DEUDAS`, `FRACASOS`, la bolsa `PAGÓ: PAPÁ` | DROP (36.02 s), filtro, sellos, monedas, trago |
+| 51.06–57.4 s | Póster Flip #2 crema: `LIMPIEZA HOY MISMO`, 10 cuentas `[ DEJAR DE SEGUIR ✗ ]` → `ELIMINADA ✓` | Flip, diez clics de *unfollow* |
+| 57.4–69.3 s | La pista: corre contra la sombra `HACE 30 DÍAS`, la adelanta con `+1% HOY`; se apagan las pantallas; rompe la cinta | Zancadas, sello 30, adelanta, apagón, cinta (68.06 s) |
+| 69.3–73.8 s | En la meta, el brazo en alto: `TÚ vs TÚ HACE 30 DÍAS` / `JUEGA TU PROPIO PARTIDO` | Póster final, golpe final (72.62 s) |
+
+**Mezcla (QC sobre el MP4):** −13.3 LUFS integrados, pico −2.3 dBFS, voz (stem) −14.0 LUFS; música bajo la voz −26.8..−24.4 dB; la voz 8.0–9.2 dB por encima; último segundo −12.0 dB. SFX clave (pico): impacto de «¡En NADA!» 31.14 s (31.12), drop 36.04 s (36.02), cinta de meta 68.35 s (68.06) y golpe final 72.64 s (72.62). Tamaño 98.2 MB.
