@@ -54,3 +54,4 @@
 | 2026-12-09 10:04 UTC | 56_s6_e05_sin_dinero_excusas.md | OK: output/s6_e05_sin_dinero_excusas_es.mp4 (63.7 s, -12.6 LUFS, QC OK) | c3db3ff |
 | 2026-12-09 11:15 UTC | 57_s6_e06_sin_energia_basurero.md | OK: output/s6_e06_sin_energia_basurero_es.mp4 (71.3 s, -12.8 LUFS, QC OK) | 42c3baf |
 | 2026-12-09 12:24 UTC | 58_s6_e07_muy_viejo_envejeces_igual.md | OK: output/s6_e07_muy_viejo_envejeces_igual_es.mp4 (70.6 s, -12.8 LUFS, QC OK) | 6d5733a |
+| 2026-12-09 14:56 UTC | 59_s6_e08_ganate_el_descanso.md | OK: output/s6_e08_ganate_el_descanso_es.mp4 (74.0 s, -12.8 LUFS, QC OK) | f9e875d |
