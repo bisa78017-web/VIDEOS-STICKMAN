@@ -11,7 +11,7 @@ ROOT = os.path.dirname(HERE)
 BUILD = os.path.join(HERE, 'build')
 MP4 = os.path.join(ROOT, 'output', 's6_e05_sin_dinero_excusas_es.mp4')
 SHEET = os.path.join(ROOT, 'output', 'preview_s6_e05_es.jpg')
-TIMES = [1.8, 5.6, 8.0, 14.4, 18.2, 22.6, 26.2, 34.5, 42.6, 48.5, 53.0, 63.0]
+TIMES = [1.6, 4.6, 12.6, 19.2, 21.4, 26.8, 31.4, 36.2, 39.9, 46.6, 50.8, 61.2]
 SR = 48000
 
 
@@ -22,7 +22,7 @@ def probe():
     dur = float(r['format']['duration'])
     print(f"video {v['codec_name']} {v['width']}x{v['height']} {v['pix_fmt']} {v['r_frame_rate']} fps | audio {a['codec_name']} {int(a['bit_rate']) // 1000} kbps {a['sample_rate']} Hz | duración {dur:.3f} s")
     assert v['codec_name'] == 'h264' and v['pix_fmt'] == 'yuv420p' and (v['width'], v['height']) == (1080, 1920)
-    assert a['codec_name'] == 'aac' and abs(dur - 65.4) < 0.05
+    assert a['codec_name'] == 'aac' and abs(dur - 63.7) < 0.05
 
 
 def lufs(path):
@@ -51,7 +51,7 @@ def mix_check():
     print('SFX:', ' | '.join(f"{k} {d['t']} s {d['db']} dB" for k, d in tl['sfx'].items()))
     sfx = mono(os.path.join(BUILD, 'stem_sfx.wav'))
     hits = []
-    KEYS = ('no_', 'drop', 'segundos3', 'final')  # golpe de ¡NO EN TI!, el botón PUBLICAR (drop), el cronómetro que estalla, golpe final
+    KEYS = ('no_', 'drop', 'manda', 'final')  # impacto de ¡TE FALTA PRIORIDAD!, el martillazo del DROP, el disparo de los 50 mensajes, golpe final
     for k in KEYS:
         t0 = tl['ev'][k]; seg = np.abs(sfx[int((t0 - 0.6) * SR):int((t0 + 0.6) * SR)])
         hits.append(t0 - 0.6 + int(np.argmax(seg)) / SR)
