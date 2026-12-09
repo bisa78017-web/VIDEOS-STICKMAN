@@ -56,3 +56,4 @@
 | 2026-12-09 12:24 UTC | 58_s6_e07_muy_viejo_envejeces_igual.md | OK: output/s6_e07_muy_viejo_envejeces_igual_es.mp4 (70.6 s, -12.8 LUFS, QC OK) | 6d5733a |
 | 2026-12-09 14:56 UTC | 59_s6_e08_ganate_el_descanso.md | OK: output/s6_e08_ganate_el_descanso_es.mp4 (74.0 s, -12.8 LUFS, QC OK) | f9e875d |
 | 2026-12-09 16:17 UTC | 60_s6_e09_cambia_de_mesa.md | OK: output/s6_e09_cambia_de_mesa_es.mp4 (67.5 s, -12.8 LUFS, QC OK) | 52da44e |
+| 2026-12-09 17:14 UTC | 61_s6_e10_manana_no_existe.md | OK: output/s6_e10_manana_no_existe_es.mp4 (66.3 s, -12.9 LUFS, QC OK) | 7c9dca6 |
