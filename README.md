@@ -2548,3 +2548,69 @@ node render.cjs --stills 1.8,7.6,10.3,12.9,22,29.9,31.6,37,45.6,52.9,58,70
 node render.cjs                       # -> output/s6_e02_mala_suerte_matematica_es.mp4
 python3 qc.py                         # ffprobe + mezcla + SFX clave + output/preview_s6_e02_es.jpg
 ```
+
+
+## 58. Temporada 6 · E03: ¿«SOBREPENSANDO»? ¡ESTÁS HUYENDO! — T6 PUNK, formato narrado de alto voltaje (español, 100 % original) (`s6_e03/`)
+
+- **Archivos:**
+  - Vídeo: `output/s6_e03_sobrepensando_huyendo_es.mp4` (68.4 s, 1080x1920, 30 fps; stickman a 12 fps).
+  - Hoja de contacto (6x2): `output/preview_s6_e03_es.jpg`.
+- **Voz:** `voces_t6/s6_e03_voz.mp3` a −14 LUFS, pico real ≤ −0.8 dBFS.
+- **Música:** «43 - Riot - Dance With The Dead» [T6 Punk], en un solo tramo.
+  - Arranca en 62.705 s del archivo, así que la entrada salvaje del tema (99.735 s) cae exactamente en el DROP de 37.03 s.
+  - Silencio seco de 25.15 a 26.05 s; el golpe de «¡NI UNA!» entra con la voz.
+  - La voz queda siempre 8.2–9.4 dB por encima de la música; pausas −17/−16 dB; silencio seco a −40 dB; último segundo −12.0 dB.
+- **Paleta:** negro carbón `#08090E`, naranja eléctrico `#FF5E00`, azul eléctrico `#2563EB`, amarillo neón `#FFE600`, papel crema `#F5F0E8` y oro kintsugi `#FFB703`.
+- **Tipografía póster:**
+  - Bloques de 2–4 palabras en mayúsculas ultra negras, con claves en naranja, amarillo o azul.
+  - Sello `«MUY ANALÍTICO»` en serif cursiva, tachado en naranja.
+  - Las cuatro preguntas del miedo en serif cursiva, saltando alrededor del disco.
+  - Póster `¡NI UNA!` monumental, sello `¡ES HUIR!` y carteles `METEORITO`, `RIDÍCULO`, `FIN DEL MUNDO` y `DESPIDO`.
+  - Bloques limpios `5 MIN ACCIÓN` > `5 MESES PENSANDO`, sin subtítulos encima.
+  - Temporizador `10:00` y libreta: `PEOR ESCENARIO REAL:`, `MIEDO` tachado, `PASO #1:` y el sello `HAZLO HOY`.
+  - Título final: `LA ACCIÓN MATA LA ANSIEDAD` en crema y `MUÉVETE YA` en amarillo sobre barra naranja.
+  - Los subtítulos van arriba o abajo, nunca sobre la cabeza, las tarjetas ni el título final (regla 12b).
+- **Decorados 3D:**
+  - **La cabeza-laberinto:** sala azul eléctrico con tres anillos de muros con canto neón, flechas y signos `?` que giran alrededor de él, y pared con líneas naranjas y azules.
+  - **El marco de luz:** en el muro de la cabeza; al otro lado, el horizonte del amanecer (camino, colinas, árboles y sol).
+  - **El disco rayado:** tocadiscos gigante dentro del cráneo, con vinilo `MIEDO · LADO B · 33 RPM` que gira, brazo cromado con aguja que salta, bocinas y cables.
+  - **La ducha:** azulejos, regadera con chorro de agua, vapor, mampara, toallero, repisa, espejo empañado y el odómetro LED `AVANCE REAL 0.0 mm`.
+  - **El interrogatorio:** cuarto de concreto, mesa de metal, dos sillas y lámpara que se balancea y se apaga en el silencio.
+    - También: espejo-ventana, cámara de seguridad y el calendario `3 SEMANAS` que se llena de cruces.
+  - **El cráter:** hoyo azul y negro con grietas naranjas, rocas, tormenta mental al fondo y tres nubes (`¿Y SI FALLA?`, `RIDÍCULO`, `NO ESTOY LISTO`).
+- **Pósters 2D:**
+  - Naranja: `¡NI UNA!` con grietas.
+  - Crema: la rueda de hámster con él corriendo de corbata y las catástrofes que flotan sin tocarlo.
+  - Negro: el temporizador neón y el primerísimo plano del lápiz que tacha el miedo y marca `PASO #1`.
+  - La mente negocia («mejor mañana…») y se tacha.
+- **Física y cámara (reglas 7–9):**
+  - Congelado y temblando en el centro del laberinto.
+  - Corre en el sitio sobre el vinilo que gira y tropieza cuando raya la aguja.
+  - Pelea con espada contra sombras que se deshacen; la espada sigue a la mano.
+  - Sentado de verdad en la silla del interrogatorio.
+  - Salta fuera del cráter en parábola, aterriza y revienta cada nube con un gancho; las grietas kintsugi se encienden con el DROP.
+  - Sale de perfil por el marco de luz.
+  - Primerísimos planos de la aguja sobre el surco, de su cara y del lápiz; temblor en cada golpe.
+
+| Tiempo | Imagen | Audio |
+|---|---|---|
+| 0–6.25 s | Cabeza-laberinto: congelado entre flechas y `?`; sello `«MUY ANALÍTICO»` tachado | Sello, tachón |
+| 6.25–13.3 s | Primerísimo plano de la aguja; corre sobre el disco; las cuatro preguntas | Crujido del vinilo, aguja que raya (9 s), preguntas |
+| 13.3–19.62 s | La ducha: espadazos contra sombras; `AVANCE REAL 0.0 mm` | Espadazos, odómetro |
+| 19.62–25.85 s | Interrogatorio: lámpara, `3 SEMANAS`; silencio seco (25.15–26.05 s) | Golpe de «¡Rápido!», zumbido de la lámpara |
+| 25.85–27.2 s | Póster naranja `¡NI UNA!` | Golpe seco (25.86 s) |
+| 27.2–37.03 s | Póster crema: rueda de hámster, corbata, `¡ES HUIR!`, cien catástrofes | Rueda, catástrofes |
+| 37.03–49.55 s | DROP: salta fuera del cráter, revienta las nubes; `5 MIN ACCIÓN > 5 MESES PENSANDO` | Drop, puñetazos, bloques |
+| 49.55–61.45 s | Temporizador `10:00`, libreta: `MIEDO` tachado, `PASO #1`, «mejor mañana…» tachado | Temporizador (50 s), lápiz, tachón, sello |
+| 61.45–68.4 s | Sale de perfil por el marco de luz; `LA ACCIÓN MATA LA ANSIEDAD` / `MUÉVETE YA` | Marco de luz, golpe final (66.68 s) |
+
+**Mezcla (QC sobre el MP4):** −13.6 LUFS integrados, pico −1.7 dBFS, voz (stem) −14.0 LUFS; música bajo la voz −26.6..−25.4 dB; SFX clave en 25.86 / 37.04 / 41.45 / 66.71 s (eventos 25.87 / 37.03 / 41.44 / 66.68). Tamaño 91.8 MB.
+
+```bash
+cd s6_e03
+npm install
+python3 audio.py                      # voz -14 LUFS, música con silencio seco y drop, SFX y subtítulos (falla si algo no cumple)
+node render.cjs --stills 1.8,7.4,10.8,15.6,22.2,26.5,30.8,37.6,42,46.5,55.5,66
+node render.cjs                       # -> output/s6_e03_sobrepensando_huyendo_es.mp4
+python3 qc.py                         # ffprobe + mezcla + SFX clave + output/preview_s6_e03_es.jpg
+```
