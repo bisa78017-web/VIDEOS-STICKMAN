@@ -2667,3 +2667,55 @@ node render.cjs --stills 1.8,5.6,8,14.4,18.2,22.6,26.2,34.5,42.6,48.5,53,63
 node render.cjs                       # -> output/s6_e04_que_diran_15_segundos_es.mp4
 python3 qc.py                         # ffprobe + mezcla + SFX clave + output/preview_s6_e04_es.jpg
 ```
+
+## 60. Temporada 6 · E05: ¿«SIN DINERO»? ¡TIENES INTERNET Y EXCUSAS! — T6 PUNK, formato narrado de alto voltaje (español, 100 % original) (`s6_e05/`)
+
+- **Archivos:**
+  - Vídeo: `output/s6_e05_sin_dinero_excusas_es.mp4` (63.7 s, 1080x1920, 30 fps; stickman a 12 fps).
+  - Hoja de contacto (6x2): `output/preview_s6_e05_es.jpg`.
+- **Voz:** `voces_t6/s6_e05_voz.mp3` a −14 LUFS, pico real ≤ −0.8 dBFS.
+- **Música:** «45 - In The Face Of Evil - Magic Sword» [T6 Punk], en un solo tramo.
+  - Arranca en 18.28 s del archivo, así que la entrada fuerte del tema (54.04 s) cae exactamente en el drop de la forja (35.76 s).
+  - Silencio seco de 34.70 a 35.70 s (−40 dB); «nadie» entra con la voz.
+  - La voz queda siempre 8.2–9.0 dB por encima de la música (−24.3..−26.7 dB); pausas −17/−16 dB; último segundo −12.1 dB.
+- **Paleta:** carbón `#08090E`, oro eléctrico `#FFD000`, turquesa neón `#00F0FF`, rojo señal `#EC1D16` y crema `#F5F0E8`.
+- **Tipografía póster:**
+  - Póster crema: el estado de cuenta que sale de la ranura del banco (`LIBRO $0` y `HERRAMIENTA $0` tachados, `SUSCRIPCIONES −$45`, `COMIDA A DOMICILIO`, `FIESTAS`, `IMPRESIONAR`) con sello `SALDO: $0.00`.
+  - Póster negro/rojo: `¡NO TE FALTA` / `CAPITAL,` tachado / `TE FALTA` / `PRIORIDAD!`.
+  - Póster oro: `PROTOCOLO $0` con tres tarjetas (`[$0 · 1 HABILIDAD]`, `[2 HRS × 30 DÍAS]` con la cuadrícula de 30 días que se llena y sello `GRATIS`, `[50 MENSAJES]`).
+- **Entornos 3D (reglas extra: ricos y en capas):**
+  - **La bóveda:** suelo de mármol en damero, columnas, puerta redonda de bóveda con pernos y volante, neón `★ BANCO ★`, paredes de cajas de seguridad, reserva de oro tras barrotes, escritorio del gerente con lámpara verde, cordón de terciopelo y el cofre `CAPITAL` con candado.
+  - **La azotea:** parapeto, depósito de agua, aires acondicionados, antena con baliza, guirnalda de bombillas y plantas; el teléfono gigante con su interfaz y la red de 90 nodos turquesa que se expande hasta eclipsar la `OFICINA 2005`, que se apaga.
+  - **La sala de espera:** linóleo, fluorescentes que parpadean, puerta `INVERSORES` con cartel `CERRADO`, LED `TURNO: INVERSORES`, reloj de pared, revistas `MILLONARIOS HOY`, dispensador de agua, telarañas; la silla cae cuando se levanta y las luces se apagan en el silencio.
+  - **La forja:** suelo de chapa, panel de neón `TALLER · RESUELVE · COBRA`, tuberías, horno encendido, yunque, hologramas, cadenas y las burbujas «idea bonita ♥» que revientan; forja la llave `SOLUCIÓN REAL` y abre el candado `PROBLEMA REAL`, que se vuelve oro.
+  - **La calle al amanecer:** acera con CAFÉ, `SE RENTA` y TALLER, farolas, buzón, banco, rascacielos en capas y sol; los 50 avioncitos de luz con contador `✉ n/50 ENVIADOS`; 28 bloques dorados caen en el solar y levantan `TU NEGOCIO`.
+- **Física y cámara (reglas 7–9):**
+  - Se saca los bolsillos vacíos, se encoge de hombros, se apoya en el cofre (IK) y mira el reloj.
+  - Sostiene el teléfono con las dos manos (IK) mientras la red crece.
+  - Sentado esperando; se levanta, la silla cae y se gira en «no se».
+  - Martilla al ritmo del drop, toma la llave del yunque, camina tres pasos y la mete en el candado (IK); la llave sigue la mano en cada cuadro.
+  - Alza el teléfono y los aviones salen de su mano.
+  - Sale de perfil por la acera mientras los bloques encajan; la cámara sigue de lado y termina con los brazos en alto.
+
+| Tiempo | Imagen | Audio |
+|---|---|---|
+| 0–5.6 s | La bóveda: bolsillos vacíos, el cofre `CAPITAL`; sello «¿verdad, tiburón?» | Bolsillos, candado, sello |
+| 5.6–16.95 s | Póster crema: el estado de cuenta línea a línea hasta `SALDO: $0.00` | Impresora, tachones, cajas registradoras |
+| 16.95–20.3 s | Póster negro/rojo `¡NO TE FALTA CAPITAL, TE FALTA PRIORIDAD!` | Impacto seco (17.05 s), golpe de «prioridad» |
+| 20.3–29.4 s | La azotea: el teléfono, la red que crece, la `OFICINA 2005` se apaga: `[ OFICINA 2005 < TU TELÉFONO ]` | Encendido, red, apagón |
+| 29.4–35.76 s | Sala de espera: `[ ESPERANDO: ∞ ]`, se levanta, la silla cae; silencio seco (34.70–35.70 s) | Reloj, silla, luces |
+| 35.76–40.75 s | DROP: la forja, martillazos, la llave `SOLUCIÓN REAL` abre `PROBLEMA REAL`: `[ PROBLEMA RESUELTO = $ ]` | Drop, yunque, ideas que revientan, candado |
+| 40.75–49.75 s | Póster oro `PROTOCOLO $0`: las tres tarjetas, la cuadrícula de 30 días, `GRATIS` | Pasos del protocolo, días |
+| 49.75–52.9 s | La calle: 50 avioncitos y el contador `✉ 50/50 ENVIADOS` | Mensajes disparados (49.83 s) |
+| 52.9–63.7 s | Sale de perfil; los bloques levantan `TU NEGOCIO`; `PROTOCOLO $0` / `ARRANCA CON LO QUE TIENES` | Bloques, pasos, golpe final (62.3 s) |
+
+**Mezcla (QC sobre el MP4):** −12.6 LUFS integrados, pico −2.8 dBFS, voz (stem) −14.0 LUFS; música bajo la voz −26.7..−24.3 dB; la voz 8.2–9.0 dB por encima; SFX clave en 17.06 / 35.77 / 49.95 / 62.10 s (eventos 17.05 / 35.76 / 49.83 / 62.3). Tamaño 81.9 MB.
+
+```bash
+cd s6_e05
+npm install
+python3 audio.py                      # voz -14 LUFS, música con silencio seco y drop, SFX y subtítulos (falla si algo no cumple)
+node render.cjs --stills 1.6,4.6,12.6,19.2,21.4,26.8,31.4,36.2,39.9,46.6,50.8,61.2
+node render.cjs                       # -> output/s6_e05_sin_dinero_excusas_es.mp4
+python3 qc.py                         # ffprobe + mezcla + SFX clave + output/preview_s6_e05_es.jpg
+```
