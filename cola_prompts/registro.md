@@ -57,3 +57,4 @@
 | 2026-12-09 14:56 UTC | 59_s6_e08_ganate_el_descanso.md | OK: output/s6_e08_ganate_el_descanso_es.mp4 (74.0 s, -12.8 LUFS, QC OK) | f9e875d |
 | 2026-12-09 16:17 UTC | 60_s6_e09_cambia_de_mesa.md | OK: output/s6_e09_cambia_de_mesa_es.mp4 (67.5 s, -12.8 LUFS, QC OK) | 52da44e |
 | 2026-12-09 17:14 UTC | 61_s6_e10_manana_no_existe.md | OK: output/s6_e10_manana_no_existe_es.mp4 (66.3 s, -12.9 LUFS, QC OK) | 7c9dca6 |
+| 2026-12-09 18:07 UTC | 62_s7_e01_no_estas_perdido.md | OK: output/s7_e01_no_estas_perdido_es.mp4 (64.1 s, -13.8 LUFS, QC OK) | f36f196 |
