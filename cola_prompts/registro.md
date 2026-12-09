@@ -49,3 +49,4 @@
 | 2026-12-08 18:58 UTC | 51_s5_e10_tiempo_en_pantalla.md | OK: output/s5_e10_tiempo_en_pantalla_es.mp4 (67.4 s, -13.6 LUFS, QC OK) | 3e3a7a3 |
 | 2026-12-09 04:34 UTC | 52_s6_e01_autosabotaje_2am.md | OK: output/s6_e01_autosabotaje_2am_es.mp4 (70.7 s, -13.5 LUFS, QC OK) | 04ac598 |
 | 2026-12-09 05:14 UTC | 53_s6_e02_mala_suerte_matematica.md | OK: output/s6_e02_mala_suerte_matematica_es.mp4 (72.6 s, -13.3 LUFS, QC OK) | aceeebb |
+| 2026-12-09 06:08 UTC | 54_s6_e03_sobrepensando_huyendo.md | OK: output/s6_e03_sobrepensando_huyendo_es.mp4 (68.4 s, -13.6 LUFS, QC OK) | 027362f |
