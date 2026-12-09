@@ -2427,3 +2427,66 @@ node render.cjs --stills 3.5,9.3,13.2,18,23.8,28.5,32.5,36.6,40.5,45,52.2,60.1,6
 node render.cjs                       # -> output/s5_e10_tiempo_en_pantalla_es.mp4
 python3 qc.py                         # ffprobe + mezcla + SFX clave + output/preview_s5_e10_es.jpg
 ```
+
+## 56. Temporada 6 · E01: ¿«INSOMNIO»? ¡AUTOSABOTAJE A LAS 2 AM! — T6 PUNK, formato narrado de alto voltaje (español, 100 % original) (`s6_e01/`)
+
+- **Archivos:**
+  - Vídeo: `output/s6_e01_autosabotaje_2am_es.mp4` (70.7 s, 1080x1920, 30 fps; stickman a 12 fps).
+  - Hoja de contacto (6x2): `output/preview_s6_e01_es.jpg`.
+- **Voz:** `voces_t6/s6_e01_voz.mp3` a −14 LUFS, pico real ≤ −0.8 dBFS.
+- **Música:** «41 - Hydrogen - MOON» [T6 Punk], en dos tramos.
+  - Pulso nocturno hipnótico desde el primer cuadro; la entrada del tema (15.29 s del archivo) cae en 7.80 s, con los relojes en staccato.
+  - Silencio seco de 26.55 a 27.10 s, justo antes de «Exacto.».
+  - Segundo tramo desde 39.75 s: la entrada vuelve a caer como DROP en 43.88 s, sobre «un cerebro sin dormir».
+  - La voz queda siempre 8.3–10.0 dB por encima de la música; pausas −17/−16 dB; silencio seco a −40 dB; último segundo −12.7 dB.
+- **Paleta:** negro medianoche `#07070D`, violeta eléctrico `#9D4EDD`, rojo alarma `#FF1E27`, cian pantalla `#00E5FF`, papel crema `#F5F0E8` y oro kintsugi `#FFB703`.
+- **Tipografía póster:**
+  - Bloques de 2–4 palabras en mayúsculas ultra negras, con claves en rojo, amarillo o cian.
+  - Sello `«¿INSOMNIO?»` en serif cursiva roja; «insomnio» tachado antes de `¡ES AUTO / SABOTAJE!`.
+  - Marcadores `[ BRILLO: 100% ]`, `[ ENERGÍA: 0 ]`, `[ DISCIPLINA: 0 ]`, `[ ✈ MODO AVIÓN ]` y `[ PANTALLAS: 0 ]`.
+  - Relojes limpios `23:59 → 00:00 → 01:30 → 02:40`, regla `10 CM`, tres cafés, batería `30%`, cuadrícula `7 NOCHES ✓✓✓✓✓✓✓` y batería `30 → 100%`.
+  - Título final: `CARGADOR LEJOS` / `RECUPERA TUS NOCHES`, en amarillo sobre barra roja.
+  - Los subtítulos van arriba o abajo, nunca sobre la cabeza, las tarjetas ni el título final (regla 12b).
+- **Decorados 3D:**
+  - **Cuarto a las 2 AM:**
+    - Ventana a la ciudad (el cielo cambia en cada noche), cortinas y tiras LED violeta y cian.
+    - Cama con edredón violeta, cabecero acolchado y almohada; buró con reloj `02:00` y lámpara.
+    - Escritorio, silla, estante, pósters, alfombra y la mesa del cargador en la otra esquina.
+  - **Celular-casino:** vibra junto a la almohada, con holograma de tragamonedas (rodillos que se detienen, focos intermitentes, palanca).
+  - **Calle del día siguiente:** acera, edificios, café `☕ CAFÉ 24H`, parada de autobús, semáforo, farolas y cinco despertadores rojos que suenan en cadena.
+  - **Vacío del cerebro:** suelo de rejilla, plataforma con anillo, cerebro gigante con circunvoluciones, cortocircuitos en 2D y los letreros `MALAS DECISIONES`, `COMIDA BASURA` y `ME RINDO`.
+  - **Azotea al amanecer:** barandilla, torres con ventanas encendidas y el disco del sol.
+- **Pósters 2D:**
+  - Crema: los relojes en staccato y él sentado en la cama con el celular.
+  - Rojo alarma: cintas de peligro, batería que se vacía y `¡ES AUTO / SABOTAJE!` con temblor.
+  - Negro: `EXACTO.` con subrayado rojo.
+  - Violeta y crema: arranca el cable del celular y se le encienden las grietas kintsugi (`¡RECUPERA / TUS NOCHES!`).
+- **Física y cámara (reglas 7–9):**
+  - Sentado de verdad en la cama; acostado sobre el colchón, nunca atravesándolo.
+  - Camina de perfil como zombi entre las alarmas, y de perfil hasta el cargador, donde la mano conecta el celular con IK.
+  - Lee sentado con el libro entre las dos manos y luego mira al techo.
+  - Planos de perfil o 3/4, nunca desde atrás; dos primerísimos planos (cara iluminada y cerebro); temblor en cada golpe.
+
+| Tiempo | Imagen | Audio |
+|---|---|---|
+| 0–7.78 s | Primerísimo plano de la cara al 100 % de brillo, sello `«¿INSOMNIO?»`, reloj `02:00` | Notificaciones, sello (2.22 s) |
+| 7.78–15.95 s | Póster crema: relojes `00:00 → 01:30 → 02:40` | Relojes en staccato |
+| 15.95–19.0 s | Póster rojo: `¡ES AUTO / SABOTAJE!`, batería que se vacía | Golpe (15.97 s) |
+| 19.0–27.1 s | Acostado junto al celular-casino: regla `10 CM`, tragamonedas | Vibración, casino, silencio seco (26.55–27.10 s) |
+| 27.1–28.2 s | Póster negro `EXACTO.` | Golpe (27.11 s) |
+| 28.2–39.75 s | La calle: camina de perfil como zombi, 5 alarmas, 3 cafés, batería `30%` | Alarmas, cafés, batería |
+| 39.75–48.7 s | El cerebro en cortocircuito; DROP en 43.88 s; se arrodilla con «me rindo» | Cortocircuito, drop, chispazos |
+| 48.7–50.85 s | Póster violeta: arranca el cable, grietas de oro (`¡RECUPERA / TUS NOCHES!`) | Recupera (48.73 s) |
+| 50.85–64.45 s | Protocolo: cargador lejos, `✈ MODO AVIÓN`, libro, el techo, `7 NOCHES` y amanecer | Enchufe, modo avión, página, siete noches |
+| 64.45–70.7 s | Azotea al amanecer; batería `30 → 100%`; `CARGADOR LEJOS` / `RECUPERA TUS NOCHES` | Golpe final (69.5 s) |
+
+**Mezcla (QC sobre el MP4):** −13.5 LUFS integrados, pico −2.8 dBFS, voz (stem) −14.0 LUFS; música bajo la voz −28.3..−24.5 dB; SFX clave en 16.08 / 27.46 / 43.90 / 69.53 s (eventos 15.97 / 27.11 / 43.88 / 69.5). Tamaño 89.7 MB.
+
+```bash
+cd s6_e01
+npm install
+python3 audio.py                      # voz -14 LUFS, música con silencio seco y drop, SFX y subtítulos (falla si algo no cumple)
+node render.cjs --stills 1.8,6.5,12.9,18,23.8,32.2,42.5,45.6,49.6,54.3,61,68
+node render.cjs                       # -> output/s6_e01_autosabotaje_2am_es.mp4
+python3 qc.py                         # ffprobe + mezcla + SFX clave + output/preview_s6_e01_es.jpg
+```
