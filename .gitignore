@@ -225,3 +225,6 @@ s6_e09/build/
 s6_e10/build/
 !output/s6_e10_manana_no_existe_es.mp4
 !output/preview_s6_e10_es.jpg
+s7_e01/build/
+!output/s7_e01_no_estas_perdido_es.mp4
+!output/preview_s7_e01_es.jpg
