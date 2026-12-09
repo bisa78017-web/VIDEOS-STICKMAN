@@ -1,0 +1,22 @@
+# S7E01 — «¿"Sin Propósito"? ¡Sí Sabes, Pero Te Da Miedo!» (Temporada 7 · Modo PUNK · `@liesyoutell2` + 3D)
+
+## 0. REFERENCIAS Y FORMATO
+Estética ganadora de Temporadas 5–6 (`referencias_t5/storyboard_liesyoutell2_ref1.jpg`, `ref2.jpg`, `ref3.jpg`): tipografía póster cinética + Poster Flips + paleta multicolor vibrante + **nuestro stickman 2D orgánico a 12 fps** en **entornos 3D ricos a 30 fps**.
+- Formato: **1080×1920 vertical (9:16), 30 fps** · Duración total: **`64.1 s`** (voz real `62.87 s`).
+- Voz obligatoria: **`voces_t7/s7_e01_voz.mp3`** (`62.87 s`, 48 kHz mono).
+- Música obligatoria: **`beats edit/51 - Metamorphosis (Instrumental) - INTERWORLD [T7 Top].mp3`** (uno de los temas virales top de TikTok — drop hipnótico desde `0.0 s`, Hard Silence Drop en `30.35–30.90 s` y explosión en `34.02 s`).
+- Salida final: `output/s7_e01_no_estas_perdido_es.mp4` + `output/preview_s7_e01_es.jpg`.
+
+## 1. PALETA MULTICOLOR PUNK
+1. **Negro Carbón (`#08080D`)** · 2. **Violeta Neón (`#9D4EDD`)** · 3. **Amarillo Eléctrico (`#FFE600`)** · 4. **Rojo Alarma (`#FF1E27`)** · 5. **Papel Crema + Oro Kintsugi (`#F5F0E8` / `#FFB703`)**.
+
+## 2. GUION Y SINCRONIZACIÓN VISUAL EXACTA (`0.0 s` → `64.1 s`)
+Usa Whisper (`s7_e01/voz_palabras.json`) sobre `voces_t7/s7_e01_voz.mp3`.
+- **`0.00–8.05 s` (Hook):** *"¿No sabes qué hacer con tu vida? ¡Deja el teatro! ¡Sí sabes perfectamente qué hacer, solo que te da pánico hacerlo!"* → Escenario teatral 3D violeta/negro con telón rojo: nuestro stickman hace pose dramática de «perdido» con una brújula gigante que en realidad apunta con flecha enorme amarillo neón hacia una puerta iluminada justo detrás de él!
+- **`8.05–23.18 s` (Staccato de lo que SÍ sabes):** *"Escúchate bien: «no sé cuál es mi propósito». Pero SÍ sabes qué hábito te está destruyendo hoy, SÍ sabes qué conversación difícil llevas meses evitando, SÍ sabes qué proyecto te quema por dentro cada vez que te acuestas. ¡No te falta claridad, te falta CORAJE!"* → 3 tarjetas rápidas estilo `@liesyoutell2` sobre Papel Crema (`[1] EL HÁBITO`, `[2] LA CONVERSACIÓN`, `[3] EL PROYECTO`) encendiéndose en rojo/amarillo → en `20.14 s`, golpe rojo/amarillo `¡TE FALTA / CORAJE!` con *camera-shake*.
+- **`23.18–34.02 s` (Prueba en vivo + HARD SILENCE DROP `30.35–30.90 s`):** *"¡Rápido! Contéstame esto: si mañana te garantizaran por escrito que NO puedes fallar, ¿qué empezarías en los próximos cinco segundos?"* → pausa seca `30.35–30.90 s` (**música a `-40 dB`**) → `30.94 s`: *"Exacto. Se te vino a la cabeza AL INSTANTE."* → **Extreme Close-Up** de un contrato dorado `[ GARANTÍA: 0% FALLO ]` + reloj 5 segundos; en `30.94 s` una bombilla gigante **Amarillo Eléctrico** estalla sobre la cabeza del stickman con `EXACTO.` gigante.
+- **`34.02–43.98 s` (Clímax: ¡NO ESTÁS PERDIDO, ESTÁS COBARDE! + DROP en `34.02 s`):** *"¡NO ESTÁS PERDIDO, ESTÁS COBARDE! Dices «todavía estoy buscando mi pasión» porque buscar no duele, buscar no te expone y nadie puede juzgarte mientras «buscas»."* → **DROP EN `34.02 s`!** **Poster Flip #1 en Rojo Alarma `#FF1E27`**: `¡NO ESTÁS PERDIDO / ESTÁS COBARDE!` con *camera-shake* → nuestro stickman escondido detrás de una lupa gigante de papel crema que dice en serif cursiva `«buscando mi pasión»`.
+- **`43.98–64.10 s` (Construirte 90 días + Cierre):** *"El propósito no cae del cielo mirando el techo. El propósito se descubre metiendo las manos en algo difícil durante noventa días seguidos. Regla de hoy: deja de «encontrarte» y empieza a CONSTRUIRTE. Elige esa cosa que te acaba de venir a la cabeza y dale una hora real hoy mismo. Guarda esto, sígueme y deja de hacerte el perdido."* → **Poster Flip #2 en Amarillo Eléctrico y Negro**: `ENCONTRARTE` tachado en rojo / `CONSTRUIRTE` gigante → **Extreme Close-Up** de las manos con venas **Kintsugi doradas** agarrando bloques 3D luminosos levantando una estructura monumental de `90 DÍAS` + póster final: `DEJA EL TEATRO` (crema) / `CONSTRÚYETE HOY` (negro sobre barra amarilla).
+
+## 3. LAS 12 REGLAS + REGLA 12B
+Cumplir estrictamente las 12 reglas + 12b (safe-zone TikTok `left>=90, right>=150, top>=190, bottom>=300`, cero solapamiento con tarjetas/cabeza/piernas, tildes impecables `ÁÉÍÓÚÑ¿¡`, `depthTest` + rim-light, 12 fps orgánico, 3D rico 30 fps, caminatas de perfil, cero clipping, 2+ Extreme Close-Ups, camera-shake). Mezcla: voz `~-14.0 LUFS`, beat `51 - Metamorphosis` en `-23..-25 dB`, Hard Silence `-40 dB` en `30.35–30.90 s`, `voz >= +7.5 dB` siempre, SFX de telón, chispazo de bombilla (`30.94 s`) e impacto seco (`34.02 s`).

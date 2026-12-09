@@ -1,0 +1,22 @@
+# S7E02 — «¿"Mejor Equipo"? ¡Gánatelo Primero!» (Temporada 7 · Modo PUNK · `@liesyoutell2` + 3D)
+
+## 0. REFERENCIAS Y FORMATO
+Estética ganadora de Temporadas 5–6 (`referencias_t5/storyboard_liesyoutell2_ref1.jpg`, `ref2.jpg`, `ref3.jpg`): tipografía póster cinética + Poster Flips + paleta multicolor vibrante + **nuestro stickman 2D orgánico a 12 fps** en **entornos 3D ricos a 30 fps**.
+- Formato: **1080×1920 vertical (9:16), 30 fps** · Duración total: **`73.7 s`** (voz real `72.50 s`).
+- Voz obligatoria: **`voces_t7/s7_e02_voz.mp3`** (`72.50 s`, 48 kHz mono — risa burlona espectacular en «¿verdad, director?» y «atleta olímpico»).
+- Música obligatoria: **`beats edit/31 - The Rebel Path Cello - Cyberpunk 2077 [T5 Punk].mp3`** (top reutilizado de máxima pegada punk — Hard Silence Drop en `48.85–50.20 s` y drop feroz en `37.98 s` y `50.24 s`).
+- Salida final: `output/s7_e02_equipo_caro_ganatelo_es.mp4` + `output/preview_s7_e02_es.jpg`.
+
+## 1. PALETA MULTICOLOR PUNK
+1. **Negro Carbón (`#08090D`)** · 2. **Rojo Señal (`#EC1D16`)** · 3. **Cian Neón (`#00E5FF`)** · 4. **Amarillo Peligro (`#FFE600`)** · 5. **Papel Crema + Oro Kintsugi (`#F5F0E8` / `#FFB703`)**.
+
+## 2. GUION Y SINCRONIZACIÓN VISUAL EXACTA (`0.0 s` → `73.7 s`)
+Usa Whisper (`s7_e02/voz_palabras.json`) sobre `voces_t7/s7_e02_voz.mp3`.
+- **`0.00–10.76 s` (Hook burlón):** *"¿Cuando tenga mejor equipo empiezo? ¡Claro! Cuando tengas la cámara de cine, la laptop nueva y el escritorio de revista, ¿verdad, director?"* → Estudio 3D de lujo exagerado con cámara gigante, luces cian/rojas y silla de director; nuestro stickman posa con claqueta vacía mientras cae el sello crema `«¿VERDAD, DIRECTOR?»` en serif cursiva roja.
+- **`10.76–26.98 s` (Staccato de las compras inútiles):** *"Mírate bien: te compraste tenis de doscientos dólares y llevas tres meses sin correr ni un kilómetro, atleta olímpico. Te compraste la libreta cara y tiene dos páginas escritas. Quieres micrófono de estudio y no has grabado ni un audio con el celular que tienes en la mano."* → 3 flashcards cómicas sobre Papel Crema `#F5F0E8`: tenis con etiqueta `$200` cubiertos de telarañas (`0 KM`), libreta dorada casi en blanco (`2 PÁGS`), y micrófono de cine vs celular esperando (`0 AUDIOS`).
+- **`26.98–37.98 s` (Procrastinación con tarjeta):** *"¡QUIERES EL DISFRAZ DE PROFESIONAL ANTES DE HACER EL TRABAJO DE NOVATO! Comprar cosas nuevas te da la ilusión de que avanzaste, pero es solo procrastinación con tarjeta de crédito."* → **Poster Flip #1 en Rojo Señal `#EC1D16`**: tarjeta de crédito gigante siendo deslizada mientras un contador marca `[ AVANCE REAL: 0% ]` + *camera-shake*.
+- **`37.98–50.24 s` (Clímax: BASURA PRESTADA + HARD SILENCE DROP `48.85–50.20 s`):** *"¡DESPIERTA! Los mejores empezaron con basura prestada, con mala luz, con ruido de fondo y con mil errores. No es la herramienta la que hace al maestro... ¡es el HAMBRE!"* → **DROP CELLO PUNK EN `37.98 s`!** Taller 3D humilde con una sola lámpara parpadeando: nuestro stickman con venas **Kintsugi doradas** graba/crea apasionado usando solo un celular barato y herramientas simples mientras atrás el logo de su obra crece gigante en amarillo/cian → silencio seco `48.85–50.20 s` (**música a `-40 dB`**).
+- **`50.24–73.70 s` (Regla de acero 30 días + Cierre):** *"Regla de acero desde hoy: gánate el equipo caro con resultados hechos con el equipo barato. Treinta días seguidos o diez entregas reales usando SOLO lo que ya tienes hoy... ¡USA LO QUE TIENES Y ARRÁNCALO HOY! Guarda esto, sígueme, mañana te rompo otra excusa."* → **Poster Flip #2 en Amarillo Peligro `#FFE600` y Negro**: `30 DÍAS · 10 ENTREGAS` → **Extreme Close-Up** de la mano agarrando el equipo básico que al completar las 10 entregas (`1 → 10 ✓`) se transforma por *Match Cut* en equipo pro dorado 3D + póster final: `GÁNATE EL EQUIPO` (crema) / `USA LO QUE TIENES HOY` (amarillo sobre rojo).
+
+## 3. LAS 12 REGLAS + REGLA 12B
+Cumplir estrictamente las 12 reglas + 12b (safe-zone TikTok `left>=90, right>=150, top>=190, bottom>=300`, cero solapamiento con tarjetas/cabeza/piernas, tildes impecables `ÁÉÍÓÚÑ¿¡`, `depthTest` + rim-light, 12 fps orgánico, 3D rico 30 fps, caminatas de perfil, cero clipping, 2+ Extreme Close-Ups, camera-shake). Mezcla: voz `~-14.0 LUFS`, beat `31 - The Rebel Path Cello` en `-23..-25 dB`, Hard Silence `-40 dB` en `48.85–50.20 s`, `voz >= +7.5 dB` siempre, SFX de claqueta (`4 s`), caja registradora (`34 s`) y golpe metálico (`50.24 s`).
