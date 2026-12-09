@@ -47,3 +47,4 @@
 | 2026-12-08 16:25 UTC | 49_s5_e08_sin_motivacion_videos.md | OK: output/s5_e08_sin_motivacion_videos_es.mp4 (64.7 s, -12.7 LUFS, QC OK) | e8fbf75 |
 | 2026-12-08 18:32 UTC | 50_s5_e09_jugando_a_la_oficina.md | OK: output/s5_e09_jugando_a_la_oficina_es.mp4 (68.9 s, -13.2 LUFS, QC OK) | 4cde077 |
 | 2026-12-08 18:58 UTC | 51_s5_e10_tiempo_en_pantalla.md | OK: output/s5_e10_tiempo_en_pantalla_es.mp4 (67.4 s, -13.6 LUFS, QC OK) | 3e3a7a3 |
+| 2026-12-09 04:34 UTC | 52_s6_e01_autosabotaje_2am.md | OK: output/s6_e01_autosabotaje_2am_es.mp4 (70.7 s, -13.5 LUFS, QC OK) | 04ac598 |
