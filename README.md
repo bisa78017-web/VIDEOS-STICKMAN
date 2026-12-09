@@ -3089,3 +3089,53 @@ python3 qc.py                         # ffprobe + mezcla + SFX clave + output/pr
 | 55.15–64.1 s | La cima al amanecer: el bloque `HOY`, el puño; `DEJA EL TEATRO` / `CONSTRÚYETE HOY` | Bloque (58.77 s), póster final, golpe final (62.88 s) |
 
 **Mezcla (QC sobre el MP4):** −13.8 LUFS integrados, pico −2.3 dBFS, voz (stem) −14.0 LUFS; música bajo la voz −26.8..−25.8 dB; la voz 8.2–8.4 dB por encima; último segundo −12.0 dB. SFX clave (pico): drop 34.03 s (34.02), `CONSTRUIRTE` 54.68 s (54.68) y golpe final 62.89 s (62.88); el chispazo de «¡Exacto!» arranca en 30.94 s (el pico medido, 30.65 s, es el último tic del reloj de 5 s). Tamaño 86.1 MB.
+
+## 67. Temporada 7 · E02: ¿«MEJOR EQUIPO»? ¡GÁNATELO PRIMERO! — T7 PUNK, formato narrado de alto voltaje (español, 100 % original) (`s7_e02/`)
+
+- **Archivos:**
+  - Vídeo: `output/s7_e02_equipo_caro_ganatelo_es.mp4` (73.7 s, 1080x1920, 30 fps; stickman a 12 fps).
+  - Hoja de contacto (6x2): `output/preview_s7_e02_es.jpg`.
+- **Voz:** `voces_t7/s7_e02_voz.mp3` (72.50 s) a −14 LUFS; tiempos por palabra de Whisper en `voz_palabras.json`.
+- **Música:** «31 - The Rebel Path Cello - Cyberpunk 2077» [T5 Punk], en dos tramos.
+  - Tramo A cosido para que el drop del archivo (118.90 s) caiga justo en el DROP (37.98 s, «¡Despierta!»).
+  - Tramo B cosido para que el siguiente drop del archivo (186.54 s) caiga en la REGLA DE ACERO (50.24 s).
+  - Silencio seco de 48.85 a 50.20 s (−40 dB) después de «¡es el HAMBRE!».
+  - La voz queda siempre 8.1–9.8 dB por encima de la música.
+- **Ajuste a la voz real:** la claqueta chasquea con «¡Claro!» (4.20 s); los sellos `0 KM`, `2 PÁGS` y `0 AUDIOS` caen con «kilómetro» (16.47 s), «páginas» (20.38 s) y «audio» (24.13 s); el contador `ILUSIÓN` se cae a `ERROR` con «procrastinación» (35.56 s); el logo crece entre «herramienta» y «hambre» (46.33–48.68 s); las 10 entregas se marcan una por sílaba entre 61.01 y 64.67 s; el golpe final cae en 72.34 s.
+- **Paleta:** negro carbón `#08090D`, rojo señal `#EC1D16`, cian neón `#00E5FF`, amarillo peligro `#FFE600`, crema `#F5F0E8` y oro kintsugi `#FFB703`.
+- **Tipografía póster:**
+  - El sello crema `«¿VERDAD, DIRECTOR?»` en serif cursiva roja; las etiquetas de precio `$ 45.000` (la cámara de cine), `$ 3.000` (la laptop) y `DE REVISTA`.
+  - Póster crema `MÍRATE BIEN`: tres tarjetas que entran deslizándose: los tenis con la etiqueta `$200` y telarañas (`0 KM`), la libreta dorada `PREMIUM` casi en blanco (`2 PÁGS`), el micrófono de estudio contra el celular que espera (`0 AUDIOS`).
+  - Póster Flip #1 rojo: `¿QUIERES EL / DISFRAZ / DE PROFESIONAL` y la losa `ANTES DEL TRABAJO DE NOVATO?`; luego la tarjeta de crédito gigante `PROCRASTINADOR PRO · GOLD` que se desliza dos veces por el lector, la barra `ILUSIÓN: 99%` que se cae a `ERROR`, el contador fijo `[ AVANCE REAL: 0% ]` y el sello `PROCRASTINACIÓN`.
+  - El taller: una ficha a la vez `✓ BASURA PRESTADA`, `✓ MALA LUZ`, `✓ RUIDO DE FONDO`, `✓ MIL ERRORES`.
+  - Póster Flip #2 amarillo y negro: `REGLA DE ACERO` / `GÁNATE` / `EL EQUIPO CARO` / `CON RESULTADOS` / `DEL BARATO` y la losa negra `30 DÍAS · 10 ENTREGAS · SOLO LO QUE YA TIENES`.
+  - Primerísimo plano de la mano: la tabla `ENTREGAS n/10` que se marca 1 → 10 ✓ y el sello `GANADO ✓`.
+  - Cierre: `GÁNATE EL EQUIPO` (crema) / `USA LO QUE TIENES HOY` (amarillo sobre barra roja), por encima del puño.
+- **Entornos 3D (reglas extra: ricos y en capas):**
+  - **El estudio de lujo exagerado:** piso negro brillante, ciclorama cian curvo, neones `ON AIR` y `¡ACCIÓN!`.
+    - La cámara de cine gigante sobre cabeza fluida y dolly con ruedas (parasol, anillos cromados, cristal cian, piloto rojo que parpadea, monitor `4K RAW`).
+    - La silla `DIRECTOR`, el escritorio blanco de revista con dos monitores, laptop, lámpara de diseño y planta; tres softboxes cian/rojos que se encienden en cadena, el aro de luz, cables por el piso, maletas de vuelo `PRO` / `LENS` y conos de luz con polvo.
+  - **El taller humilde:** garaje de ladrillo con lámina corrugada, piso de cemento agrietado y vigas; UNA bombilla desnuda que se mece y parpadea.
+    - La mesa hecha con una puerta vieja sobre caballetes, el celular barato con la pantalla rajada (`REC`, contador y la silueta del creador) sobre una pila de libros, la lata como micrófono, hojas de guion tachadas.
+    - Tablero de herramientas, repisa con frascos, cajas `PRESTADO` / `FRÁGIL` / `CABLES`, balde, escalera, el bote de basura desbordado y las bolas de papel de los mil errores.
+    - El logo de su obra en la pared (aro cian, botón de play amarillo y `HAMBRE` en neón) que crece de pequeño a gigante.
+    - En el cierre, la cámara dorada ganada sobre su trípode dorado.
+- **Física y cámara (reglas 7–9):**
+  - El «director» alza la claqueta vacía (`ESCENA: — / TOMA: 0`), la chasquea en «¡Claro!», señala la cámara de cine y luego el escritorio.
+  - En el taller crea frente al celular (las manos se mueven rápido), le habla, lanza la bola de papel mientras llueven los errores del techo y alza el puño con «¡HAMBRE!»; en el silencio la bombilla se apaga y solo brillan sus venas de oro.
+  - En el cierre, de pie junto a la cámara dorada, señala «¡arráncalo hoy!» y alza el puño con «sígueme».
+  - Primerísimos planos: el objetivo de la cámara de cine, la pantalla del celular barato (con el creador detrás), la cara en el silencio y la mano kintsugi que agarra el celular y, por *match cut*, la cámara dorada.
+  - Sacudida de cámara en la claqueta, el drop, la bombilla que falla, el ruido de fondo, los mil errores, `HAMBRE`, los pósters, las 10 entregas, el puño y el golpe final.
+
+| Tiempo | Imagen | Audio |
+|---|---|---|
+| 0–10.76 s | El estudio de lujo: luces en cadena, la claqueta, el objetivo de la cámara de cine (`$ 45.000`), el escritorio de revista; `«¿VERDAD, DIRECTOR?»` | Flashes, claqueta (4.20 s), zoom, sello |
+| 10.76–26.98 s | Póster crema `MÍRATE BIEN`: tenis `0 KM`, libreta `2 PÁGS`, micrófono `0 AUDIOS` | Pops de tarjetas, sellos |
+| 26.98–37.98 s | Póster Flip #1 rojo: `DISFRAZ DE PROFESIONAL`; la tarjeta de crédito, `[ AVANCE REAL: 0% ]`, `PROCRASTINACIÓN` | Flip, deslizadas, caja registradora (34.06 s), chicharra |
+| 37.98–48.85 s | El taller humilde: crea con el celular barato bajo la bombilla que parpadea; llueven los errores; el logo crece; `¡HAMBRE!` | DROP (37.98 s), zumbido, chispazos, papeles |
+| 48.85–50.24 s | Silencio seco: la bombilla se apaga, solo brillan las venas de oro | −40 dB |
+| 50.24–60.6 s | Póster Flip #2: `REGLA DE ACERO … 30 DÍAS · 10 ENTREGAS` | Golpe metálico (50.24 s), sellos |
+| 60.6–66.2 s | Primerísimo plano de la mano: 1 → 10 ✓ y *match cut* a la cámara dorada (`GANADO ✓`) | Diez checks dorados, brillo |
+| 66.2–73.7 s | El taller con la cámara dorada: señala, el puño; `GÁNATE EL EQUIPO` / `USA LO QUE TIENES HOY` | Póster final, golpe final (72.34 s) |
+
+**Mezcla (QC sobre el MP4):** −13.3 LUFS integrados, pico −3.4 dBFS, voz (stem) −14.0 LUFS; música bajo la voz −27.8..−23.9 dB; la voz 8.1–9.8 dB por encima; último segundo −12.1 dB. SFX clave (pico): claqueta 4.20 s (4.20), drop 38.00 s (37.98), golpe metálico de la REGLA 50.25 s (50.24) y golpe final 72.36 s (72.34). Tamaño 95.7 MB.
