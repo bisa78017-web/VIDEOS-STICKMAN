@@ -2490,3 +2490,61 @@ node render.cjs --stills 1.8,6.5,12.9,18,23.8,32.2,42.5,45.6,49.6,54.3,61,68
 node render.cjs                       # -> output/s6_e01_autosabotaje_2am_es.mp4
 python3 qc.py                         # ffprobe + mezcla + SFX clave + output/preview_s6_e01_es.jpg
 ```
+
+## 57. Temporada 6 · E02: ¿«MALA SUERTE»? ¡ES MATEMÁTICA! — T6 PUNK, formato narrado de alto voltaje (español, 100 % original) (`s6_e02/`)
+
+- **Archivos:**
+  - Vídeo: `output/s6_e02_mala_suerte_matematica_es.mp4` (72.6 s, 1080x1920, 30 fps; stickman a 12 fps).
+  - Hoja de contacto (6x2): `output/preview_s6_e02_es.jpg`.
+- **Voz:** `voces_t6/s6_e02_voz.mp3` a −14 LUFS, pico real ≤ −0.8 dBFS.
+- **Música:** «42 - Hang Em All - Carpenter Brut» [T6 Punk], en un solo tramo.
+  - Arranca en 54.80 s del archivo, así que la entrada del tema (85.71 s) cae exactamente en el DROP de 30.91 s.
+  - Silencio seco de 30.12 a 30.85 s, justo después de «repetidos».
+  - La voz queda siempre 8.1–8.9 dB por encima de la música; pausas −17/−16 dB; silencio seco a −40 dB; último segundo −12.0 dB.
+- **Paleta:** carbón `#08090D`, verde esmeralda `#00FF85` (y su sombra `#00A85A`), rojo `#FF1E27`, oro `#FFB703` y papel crema `#F5F0E8`.
+- **Tipografía póster:**
+  - Bloques de 2–4 palabras en mayúsculas ultra negras, con claves en rojo, verde u oro.
+  - Sello `«¿MALA SUERTE?»` en serif cursiva roja; «mala suerte» tachada antes de `MATEMÁTICA.`.
+  - Fórmula `0 ESFUERZO = 0 RESULTADOS`; ticket `FACTURA DE TUS HÁBITOS` con `TOTAL: 0`.
+  - Marcadores `[ SALDO: -$$$ ]`, `[ PUERTAS: CERRADAS ]` y `[ FLOJOS: 0 INTENTOS ]`; contador `10,000 INTENTOS`; sello `RECHAZADO` en cada portazo.
+  - Título final: `3 CAMBIOS · 30 DÍAS` / `SÉ TU PROPIA SUERTE`, en carbón sobre barra verde.
+  - Los subtítulos van arriba o abajo, nunca sobre la cabeza, las tarjetas ni el título final (regla 12b).
+- **Decorados 3D:**
+  - **El cuarto del bucle:**
+    - Ventana a la ciudad y letrero `↻ OTRA VEZ`.
+    - Mesa redonda con sus amigos grises que solo se quejan; sofá con el cojín hundido y la tele encendida.
+    - Barra con taburetes, botellas y el letrero `VIERNES ✦ 2x1`; calendario que pasa de DOMINGO a LUNES; planta, lámpara, estante y alfombra.
+  - **La caja registradora:** suelo de rejilla, pantalla `TOTAL 0` y un ticket de papel que se imprime línea a línea y cae colgando.
+  - **El pasillo infinito:** 30 puertas numeradas con luces que se vuelven rojas, paneles del techo, neones dorados y cuatro puertas que cruzan el camino (#27, #84, #99 y #100, la única que se abre en verde).
+  - **La avenida:** acera, asfalto mojado, edificios con ventanas, kiosco de LOTERÍA, farolas, árboles con luces y letreros `GIMNASIO 24H`, `ESCUELA DE OFICIOS` y `BIBLIOTECA`.
+- **Pósters 2D:**
+  - Crema: el dado gigante cae y queda en 1; él culpa al universo.
+  - Verde: `MATEMÁTICA.`, la fórmula del cero y la maceta vacía que riega.
+  - Crema: `3 CAMBIOS × 30 DÍAS`, tres tarjetas que se marcan en verde y la tira de 30 días que se llena.
+- **Física y cámara (reglas 7–9):**
+  - Sentado de verdad en la silla, en el sofá y apoyado en la barra con la mano por IK; los billetes se queman en su mano.
+  - Corre de perfil por el pasillo; toca cada puerta, retrocede con el portazo y las grietas de oro crecen con cada rechazo.
+  - Puñetazo a la #99 en plano cerrado; la #100 estalla en luz verde.
+  - Rompe el boleto de lotería con las dos manos y se va caminando de perfil por la avenida.
+  - Planos de perfil o 3/4, nunca desde atrás; temblor en cada golpe.
+
+| Tiempo | Imagen | Audio |
+|---|---|---|
+| 0–5.4 s | Póster crema: dado que cae en 1, sello `«¿MALA SUERTE?»`, culpa al universo | Dado, sello |
+| 5.4–20.25 s | El cuarto: amigos que se quejan, sofá, barra del viernes, DOMINGO → LUNES | Quejas, sofá, billetes, domingo |
+| 20.25–26.2 s | Póster verde: `MATEMÁTICA.`, `0 ESFUERZO = 0 RESULTADOS`, la maceta vacía | Golpe (20.30 s), fórmula |
+| 26.2–30.91 s | La caja: el ticket `FACTURA DE TUS HÁBITOS`, `TOTAL: 0`; silencio seco (30.12–30.85 s) | Impresora |
+| 30.91–53.95 s | DROP: pasillo infinito, corre, aparta el boleto del cielo, portazos #27 y #84, puñetazo a la #99, la #100 se abre | Portazos, intentos, puño, rechazo, puerta (52.26 s) |
+| 53.95–64.7 s | Póster crema: `3 CAMBIOS × 30 DÍAS` y las tres tarjetas | Protocolo, tarjetas |
+| 64.7–72.6 s | La avenida: rompe el boleto y camina; `SÉ TU PROPIA SUERTE` | Boleto, golpe final (71.25 s) |
+
+**Mezcla (QC sobre el MP4):** −13.3 LUFS integrados, pico −2.7 dBFS, voz (stem) −14.0 LUFS; la voz queda 8.1–8.9 dB por encima de la música, que va a −27.8..−24.5 dB bajo la voz; SFX clave en 20.30 / 30.91 / 52.70 / 71.27 s (eventos 20.3 / 30.91 / 52.68 / 71.25). Tamaño 97.8 MB.
+
+```bash
+cd s6_e02
+npm install
+python3 audio.py                      # voz -14 LUFS, música con silencio seco y drop, SFX y subtítulos (falla si algo no cumple)
+node render.cjs --stills 1.8,7.6,10.3,12.9,22,29.9,31.6,37,45.6,52.9,58,70
+node render.cjs                       # -> output/s6_e02_mala_suerte_matematica_es.mp4
+python3 qc.py                         # ffprobe + mezcla + SFX clave + output/preview_s6_e02_es.jpg
+```
