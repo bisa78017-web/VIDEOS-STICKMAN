@@ -2776,3 +2776,67 @@ node render.cjs --stills 1.0,9.0,10.7,13.9,17.6,21.5,27.2,31.6,36.8,47.95,57.3,6
 node render.cjs                       # -> output/s6_e06_sin_energia_basurero_es.mp4
 python3 qc.py                         # ffprobe + mezcla + SFX clave + output/preview_s6_e06_es.jpg
 ```
+
+## 62. Temporada 6 · E07: ¿«MUY VIEJO»? ¡VAS A ENVEJECER IGUAL! — T6 PUNK, formato narrado de alto voltaje (español, 100 % original) (`s6_e07/`)
+
+- **Archivos:**
+  - Vídeo: `output/s6_e07_muy_viejo_envejeces_igual_es.mp4` (70.6 s, 1080x1920, 30 fps; stickman a 12 fps).
+  - Hoja de contacto (6x2): `output/preview_s6_e07_es.jpg`.
+- **Voz:** `voces_t6/s6_e07_voz.mp3` (69.43 s) a −14 LUFS; números en cifras en los subtítulos (25, 30, 98, 50, 5, 365).
+- **Música:** «47 - Miami Disco - Perturbator» [T6 Punk], en dos tramos.
+  - Tramo A desde el inicio del archivo hasta el silencio.
+  - Tramo B cosido dentro del silencio, de modo que el 76.25 s del archivo cae justo en el drop (38.82 s, «La edad no te frena»).
+  - Silencio seco de 23.16 a 23.60 s (−40 dB) tras «5 años más»; golpe seco a 23.60 s.
+  - La voz queda siempre 8.2–8.9 dB por encima de la música (−24.7..−26.7 dB); pausas −17/−16 dB; último segundo −12.1 dB.
+- **Ajuste a la voz real:**
+  - El hueco real tras «5 años más» va de 23.16 a 23.60 s (el prompt pedía 23.15–23.58).
+  - La voz incluye además «Te da pánico aprender desde cero al lado de gente más joven» (43.84 s), que se cuenta con el neón `PÁNICO` que se rompe en la escalera.
+  - «Elige hoy esa cosa que hubieras querido empezar hace 5 años» (52.4–56.4 s) es un póster crema `ELIGE HOY` con cuatro tarjetas (guitarra, gym, negocio, idioma), el marcador rojo que encierra una y el sello «algún día» tachado; «Empiézala esta maldita tarde» lo levanta del mismo sillón.
+  - La pantalla dividida usa dos tarjetas enmarcadas (sin texto encima) y los subtítulos van en la banda de abajo.
+- **Paleta:** carbón `#08090E`, amarillo eléctrico `#FFE600`, rojo `#FF1E27`, cobalto `#1E5BFF`, crema `#F5F0E8` y oro `#FFB703`.
+- **Tipografía póster:**
+  - Gancho: `EDAD: 25` y `ACTITUD: 98` sobre la cabeza, sello `¿ABUELO?`.
+  - Andén: barra `VIDA 30%` + `QUEDAN +50 AÑOS`; la cita serif «se te pasó el tren» tachada en rojo; etiqueta `EXCUSA $0.99`; insignia `[ PRÓXIMO TREN: YA ]`.
+  - Pizarra: `MATEMÁTICA SIMPLE` / `DENTRO DE 5 AÑOS…` / `25 + 5 = 30` con el 30 encerrado.
+  - Póster Flip #1 amarillo/negro: `+5 AÑOS` monumental, tarjetas `HACES ALGO +5` / `NO HACES NADA +5` y `¡VAS A ENVEJECER IGUAL!` con sacudida.
+  - Póster `ELIGE HOY` (crema) y Póster Flip #2 rojo: `AYER` tachado / `HOY` gigante amarillo.
+  - Cierre: `ENVEJECES IGUAL` (crema) / `EMPIEZA ESTA TARDE` en barra amarilla.
+- **Entornos 3D (reglas extra: ricos y en capas):**
+  - **El Club Dorado:** parquet, alfombra roja, papel pintado floral, ventana con visillos al jardín, tablero de BINGO, reloj de cuco con péndulo, TV «TELENOVELA», dos mecedoras, mesa de dominó, andador, perchero, fotos, helechos y ventiladores de techo; el bastón 3D que sale volando con la patada.
+  - **La Estación Tiempo:** andén con banda amarilla, vías, muro de azulejos con franjas cobalto/amarillo, túneles, tubos, columnas, LED `TREN`, banco, máquina expendedora, papelera y reloj; dos trenes de tres vagones iluminados (uno pasa, el siguiente frena detrás).
+  - **El aula:** pizarra de tiza (canvas que se escribe en vivo), tira del abecedario, reloj, mesa del profesor con manzana, globo, seis pupitres, mapa, corcho con exámenes, estantería y lámparas.
+  - **El sillón, cinco años después:** el mismo salón con telarañas que crecen, calendario de pared que pasa de año, libro «EMPIEZA ALGÚN DÍA», pastillas y el póster «ALGÚN DÍA…»; por la tarde, el escritorio con el calendario de mesa `365 DÍAS` donde se firma `DÍA 1`.
+  - **La azotea dorada:** torre de vidrio con vetas kintsugi que sube 14 m en la pantalla dividida, letras `TU NEGOCIO`, mancuernas y banco, guitarra, bandera `AÑO 5`, olivos, helipuerto, skyline y sol de atardecer.
+  - **La escalera nocturna:** asfalto mojado, 20 escalones con bordes de neón, carteles `MES 1 / 6 / 12`, neones `VERGÜENZA` y `PÁNICO` que se rompen, rótulos `EMPIEZA`, `DÍA 1` y `SIN EGO`, farolas y la corona-máscara `EGO` en 3D que cae.
+- **Física y cámara (reglas 7–9):**
+  - Camina encorvado con bastón (9 pasos con IK y el bastón apoyado en cada paso), se yergue y patea el bastón a 5.0 s; luego camina erguido de perfil.
+  - En el andén mira pasar el tren, gira y señala el siguiente; se ríe de la excusa barata.
+  - En el aula escribe con IK de la mano a la tiza sobre la pizarra; en el silencio se queda helado.
+  - En la escalera: primerísimo plano de la cara con la corona `EGO`, se la quita con las dos manos y la tira; se coloca la insignia `DÍA 1 · PRINCIPIANTE`, que brilla oro/azul, y sube 21 escalones de perfil pisando cada huella (`MES 1 → 6 → 12`).
+  - Por la tarde se levanta del sillón, camina al escritorio y firma con IK de la mano sobre el calendario de mesa (primerísimo plano).
+  - En la azotea camina de perfil y termina con los brazos en alto.
+  - Sacudida de cámara en la patada, el sello `¿ABUELO?`, el tren, el drop, la corona al caer, «llegaste», los neones rotos y el golpe final.
+
+| Tiempo | Imagen | Audio |
+|---|---|---|
+| 0–9.06 s | Club Dorado: el joven encorvado con bastón, `EDAD: 25`, patada al bastón, `ACTITUD: 98`, `¿ABUELO?` | Pasos con bastón, patada (4.9 s), sello |
+| 9.06–17.84 s | Andén: `VIDA 30%`, `QUEDAN +50 AÑOS`, pasa el tren, «se te pasó el tren» tachado, llega el siguiente, `EXCUSA $0.99` | Tren que pasa, tren que llega, caja registradora |
+| 17.84–23.6 s | Aula: la pizarra `25 + 5 = 30`; silencio seco | Tiza; −40 dB (23.16–23.60 s) |
+| 23.6–28.6 s | Póster Flip #1 `+5 AÑOS` / `¡VAS A ENVEJECER IGUAL!` | Golpe seco, golpe «envejecer» |
+| 28.6–38.82 s | Pantalla dividida: el sillón frío con canas y barba / la torre dorada que sube (cuerpo, negocio, habilidad) | Reloj, torre, dings, trompeta triste |
+| 38.82–52.26 s | DROP: corona `EGO` fuera, insignia `DÍA 1 · PRINCIPIANTE`, neones rotos, sube la escalera `MES 1 → 12`, `[ 1 AÑO DESPUÉS ]` | Drop, máscara, insignia, neones, escalones |
+| 52.26–56.4 s | Póster `ELIGE HOY`: cuatro tarjetas, círculo rojo, «algún día» tachado | Marcador |
+| 56.4–62.76 s | La tarde: se levanta, firma `DÍA 1` en el calendario `365 DÍAS` | Se levanta, rotulador, brillo |
+| 62.76–66.72 s | Póster Flip #2 rojo `AYER` tachado / `HOY` | Tachón, sello |
+| 66.72–70.6 s | La azotea al atardecer: `ENVEJECES IGUAL` / `EMPIEZA ESTA TARDE` | Pasos, golpe final (69.3 s) |
+
+**Mezcla (QC sobre el MP4):** −12.8 LUFS integrados, pico −2.0 dBFS, voz (stem) −14.0 LUFS; música bajo la voz −26.7..−24.7 dB; la voz 8.2–8.9 dB por encima; SFX clave: patada 5.15 s (evento 5.0), drop 38.83 s (38.82), sello `HOY` 65.80 s (65.8); en la ventana del cierre lo más fuerte son los pasos de la azotea (68.75 s), justo antes del golpe final (69.3 s). Tamaño 93.5 MB.
+
+```bash
+cd s6_e07
+npm install
+python3 audio.py                      # voz -14 LUFS, música en dos tramos con silencio seco y drop, SFX y subtítulos (falla si algo no cumple)
+node render.cjs --stills 1.0,8.6,10.6,13.6,21.2,27.6,32.0,40.6,46.0,53.8,60.4,69.9
+node render.cjs                       # -> output/s6_e07_muy_viejo_envejeces_igual_es.mp4
+python3 qc.py                         # ffprobe + mezcla + SFX clave + output/preview_s6_e07_es.jpg
+```
