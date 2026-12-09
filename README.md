@@ -2614,3 +2614,56 @@ node render.cjs --stills 1.8,7.4,10.8,15.6,22.2,26.5,30.8,37.6,42,46.5,55.5,66
 node render.cjs                       # -> output/s6_e03_sobrepensando_huyendo_es.mp4
 python3 qc.py                         # ffprobe + mezcla + SFX clave + output/preview_s6_e03_es.jpg
 ```
+
+## 59. Temporada 6 · E04: ¿«QUÉ DIRÁN»? ¡A NADIE LE IMPORTAS TANTO! — T6 PUNK, formato narrado de alto voltaje (español, 100 % original) (`s6_e04/`)
+
+- **Archivos:**
+  - Vídeo: `output/s6_e04_que_diran_15_segundos_es.mp4` (65.4 s, 1080x1920, 30 fps; stickman a 12 fps).
+  - Hoja de contacto (6x2): `output/preview_s6_e04_es.jpg`.
+- **Voz:** `voces_t6/s6_e04_voz.mp3` a −14 LUFS, pico real ≤ −0.8 dBFS.
+- **Música:** «44 - Overdrive - Lazerhawk» [T6 Punk], en un solo tramo.
+  - Arranca en 101.809 s del archivo, así que el pico del tema (150.049 s) cae exactamente en la explosión del botón (48.24 s).
+  - Silencio seco de 24.93 a 25.33 s; «¡Quince segundos!» entra con la voz.
+  - La voz queda siempre 8.1–9.0 dB por encima de la música (−24.1..−26.0 dB); pausas −17 dB; silencio seco a −39 dB; último segundo −12.0 dB.
+- **Paleta:** negro `#08070D`, magenta `#FF007F`, lima `#C8FF00`, crema `#F5F0E8`, rojo `#EC1D16` y oro `#FFB703`.
+- **Tipografía póster:**
+  - Bloques de 2–4 palabras en mayúsculas ultra negras, con claves en magenta o lima.
+  - `¡NO / EN / TI!` gigante en lima sobre magenta.
+  - Cronómetro `00:15 → 00:00` que el dedo desliza hacia arriba; debajo, el feed sigue como si nada y la tarjeta fantasma «tu video · visto hace 15 s».
+  - Balanza crema: `TU FUTURO ENTERO` contra `15 segundos de opinión`; sello `¡NEGOCIO PATÉTICO!`.
+- **Entornos 3D (reglas extra: ricos y en capas):**
+  - **El estadio de cartón:** alfombra roja con cordones, la nube-podio de la diva, tres gradas de cartón con público pintado y flashes, jumbotron `★ CELEBRIDAD ★`, paparazzi de cartón, torres de focos, andamios y pared de ladrillo detrás. Al reventar la nube, todo cae plano: `[ ESTADIO: 100% CARTÓN ]`.
+  - **La calle:** acera con cinco tiendas (PIZZA, BANCO, TACOS, FLORES, CAFÉ) con vitrinas iluminadas y neones, farolas, banco, papelera, boca de riego, parada `NADIE TE MIRA` y la lupa dorada gigante; los transeúntes pasan con sus burbujas (deudas, la ex, la cena) sin mirarlo.
+  - **El teléfono gigante:** él graba sobre la pantalla con interfaz viva (`SUBIENDO… → ¡PUBLICADO!`), aro de luz, trípode, escritorio con monitor `▶ EDITANDO`, pósters `SÍGUEME` / `1M`, el cohete `PROYECTO` que despega y el plátano del ridículo.
+  - **El edificio:** abajo, sofás, tele y neón `JA JA JA` con los que se burlan; arriba, la planta `EN OBRA` con estructura dorada, bloques y planos. Escalera de 12 peldaños con barandilla.
+  - **El botón PUBLICAR:** suelo de rejilla synthwave, pilares, LED `PUBLICAR`, arco de truss, pedestal con tapa roja, ondas expansivas y el cronómetro 3D de `15s`.
+- **Física y cámara (reglas 7–9):**
+  - Diva con gafas en la nube; la nube revienta, cae en parábola y aterriza sobre la alfombra.
+  - Camina por la calle a un carril distinto del de los transeúntes; la lupa lo sigue.
+  - Graba, el cohete despega, da dos pasos, resbala con el plátano y queda sentado sobre la pantalla.
+  - Encorvado ante los que se burlan, se gira en «abajo» y sube la escalera peldaño a peldaño.
+  - Pulsa el botón con la mano sobre la tapa (IK), marca la lista del reto, revienta el cronómetro de un gancho y levanta los brazos.
+  - Sale de perfil por la alfombra del estadio vacío; la cámara sigue de lado.
+
+| Tiempo | Imagen | Audio |
+|---|---|---|
+| 0–6.62 s | Estadio de cartón: la diva con gafas en la nube; la nube revienta, cae y las gradas se desploman: `[ ESTADIO: 100% CARTÓN ]` | Flashes, nube que revienta, cartón que cae |
+| 6.62–17.55 s | La calle: la lupa dorada, los transeúntes con sus burbujas (`[ DEUDAS ]`, la ex, la cena) que no lo miran | Lupa, calle, burbujas |
+| 17.55–19.2 s | Póster magenta `¡NO / EN / TI!` | Golpe seco (17.6 s) |
+| 19.2–25.33 s | El teléfono gigante: graba, `¡PUBLICADO!`, el cohete despega, resbala con el plátano; silencio seco (24.93–25.33 s) | Publicar, cohete, resbalón |
+| 25.33–29.0 s | Cronómetro `00:15 → 00:00`; el swipe (27 s) y el feed que sigue; «tu video · visto hace 15 s» | Cronómetro, swipe |
+| 29.0–40.6 s | Póster crema: la balanza `TU FUTURO ENTERO` contra `15 segundos de opinión`; `¡NEGOCIO PATÉTICO!` | Balanza, golpe de «patético» |
+| 40.6–48.24 s | El edificio: los que se burlan abajo (`JA JA JA`); él sube la escalera a la planta `EN OBRA` | Risas, martillos, escalera |
+| 48.24–59.8 s | DROP: pulsa PUBLICAR, ondas; `RETO DE HOY` con cuatro marcas; revienta el cronómetro de 15 s; `IMPARABLE` | Botón explosivo, reto, confeti, imparable |
+| 59.8–65.4 s | Sale de perfil por la alfombra del estadio vacío; `SOBREVIVE 15 SEGUNDOS` / `QUE HABLEN LO QUE QUIERAN` | Pasos, golpe final (63.9 s) |
+
+**Mezcla (QC sobre el MP4):** −12.8 LUFS integrados, pico −3.5 dBFS, voz (stem) −14.0 LUFS; música bajo la voz −26.0..−24.0 dB; la voz 8.2–8.9 dB por encima; SFX clave en 17.59 / 48.64 / 57.32 / 64.15 s (eventos 17.6 / 48.24 / 57.22 / 63.9; en el botón y el golpe final el pico cae en la cola de la explosión). Tamaño 88.0 MB.
+
+```bash
+cd s6_e04
+npm install
+python3 audio.py                      # voz -14 LUFS, música con silencio seco y drop, SFX y subtítulos (falla si algo no cumple)
+node render.cjs --stills 1.8,5.6,8,14.4,18.2,22.6,26.2,34.5,42.6,48.5,53,63
+node render.cjs                       # -> output/s6_e04_que_diran_15_segundos_es.mp4
+python3 qc.py                         # ffprobe + mezcla + SFX clave + output/preview_s6_e04_es.jpg
+```
