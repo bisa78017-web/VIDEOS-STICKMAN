@@ -3437,3 +3437,42 @@ python3 qc.py                         # ffprobe + mezcla + SFX clave + output/pr
 | 62.72–70.0 s | Cierra el candado; camina de perfil al escritorio de oro; `RECUPERA TUS 2 MESES` / `SUELTA EL CELULAR HOY` | Clic del candado, pasos, golpe final (69.1 s) |
 
 **Mezcla (QC sobre el MP4):** −13.6 LUFS integrados, pico −1.7 dBFS (audio AAC a 270 kbps), voz (stem) −14.0 LUFS; música bajo la voz −26.2..−25.1 dB; la voz 7.9–8.3 dB por encima; silencio seco a −40 dB; último segundo −12.0 dB. SFX clave (pico): golpe de «¡Dos meses enteros!» 30.15 s (30.14), drop 32.55 s (32.12; el pico cae en la entrada fuerte del beat), clic del candado 63.14 s (62.87) y golpe final 69.13 s (69.1). Tamaño 94.8 MB.
+
+## 75. Temporada 7 · E10: ¿«NADIE CREE EN MÍ»? ¡MEJOR, ASÍ NADIE TE ESTORBA! — T7 PUNK, gran final de la temporada, formato narrado de alto voltaje (español, 100 % original) (`s7_e10/`)
+
+- **Archivos:**
+  - Vídeo: `output/s7_e10_nadie_cree_mejor_es.mp4` (87.2 s, 1080x1920, 30 fps; stickman a 12 fps).
+  - Hoja de contacto (6x2): `output/preview_s7_e10_es.jpg`.
+- **Voz:** `voces_t7/s7_e10_voz.mp3` (85.88 s) a −14 LUFS; tiempos por palabra de Whisper en `voz_palabras.json` (corregidos a mano: «duda ajena», «combustible» y «pueda»).
+- **Música:** «58 - GigaChad Theme (Instrumental) - g3ox_em» [T7 Top], en tres tramos: la entrada (0–2.46 s), el archivo desde el principio para que su gran entrada (30.0 s del archivo) caiga sobre «¡No necesitas fans…!» (32.46 s), y otra vez desde 29.96 s tras el silencio para que la entrada caiga justo en el DROP (37.98 s, «El silencio de la gente…»).
+  - Silencio seco de 36.61 a 37.94 s, con el póster rojo congelado. Es silencio digital total, no −40 dB como pedía el prompt.
+  - La voz queda siempre 7.8–8.8 dB por encima de la música.
+- **Ajuste a la voz real:** el grito «¡No necesitas fans, necesitas resultados!» suena antes del silencio, así que el Póster Flip #1 entra con «No» (32.4 s): `FANS` con «fans», el tachón dorado con el segundo «necesitas» y `RESULTADOS` con «resultados»; se congela en el silencio y tiembla en el drop. La tarjeta «nadie cree en mí» se tacha en «bendición»; el sello `[ SIN ESTORBOS ]` con «estorba» (5.44 s); la alfombra roja sale rodando con «alfombra» (19.86 s); los ojos se encienden de oro con «ganar» (31.62 s); los 90 bloques aterrizan de 44.2 a 51.35 s con el SFX de cada encaje; la torre entera se enciende con «luz» (51.5 s); las tarjetas «yo siempre supe que podías» con «yo», «supe» y «podías»; el golpe final cae en 86.4 s.
+- **Paleta:** negro carbón `#08090C`, oro kintsugi `#FFB703`, rojo fuego `#EC1D16`, papel crema `#F5F0E8` y blanco relámpago `#FFFFFF`.
+- **Tipografía póster:**
+  - Póster Flip #1 rojo + oro: `NO NECESITAS` / `FANS` (tachado en oro) / `NECESITAS` / `RESULTADOS` (negro sobre oro), la tarjeta serif «el silencio de la gente», `CUANDO EMPIEZAS =` y el sello `TU VENTAJA INJUSTA`, con el fondo `RESULTADOS · NO FANS`.
+  - Póster Flip #2 crema: `REGLA FINAL` / `DE LA TEMPORADA 7`, `1 · CALLA TUS PLANES` / `2 · USA SUS DUDAS` / `3 · HABLA CON HECHOS` con ✓ en «nada», «silencioso» y «bocas», y los sellos `DUDA = COMBUSTIBLE` y `HECHOS > PALABRAS`.
+  - Etiquetas: «nadie cree en mí» (tachada), `ES UNA BENDICIÓN`, `[ SIN ESTORBOS ]`, `MIENTRAS TRABAJAS`, `AMIGOS: 0 LIKES`, `FAMILIA: «JA, JA, JA»`, `¿QUIERES APLAUSOS?` (tachado), `ALFOMBRA ROJA: NO`, `NO HAS DEMOSTRADO NADA`, `NO ES SU OBLIGACIÓN`, `LA VISIÓN ES TUYA`, `LO QUE NECESITAS`, `PARA GANAR`, `SIN PRESIÓN` / `SIN CÁMARAS` / `SIN APLAUSOS FALSOS` / `SIN EGO`, `SÓLO TIEMPO`, `EN LA SOMBRA`, `¡A LA LUZ!` → `IMPOSIBLE DE IGNORAR`, `LOS MISMOS QUE DUDAN`, tres tarjetas serif «yo siempre supe que podías», `CONSTRUYE EN SILENCIO` y `QUE EL ÉXITO HAGA EL RUIDO`.
+  - Cierre: `CONSTRUYE EN SILENCIO` (crema) / `NOS VEMOS EN LA CIMA · FIN T7` (negro sobre oro).
+- **Entorno 3D (reglas extra: rico y en capas):**
+  - El taller en penumbra: concreto, vigas, el tablero de herramientas, el banco de trabajo con planos y sierra, estantes con cajas y botes, tablones apoyados, un caballete, virutas, el cartel `AQUÍ NO HAY PÚBLICO` y un único haz volumétrico de oro con motas flotando.
+  - El pasillo de las gradas vacías: piso pulido con la franja dorada, cinco filas de gradas con 170 asientos rojos, el marcador `APLAUSOS 0`, los neones apagados `FANS` y `VIP`, luces de techo, doce burbujas rojas `0 LIKES` flotando y la alfombra roja enrollada en el camino.
+  - La obra en la sombra: tierra apisonada, la losa con varillas, la grúa torre con balizas, andamios, sacos, carretilla, conos y vallas, la ciudad y las sierras al fondo, el palé de bloques y la torre escalonada de 90 bloques dorados kintsugi con el neón `EN SILENCIO`; en la cima, el bloque `CIMA`, el sol del amanecer y sus rayos.
+- **Física y cámara (reglas 7–9):**
+  - Camina **de perfil** por el pasillo (27 pasos con el SFX de cada pisada) y aparta la alfombra de un manotazo; la alfombra rueda contra las gradas sin atravesar nada.
+  - Los grises están de pie sobre los asientos de las gradas: miran, se carcajean con «ríe» y lo señalan con «aplaudan».
+  - De rodillas en el palé, las manos en contacto con el bloque (venas de oro); se levanta y lo alza sobre la cabeza mientras la torre crece; en la cima, de pie sobre el último escalón junto al bloque `CIMA`.
+  - Primerísimos planos: la cara con media sonrisa en el haz, la cara al final del pasillo, los ojos de oro con chispas (dos veces), las manos que agarran el bloque y la cara en la cima al amanecer.
+  - Sacudida de cámara en «estorba», la alfombra, «nada», «ganar», el agarre, cada bloque, «luz», «ruido», «sígueme» y el golpe final.
+
+| Tiempo | Imagen | Audio |
+|---|---|---|
+| 0–7.65 s | El taller en penumbra con el haz de oro; «nadie cree en mí» tachado; `[ SIN ESTORBOS ]` | Sello, subida en «bendición» |
+| 7.65–23.3 s | El pasillo de las gradas vacías: camina de perfil, los grises se ríen, `0 LIKES`, la alfombra roja sale rodando | Pasos, pops, risas, golpe, whoosh |
+| 23.3–32.4 s | Los ojos de oro: primerísimos planos de la cara | Chisporroteo en «ganar» |
+| 32.4–42.85 s | Póster Flip #1 rojo + oro: `NO NECESITAS FANS / NECESITAS RESULTADOS`; `TU VENTAJA INJUSTA` | Golpe «No», silencio seco, DROP (37.98 s), sello |
+| 42.85–60.1 s | La obra en la sombra: agarra el bloque, la torre de 90 bloques crece y se enciende entera; «yo siempre supe que podías» | Encaje de cada bloque, subida en «luz», pops |
+| 60.1–77.3 s | Póster Flip #2 crema: la regla final de la temporada | Flip, tres dings |
+| 77.3–87.2 s | La cima al amanecer: la cara, la torre entera, el puño; `CONSTRUYE EN SILENCIO` / `NOS VEMOS EN LA CIMA · FIN T7` | Whoosh, boom en «ruido», golpe final (86.4 s) |
+
+**Mezcla (QC sobre el MP4):** −13.6 LUFS integrados, pico −3.7 dBFS (audio AAC a 266 kbps), voz (stem) −14.0 LUFS; música bajo la voz −27.7..−24.7 dB; la voz 7.8–8.8 dB por encima; último segundo −12.7 dB. SFX clave (pico): golpe de «¡No necesitas fans!» 31.88 s (32.46; el pico cae en la entrada fuerte del beat, justo antes de la voz), drop 38.00 s (37.98), la torre que se enciende 51.60 s (51.5) y golpe final 86.41 s (86.4). Tamaño 86.5 MB (recodificado a 7.7 Mb/s en dos pasadas para quedar bajo el límite de 100 MB de GitHub).
