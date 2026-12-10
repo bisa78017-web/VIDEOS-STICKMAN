@@ -3401,3 +3401,39 @@ python3 qc.py                         # ffprobe + mezcla + SFX clave + output/pr
 | 61.80–69.6 s | Media sonrisa; los reflectores se encienden; camina de perfil hacia la luz; `ATRÉVETE HOY` / `EL RIDÍCULO DURA 5 MIN` | Reflectores, pasos, golpe final (68.75 s) |
 
 **Mezcla (QC sobre el MP4):** −12.8 LUFS integrados, pico −2.6 dBFS (audio AAC a 263 kbps), voz (stem) −14.0 LUFS; música bajo la voz −26.9..−24.8 dB; la voz 8.0–8.5 dB por encima; silencio seco a −40 dB; último segundo −12.1 dB. SFX clave (pico): golpe seco de «100%» 29.74 s (29.72), drop 33.66 s (33.25; el pico cae en el cristal y la entrada fuerte del beat), golpe #11 / derrumbe 36.27 s (36.24 / 36.76) y golpe final 68.78 s (68.75). Tamaño 94.5 MB.
+
+## 74. Temporada 7 · E09: ¿«SOLO CINCO MINUTOS EN EL CELULAR»? ¡TE ROBAN DOS MESES AL AÑO! — T7 PUNK, formato narrado de alto voltaje (español, 100 % original) (`s7_e09/`)
+
+- **Archivos:**
+  - Vídeo: `output/s7_e09_celular_dos_meses_es.mp4` (70.0 s, 1080x1920, 30 fps; stickman a 12 fps).
+  - Hoja de contacto (6x2): `output/preview_s7_e09_es.jpg`.
+- **Voz:** `voces_t7/s7_e09_voz.mp3` (68.83 s) a −14 LUFS; tiempos por palabra de Whisper en `voz_palabras.json` (corregidos a mano: «¿Solo», «veintiuno», «mil cuatrocientas sesenta», «treinta» y «suelta»).
+- **Música:** «57 - Murder In My Mind (Instrumental) - Kordhell» [T7 Top], en un solo tramo desde 16.88 s: el hueco propio del archivo cae sobre «¡Dos meses enteros!» y su gran entrada (49.00 s) cae justo en el DROP (32.12 s, «Dos meses completos…»).
+  - Silencio seco (−40 dB) de 31.55 a 32.08 s, justo después de «¡Dos meses enteros!», con el póster rojo congelado.
+  - La voz queda siempre 7.9–8.3 dB por encima de la música.
+- **Ajuste a la voz real:** el Póster Flip #1 entra con «Dos» (30.14 s) y `ENTEROS!` cambia a `AL AÑO!` en el drop; el calendario de 60 días arde casilla por casilla desde el drop; `REGALADOS A UN ALGORITMO` con «regalados» / «algoritmo» y `QUE NI SABE TU NOMBRE` con «nombre». El sello `[ 00:05 → 01:35 ]` con «minutitos» / «mentira»; el reloj corre de `22:00` a `23:30` hasta «media» (17.36 s); la calculadora del celular gigante escribe `4 H / DÍA` con «Cuatro», `× 365` con «son» y cuenta hasta `= 1,460 H` con «mil… sesenta»; la tarjeta «no tengo tiempo» se tacha en «tiempo» (39.18 s); `SÍ TIENES TIEMPO` con «Sí» (42.48 s); el feed se quema con «quemando» (43.94 s); el candado se cierra con «Controla» (62.87 s); el golpe final cae en 69.1 s.
+- **Paleta:** carbón `#08090C`, verde tóxico `#00FF85`, rojo peligro `#EC1D16`, crema `#F5F0E8`, azul pantalla `#1E5BFF` y oro kintsugi `#FFB703`.
+- **Tipografía póster:**
+  - Póster Flip #1 rojo: `¡2 MESES` / `ENTEROS!` → `AL AÑO!` (verde sobre negro), el calendario `60 DÍAS DE TU VIDA` que se quema, `REGALADOS A UN ALGORITMO` y `QUE NI SABE TU NOMBRE`, con el fondo `1,460 HORAS · 4 H × 365`.
+  - Póster Flip #2 crema: el candado verde, `CANDADO DE HOY`, el sello `SIN NEGOCIACIÓN`, `1 · FUERA DE LA CAMA` / `2 · LÍMITE 30 MIN` / `3 · 1 HORA PARA TI` con ✓, y los sellos `DE PALABRA` y `ALGO TUYO`.
+  - Etiquetas: `[ 00:05 → 01:35 ]`, `LA MENTIRA DEL SIGLO XXI`, el reloj `22:00 → 23:30`, `«SOLO UN MENSAJE»`, `VIDEO · VIDEO · CHISME · PELEA`, `1 H 30 MIN · ¡PUF!`, `SACA LA CALCULADORA`, `1,460 HORAS / AÑO`, `DE TU VIDA DESPIERTO`, `ENTRENAR` / `LEER` / `CONSTRUIR TU LIBERTAD`, `SÍ TIENES TIEMPO`, `¡LO ESTÁS QUEMANDO!`, `3 SEGUNDOS → OLVIDADO` y `CONTROLA LA PANTALLA` / `O ELLA TE CONTROLA A TI`.
+  - Cierre: `RECUPERA TUS 2 MESES` (crema) / `SUELTA EL CELULAR HOY` (negro sobre verde tóxico).
+- **Entorno 3D (reglas extra: rico y en capas) — el dormitorio azul de madrugada:** la cama deshecha con almohada y edredón, la mesita con el reloj, la ventana con la ciudad de noche y cortinas, la repisa de libros, ropa tirada, latas y pantuflas, el póster `SOLO 5 MIN`; el celular gigante de 2.1 m de pie frente a la cama, con la pantalla viva (el feed que sube con cada swipe, la calculadora, la pantalla `BLOQUEADO`) y el charco de luz azul en el piso; ocho pantallas flotantes del feed (videos, chismes, peleas, likes) que flotan y se queman con brasas y humo; la cadena cruzada y el candado verde 3D cuyo arco baja y se cierra; el escritorio de oro con libros, la lámpara que se enciende al final, la silla y el cartel `TU HORA · CONSTRUYE`.
+- **Física y cámara (reglas 7–9):**
+  - Sentado al borde de la cama con los pies plantados en el piso, encorvado sobre el celular; el pulgar sube en cada swipe (8–15 s).
+  - Levanta la vista sobresaltado con «hora y media»; mira hacia arriba el celular gigante mientras hace la cuenta; se encoge de hombros con toda la cara dura.
+  - Cierra el candado con la mano en contacto con el arco y camina **de perfil** hasta el escritorio de oro con chispas en cada pisada.
+  - Primerísimos planos: la cara azul del zombi, las manos con el celular, la pantalla de la calculadora y la cara hipnotizada.
+  - Sacudida de cámara en «minutitos», «mentira», «Ya», «mil», «sabes», «tiempo», «Sí», «quemando», «Controla» y el golpe final.
+
+| Tiempo | Imagen | Audio |
+|---|---|---|
+| 0–4.98 s | El cuarto azul: sentado con el celular, el celular gigante; `[ 00:05 → 01:35 ]` | Zumbido, sello, golpe en «mentira» |
+| 4.98–20.24 s | El scroll zombi: las manos y el pulgar, el reloj `22:00 → 23:30`, la cara hipnotizada | Notificaciones, swipes, golpe en «Ya» |
+| 20.24–30.06 s | La calculadora en el celular gigante: `4 H / DÍA × 365 = 1,460 H`; la cara en «¿sabes cuánto?» | Teclas, contador |
+| 30.06–36.60 s | Póster Flip #1 rojo: `¡2 MESES AL AÑO!`, el calendario que arde | Golpe «enteros», silencio seco, DROP (32.12 s), fuego |
+| 36.60–46.78 s | «no tengo tiempo» tachado; `SÍ TIENES TIEMPO`; el feed se quema | Tachón, golpe, chisporroteo |
+| 46.78–62.72 s | Póster Flip #2 crema: el candado de hoy | Flip, clic, checks |
+| 62.72–70.0 s | Cierra el candado; camina de perfil al escritorio de oro; `RECUPERA TUS 2 MESES` / `SUELTA EL CELULAR HOY` | Clic del candado, pasos, golpe final (69.1 s) |
+
+**Mezcla (QC sobre el MP4):** −13.6 LUFS integrados, pico −1.7 dBFS (audio AAC a 270 kbps), voz (stem) −14.0 LUFS; música bajo la voz −26.2..−25.1 dB; la voz 7.9–8.3 dB por encima; silencio seco a −40 dB; último segundo −12.0 dB. SFX clave (pico): golpe de «¡Dos meses enteros!» 30.15 s (30.14), drop 32.55 s (32.12; el pico cae en la entrada fuerte del beat), clic del candado 63.14 s (62.87) y golpe final 69.13 s (69.1). Tamaño 94.8 MB.
