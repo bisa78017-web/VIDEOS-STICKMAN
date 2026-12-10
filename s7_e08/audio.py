@@ -132,7 +132,7 @@ SUBS = [
 INSERT = []
 
 FINAL_HIT = 68.75
-STEPS = dict(walk=(37.70, 0.42, 22), fin=(63.40, 0.44, 12))
+STEPS = dict(walk=(37.70, 0.42, 22), fin=(63.40, 0.44, 10))
 rng = np.random.default_rng(31)
 
 
@@ -2376,11 +2376,11 @@ def main():
     add('cien', dry_hit(), E['cien'], -16.0)
     add('flip_mag', flip_whoosh(), E['ya'] - 0.28, -18.5)
     add('drop', drop_hit(), DROP, -16.0)
-    add('cristal', shatter(), E['intenta'], -16.5)
+    add('cristal', shatter(), E['intenta'], -18.0)
     add('caida', land_thud(), E['cae'], -17.5)
     add('golpes', punches([q - PUNCH[0] for q in PUNCH], PUNCH[-1] - PUNCH[0] + 0.5), PUNCH[0], -17.5)
-    add('golpe11', smash(), E['onceava'], -17.0)
-    add('derrumbe', crumble(1.6), E['revienta'], -16.5)
+    add('golpe11', smash(), E['onceava'], -18.5)
+    add('derrumbe', crumble(1.6), E['revienta'], -16.0)
     add('pasos', kin_steps([x - FW[0] for x in FW], FW[-1] - FW[0] + 0.6), FW[0], -19.0)
     add('medalla', coin(1.0), E['medalla'], -18.0)
     add('reloj', clock_ticks(1.0), E['cinco'] - 0.2, -19.0)
