@@ -1,0 +1,22 @@
+# S8E02 — «¿"Nadie Me Ayuda"? ¡Nadie Va A Venir A Salvarte!» (Temporada 8 · Modo PUNK · `@liesyoutell2` + 3D)
+
+## 0. REFERENCIAS Y FORMATO
+Estética ganadora de Temporadas 5–7 (`referencias_t5/storyboard_liesyoutell2_ref1.jpg`, `ref2.jpg`, `ref3.jpg`): tipografía póster cinética + Poster Flips + paleta multicolor vibrante + **nuestro stickman 2D orgánico a 12 fps** en **entornos 3D ricos a 30 fps**.
+- Formato: **1080×1920 vertical (9:16), 30 fps** · Duración total: **`67.8 s`** (voz real `66.52 s`).
+- Voz obligatoria: **`voces_t8/s8_e02_voz.mp3`** (`66.52 s`, 48 kHz mono — sarcasmo inicial, silencio helado antes de «Nadie.» y explosión en «¡NADIE VA A VENIR A SALVARTE!»).
+- Música obligatoria: **`beats edit/60 - Kerosene (Instrumental) - Crystal Castles [T8 Punk].mp3`** (dark electro punk viral — Hard Silence Drop en `28.64–29.40 s` y drop brutal en `29.45 s`).
+- Salida final: `output/s8_e02_nadie_va_a_salvarte_es.mp4` + `output/preview_s8_e02_es.jpg`.
+
+## 1. PALETA MULTICOLOR PUNK
+1. **Negro Carbón (`#08090C`)** · 2. **Amarillo Eléctrico (`#FFE600`)** · 3. **Rojo Sangre (`#E51C23`)** · 4. **Papel Crema (`#F5F0E8`)** · 5. **Blanco Relámpago (`#FFFFFF`)**.
+
+## 2. GUION Y SINCRONIZACIÓN VISUAL EXACTA (`0.0 s` → `67.8 s`)
+Usa Whisper (`s8_e02/voz_palabras.json`) sobre `voces_t8/s8_e02_voz.mp3`.
+- **`0.00–5.46 s` (Hook):** *"¿Sigues esperando a que alguien venga a salvarte? ¡Ponte cómodo, porque vas a envejecer mirando la puerta!"* → Pasillo 3D sombrío con una puerta cerrada al fondo iluminada en Rojo Sangre; nuestro stickman sentado en una silla mirando la puerta vacía (pies plantados, cero clipping Regla 9) bajo el sello `[ ESPERANDO RESCATE ]`.
+- **`5.46–20.85 s` (Staccato esperando milagros):** *"Mírate esperando un milagro externo toda la vida: «Cuando llegue una buena oportunidad.» «Cuando alguien reconozca mi talento.» «Cuando mi familia me apoye.» «Cuando el país mejore.» Le entregaste el volante de tu vida a gente que ni sabe manejar la suya."* → Tarjetas en **Papel Crema `#F5F0E8`** con serif cursiva apilándose mientras un volante luminoso 3D gira sin manos en la oscuridad.
+- **`20.85–29.40 s` (Verdad + HARD SILENCE DROP `28.64–29.40 s`):** *"Escucha esta verdad que duele... pero te hace invencible. Si mañana tocas fondo de verdad, ¿quién va a dejar su vida tirada para venir a sacarte del pozo? Nadie."* → **Extreme Close-Up** del stickman al fondo de un pozo 3D mirando hacia arriba a un cielo vacío → **Hard Silence Drop (`-40 dB`)** en `28.64–29.40 s` → `NADIE.` monumental blanco sobre negro.
+- **`29.45–48.50 s` (Clímax: TÚ ERES TU PROPIO HÉROE + DROP BRUTAL):** *"¡NADIE VA A VENIR A SALVARTE! Y esa no es una mala noticia: es la mejor noticia de tu maldita vida. Porque el día que entiendes que nadie viene al rescate, dejas de llorar y te conviertes en tu propio héroe. Tu futuro no depende de un jefe, ni de un gobierno, ni de la suerte: depende de tus dos manos hoy."* → **DROP EN `29.45 s`!** **Poster Flip #1 en Rojo Sangre `#E51C23`**: `NADIE VA A / VENIR A SALVARTE` con *camera-shake* → escena 3D épica donde nuestro stickman se levanta, enciende sus manos en **Amarillo Eléctrico** y escala hacia la luz saliendo del pozo por sí mismo!
+- **`48.50–67.80 s` (Ley de acero 1-2-3 + Cierre):** *"Desde hoy, ley de acero: Uno: prohíbete culpar a terceros durante treinta días. Dos: por cada queja que pienses, escribe una acción concreta. Tres: resuelve hoy el problema que llevas meses pateando. ¡SÁLVATE TÚ MISMO O QUÉDATE ESPERANDO PARA SIEMPRE! Guarda esto, sígueme... y toma el volante hoy."* → **Poster Flip #2 en Amarillo Eléctrico `#FFE600` y Negro**: `1 · 30 DÍAS SIN CULPAR` / `2 · QUEJA → ACCIÓN` / `3 · RESUELVE HOY` → **Extreme Close-Up** del stickman agarrando con fuerza el volante luminoso 3D + póster final: `TOMA EL VOLANTE HOY` (crema) / `SÉ TU PROPIO HÉROE` (negro sobre amarillo eléctrico).
+
+## 3. LAS 12 REGLAS + REGLA 12B
+Cumplir estrictamente las 12 reglas + 12b (safe-zone TikTok `left>=90, right>=150, top>=190, bottom>=300`, cero solapamiento con tarjetas/cabeza/piernas, textos limpios `x: 130..950`, tildes impecables `ÁÉÍÓÚÑ¿¡`, `depthTest` + rim-light, 12 fps orgánico, 3D rico 30 fps, caminatas de perfil, cero clipping, 2+ Extreme Close-Ups, camera-shake). Mezcla: voz `~-14.0 LUFS`, beat `60 - Kerosene` en `-23..-25 dB`, Hard Silence `-40 dB` en `28.64–29.40 s`, `voz >= +7.5 dB` siempre, SFX de puerta cerrada (`3 s`), eco hueco en `NADIE.` (`29.4 s`) y motor rugiendo en el cierre (`61 s`).

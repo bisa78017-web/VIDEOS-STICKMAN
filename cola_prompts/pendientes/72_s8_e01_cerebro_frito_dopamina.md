@@ -1,0 +1,22 @@
+# S8E01 — «¿"No Puedo Concentrarme"? ¡Tu Cerebro Está Frito De Dopamina Barata!» (Temporada 8 · Modo PUNK · `@liesyoutell2` + 3D)
+
+## 0. REFERENCIAS Y FORMATO
+Estética ganadora de Temporadas 5–7 (`referencias_t5/storyboard_liesyoutell2_ref1.jpg`, `ref2.jpg`, `ref3.jpg`): tipografía póster cinética + Poster Flips + paleta multicolor vibrante + **nuestro stickman 2D orgánico a 12 fps** en **entornos 3D ricos a 30 fps**.
+- Formato: **1080×1920 vertical (9:16), 30 fps** · Duración total: **`71.5 s`** (voz real `70.27 s`).
+- Voz obligatoria: **`voces_t8/s8_e01_voz.mp3`** (`70.27 s`, 48 kHz mono — risa burlona inicial, pausa seca antes de «Exacto.» y golpe brutal en «¡CEREBRO FRITO DE DOPAMINA BARATA!»).
+- Música obligatoria: **`beats edit/59 - Vendetta (Instrumental) - MUPP Sadfriendd [T8 Punk].mp3`** (phonk agresivo viral — Hard Silence Drop en `32.20–32.87 s` y drop demoledor en `32.92 s` y `37.58 s`).
+- Salida final: `output/s8_e01_cerebro_frito_dopamina_es.mp4` + `output/preview_s8_e01_es.jpg`.
+
+## 1. PALETA MULTICOLOR PUNK
+1. **Negro Carbón (`#08090C`)** · 2. **Rojo Alarma (`#EC1D16`)** · 3. **Cian Neón (`#00E5FF`)** · 4. **Papel Crema (`#F5F0E8`)** · 5. **Oro Kintsugi (`#FFB703`)**.
+
+## 2. GUION Y SINCRONIZACIÓN VISUAL EXACTA (`0.0 s` → `71.5 s`)
+Usa Whisper (`s8_e01/voz_palabras.json`) sobre `voces_t8/s8_e01_voz.mp3`.
+- **`0.00–7.91 s` (Hook):** *"¿"No puedes concentrarte"? ¡Claro que no puedes, campeón, le diste a tu cerebro quinientos estímulos antes de las nueve de la mañana!"* → Escritorio 3D futurista bombardeado por notificaciones neón flotando; reloj 24h limpio `09:00` (`x: 130..950`, Regla 12B) + sello rojo `[ 500 ESTÍMULOS ]`.
+- **`7.91–23.99 s` (Staccato dispersión):** *"Mírate intentando trabajar diez minutos seguidos: abres el proyecto, dos minutos, revisas una notificación, abres un video corto, cambias de música, respondes un chat... y a la hora dices con cara de víctima: «es que mi mente se distrae sola»."* → Múltiples pantallas 3D Cian Neón encendiéndose y saltando alrededor del stickman sentado (adelantado, cero clipping Regla 9) + tarjeta crema en serif cursiva `«mi mente se distrae sola»`.
+- **`23.99–32.87 s` (Interrogatorio + HARD SILENCE DROP `32.20–32.87 s`):** *"¡Para! Contéstame esto. ¿Cuándo fue la última vez que hiciste una sola cosa durante treinta minutos sin tocar el celular? ¿Ayer? ¿La semana pasada? Exacto."* → **Extreme Close-Up** de los ojos hipnotizados del stickman iluminados en Cian Neón → pausa tensa → `EXACTO.` seco sobre negro → **Hard Silence Drop (`-40 dB`)** en `32.20–32.87 s`.
+- **`32.92–49.87 s` (Clímax: CEREBRO FRITO + DROP BRUTAL):** *"¡NO TIENES DÉFICIT DE ATENCIÓN, TIENES EL CEREBRO FRITO DE DOPAMINA BARATA! Acostumbraste a tu mente a premios cada cinco segundos... y ahora cualquier tarea que te hace libre te parece «aburrida». El que controla su enfoque hoy tiene un superpoder que el noventa por ciento ya perdió."* → **DROP PHONK EN `32.92 s`!** **Poster Flip #1 en Rojo Alarma `#EC1D16`**: `CEREBRO FRITO / DOPAMINA BARATA` con *camera-shake* → escena 3D donde el stickman apaga todas las pantallas ruidosas de un golpe y camina **de perfil** hacia un haz de luz **Oro Kintsugi** (`TOP 10% ENFOQUE`).
+- **`49.87–71.50 s` (Reset de mañana 1-2-3 + Cierre):** *"Reset de mañana, sin excusas: Uno: cero redes la primera hora del día. Dos: celular en modo avión en otro cuarto mientras trabajas. Tres: un bloque de cuarenta y cinco minutos a una sola tarea, sin cambiar de pestaña. ¡RECUPERA TU MENTE O ALGUIEN MÁS LA VA A MONETIZAR POR TI! Guarda esto, sígueme... y apaga el ruido hoy."* → **Poster Flip #2 en Papel Crema `#F5F0E8`**: `1 · 1H SIN REDES` / `2 · MODO AVIÓN` / `3 · 45 MIN ENFOQUE` → **Extreme Close-Up** del stickman activando un interruptor dorado `[ MODO AVIÓN ]` + póster final: `RECUPERA TU MENTE` (crema) / `APAGA EL RUIDO HOY` (negro sobre cian neón).
+
+## 3. LAS 12 REGLAS + REGLA 12B
+Cumplir estrictamente las 12 reglas + 12b (safe-zone TikTok `left>=90, right>=150, top>=190, bottom>=300`, cero solapamiento con tarjetas/cabeza/piernas, reloj `09:00` limpio `x: 130..950`, tildes impecables `ÁÉÍÓÚÑ¿¡`, `depthTest` + rim-light, 12 fps orgánico, 3D rico 30 fps, caminatas de perfil, cero clipping, 2+ Extreme Close-Ups, camera-shake). Mezcla: voz `~-14.0 LUFS`, beat `59 - Vendetta` en `-23..-25 dB`, Hard Silence `-40 dB` en `32.20–32.87 s`, `voz >= +7.5 dB` siempre, SFX de notificaciones rápidas (`10–17 s`), clic seco en `EXACTO.` y apagón eléctrico en `36 s`.

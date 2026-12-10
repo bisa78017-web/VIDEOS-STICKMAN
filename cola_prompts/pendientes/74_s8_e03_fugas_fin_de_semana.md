@@ -1,0 +1,22 @@
+# S8E03 — «¿"No Tengo Dinero"? ¡Pero Sí Para Fin De Semana!» (Temporada 8 · Modo PUNK · `@liesyoutell2` + 3D)
+
+## 0. REFERENCIAS Y FORMATO
+Estética ganadora de Temporadas 5–7 (`referencias_t5/storyboard_liesyoutell2_ref1.jpg`, `ref2.jpg`, `ref3.jpg`): tipografía póster cinética + Poster Flips + paleta multicolor vibrante + **nuestro stickman 2D orgánico a 12 fps** en **entornos 3D ricos a 30 fps**.
+- Formato: **1080×1920 vertical (9:16), 30 fps** · Duración total: **`77.4 s`** (voz real `76.17 s`).
+- Voz obligatoria: **`voces_t8/s8_e03_voz.mp3`** (`76.17 s`, 48 kHz mono — ironía inicial en «magia en tu cuenta», corte seco en «Tus caprichos.» y explosión en «¡NO TE FALTA DINERO!»).
+- Música obligatoria: **`beats edit/61 - Shadow Lady (Instrumental) - Portwave [T8 Punk].mp3`** (dark synth/phonk viral — Hard Silence Drop en `37.57–38.55 s` y drop brutal en `40.18 s`).
+- Salida final: `output/s8_e03_fugas_fin_de_semana_es.mp4` + `output/preview_s8_e03_es.jpg`.
+
+## 1. PALETA MULTICOLOR PUNK
+1. **Negro Carbón (`#08090C`)** · 2. **Verde Neón (`#00FF85`)** · 3. **Rojo Peligro (`#EC1D16`)** · 4. **Papel Crema (`#F5F0E8`)** · 5. **Oro Kintsugi (`#FFB703`)**.
+
+## 2. GUION Y SINCRONIZACIÓN VISUAL EXACTA (`0.0 s` → `77.4 s`)
+Usa Whisper (`s8_e03/voz_palabras.json`) sobre `voces_t8/s8_e03_voz.mp3`.
+- **`0.00–7.77 s` (Hook):** *"¿"No tienes dinero" para invertir en ti? ¡Qué curioso, porque para el fin de semana siempre aparece magia en tu cuenta!"* → Billetera 3D vacía abriéndose con polvo frente al stickman, y de golpe se ilumina un cartel neón `[ VIERNES · MAGIA $$$ ]`.
+- **`7.77–29.02 s` (Staccato pobreza selectiva):** *"Mira qué selectiva es tu pobreza: un libro que te cambia la mente: «uy, qué caro». Una herramienta para emprender: «ahorita no se puede». Pero llega el viernes: comida a domicilio, salidas para impresionar gente que ni te cae bien, y cuatro suscripciones que ni usas... y ahí sí: «¡pasa la tarjeta, para eso trabajo!»."* → Split-card limpia (sin tapar cabeza/piernas, Regla 12): izquierda `LIBRO / HABILIDAD → ✗ "MUY CARO"` vs derecha `DELIVERY + FIESTA + 4 APPS → ✓ "PASA LA TARJETA"` con recibos 3D cayendo con física real (Regla 9).
+- **`29.02–40.15 s` (Interrogatorio + HARD SILENCE DROP `37.57–38.55 s`):** *"¡Rápido! Abre tus gastos del último mes. ¿Qué se llevó tu dinero de verdad: tus necesidades... o tus caprichos disfrazados de premio? Tus caprichos."* → **Extreme Close-Up** de un estado de cuenta 3D donde las líneas rojas (`CAPRICHOS 78%`) aplastan la barra verde → **Hard Silence Drop (`-40 dB`)** en `37.57–38.55 s` → `TUS CAPRICHOS.` en rojo peligro.
+- **`40.18–55.60 s` (Clímax: DEJA DE FINANCIAR TU JAULA + DROP BRUTAL):** *"¡NO TE FALTA DINERO, TE SOBRAN FUGAS PARA TAPAR EL VACÍO! Gastas dinero que no tienes en cosas que no necesitas para aliviar el estrés de una vida que no construyes. Cada peso que quemas hoy en distracciones es un ladrillo menos para tu libertad."* → **DROP EN `40.18 s`!** **Poster Flip #1 en Rojo Peligro `#EC1D16`**: `NO TE FALTA DINERO / TE SOBRAN FUGAS` con *camera-shake* → escena 3D de una tubería dorada con fugas rojas que el stickman sella con sus manos encendidas en **Verde Neón + Oro Kintsugi**!
+- **`55.60–77.40 s` (Regla de hierro 1-2-3 + Cierre):** *"Regla de hierro este mes: Uno: cancela hoy dos gastos hormiga que no te aportan nada. Dos: aparta el diez por ciento apenas cobres, antes de gastar un centavo. Tres: invierte primero en una habilidad que te pague de vuelta. ¡DEJA DE FINANCIAR TU PROPIA JAULA! Guarda esto, sígueme... y respeta tu dinero hoy."* → **Poster Flip #2 en Papel Crema `#F5F0E8`**: `1 · CANCELA 2 FUGAS` / `2 · APARTA 10% PRIMERO` / `3 · INVIERTE EN TI` → **Extreme Close-Up** del stickman rompiendo barrotes de tarjeta de crédito y caminando **de perfil** hacia una bóveda luminosa verde/oro + póster final: `RESPETA TU DINERO` (crema) / `NO FINANCIES TU JAULA` (negro sobre verde neón).
+
+## 3. LAS 12 REGLAS + REGLA 12B
+Cumplir estrictamente las 12 reglas + 12b (safe-zone TikTok `left>=90, right>=150, top>=190, bottom>=300`, cero solapamiento con gráficos/cabeza/piernas, textos limpios `x: 130..950`, tildes impecables `ÁÉÍÓÚÑ¿¡`, `depthTest` + rim-light, 12 fps orgánico, 3D rico 30 fps, caminatas de perfil, cero clipping, 2+ Extreme Close-Ups, camera-shake). Mezcla: voz `~-14.0 LUFS`, beat `61 - Shadow Lady` en `-23..-25 dB`, Hard Silence `-40 dB` en `37.57–38.55 s`, `voz >= +7.5 dB` siempre, SFX de caja registradora (`24 s`), golpe seco en `TUS CAPRICHOS.` (`38.6 s`) y metal rompiéndose (`66 s`).
