@@ -3279,3 +3279,48 @@ python3 qc.py                         # ffprobe + mezcla + SFX clave + output/pr
 | 70.0–74.5 s | El brazo en alto ante el faro: `«NO PUEDO.» PUNTO.` / `RECUPERA TU RESPETO HOY` | Póster final, golpe final (73.45 s) |
 
 **Mezcla (QC sobre el MP4):** −12.9 LUFS integrados, pico −2.0 dBFS (audio AAC a 256 kbps), voz (stem) −14.0 LUFS; música bajo la voz −28.8..−23.6 dB; la voz 7.9–9.7 dB por encima; último segundo −12.0 dB. SFX clave (pico): drop 37.03 s (36.94), yunque de «NO PUEDO» 53.60 s (53.60), interruptor 31.75 s (32.07) y golpe final 73.48 s (73.45). Tamaño 99.8 MB.
+
+## 71. Temporada 7 · E06: ¿«NO TENGO GANAS»? ¡LOS PROFESIONALES NO ESPERAN INSPIRACIÓN! — T7 PUNK, formato narrado de alto voltaje (español, 100 % original) (`s7_e06/`)
+
+- **Archivos:**
+  - Vídeo: `output/s7_e06_no_esperes_ganas_es.mp4` (66.0 s, 1080x1920, 30 fps; stickman a 12 fps).
+  - Hoja de contacto (6x2): `output/preview_s7_e06_es.jpg`.
+- **Voz:** `voces_t7/s7_e06_voz.mp3` (64.78 s) a −14 LUFS; tiempos por palabra de Whisper en `voz_palabras.json` (corregidos a mano: «quita», «cinco», «seis», «¡Tengan…!» y «no!»).
+- **Música:** «54 - Rapture (Instrumental) - INTERWORLD» [T7 Top], en un solo tramo cosido para que la gran entrada del archivo (73.02 s) caiga justo en el DROP (31.72 s, «¡Las ganas no llegan antes…!»).
+  - Silencio seco (−40 dB) de 30.25 a 31.66 s, con «Exacto.» (30.82 s) sobre negro puro.
+  - La voz queda siempre 7.9–9.2 dB por encima de la música.
+- **Ajuste a la voz real:** el sello `[ SIN MUSA ]` con «musa» (5.50 s) bajo la sirena roja; `ARTISTA DRAMÁTICO` con «artista» (8.64 s); las tres tarjetas serif `«no me siento inspirado»`, `«vibra baja»` y `«a que fluya»` con cada «es que» (9.97 / 12.15 / 14.42 s); el calendario arranca doce hojas `SEM 1` → `MES 3` de «semanas» a «vida» (17.22–19.64 s); `TODO IGUAL` con «igual» (20.38 s); las pruebas `EL ATLETA` y `EL EMPRESARIO` con sus nombres (23.08 / 26.56 s) y `SIN GANAS` con «entrenaba» y «trabajaba»; la flecha `ACCIÓN → MOTIVACIÓN` entre «empezar» y «después» (33.12–33.92 s); las grietas de oro con cada pisada bajo la lluvia (39.30–45.02 s); el cronómetro `05:00` corre desde «minutos» (46.64 s) y la lista marca ✓ con «cinco», «celular» y «seis»; la turbina `IMPULSO` arranca con «impulso» (57.30 s); el golpe final cae en 64.95 s.
+- **Paleta:** carbón `#08090C`, rojo alarma `#EC1D16`, amarillo eléctrico `#FFE600`, crema `#F5F0E8` y oro kintsugi `#FFB703`.
+- **Tipografía póster:**
+  - `Exacto.` en serif cursiva crema con el punto rojo sobre negro puro.
+  - Póster Flip #1 rojo: `¡LAS GANAS` / `NO LLEGAN ANTES!`, la flecha monumental `ACCIÓN` → `MOTIVACIÓN`, `= RECOMPENSA` y `≠ PERMISO` tachado, con el fondo `ACCIÓN → GANAS`.
+  - Póster Flip #2 amarillo y negro: `PROTOCOLO DE 5 MINUTOS`, el cronómetro digital `05:00` (nítido, x 160..920), el sello `SIN EXCUSAS` y la lista `1 · 5 MINUTOS` / `2 · FUERA CELULAR` / `3 · IMPULSO` con el celular tachado que sale de cuadro.
+  - Etiquetas: `[ SIN MUSA ]`, `ARTISTA DRAMÁTICO`, `TODO IGUAL`, `NO ESPERARON LA CHISPA`, la tarjeta dividida `AFICIONADO: SI HAY GANAS` (tachada) vs `PROFESIONAL: CUANDO TOCA`, `CON GANAS O SIN GANAS`, `MINUTO 6: IMPULSO` y `«MILAGRO EMOCIONAL»` tachado.
+  - Cierre: `LA ACCIÓN CREA GANAS` (crema) / `MUÉVETE HOY` (negro sobre amarillo eléctrico).
+- **Entornos 3D (reglas extra: ricos y en capas):**
+  - **El dormitorio a oscuras:** la cama deshecha con almohada y edredón, la mesita con el reloj `03:17` y los pañuelos, alfombra, estantes, escritorio, guitarra, el póster `ESPERANDO LA MUSA`, la ventana con la ciudad, la sirena roja giratoria y el calendario de pared que arranca hojas.
+  - **La sala de interrogatorio:** paredes de concreto, el espejo falso con siluetas, tuberías, la puerta `SALA 2`, el reloj, la mesa de metal, las dos sillas, las carpetas `EXPEDIENTE SIN GANAS`, la grabadora, el café y el foco colgante con su cono de luz y polvo.
+  - **La calle bajo la lluvia:** asfalto mojado con charcos, la acera, fachadas de ladrillo con escaparates, toldos y escaleras de incendio, los neones `ABIERTO 24H`, `GYM`, `NO PARES`, `TALLER` y `CAFÉ`, faroles, hidrante, bolardos, el cable de focos de colores y la ciudad en la niebla.
+  - **El hangar:** piso de concreto con franjas de peligro, puertas corredizas, cerchas, pasarela, lámparas industriales, cajas, barriles, el banco de trabajo, la consola `ARRANQUE` con su botón dorado y la turbina dorada `IMPULSO` con dieciocho álabes.
+- **Física y cámara (reglas 7–9):**
+  - Acostado en la cama con la mano en la frente (sin atravesar el colchón), se sienta como artista dramático con las piernas sobre la cama y se vuelve a acostar a mirar el techo.
+  - En el interrogatorio está sentado en la silla con los pies en el suelo bajo la mesa; se sobresalta, mira las pruebas y baja la cabeza.
+  - Bajo la lluvia camina **de perfil** con la cámara al costado; cada pisada enciende una grieta de oro.
+  - En el hangar aprieta el botón con las dos manos en contacto y alza el puño con la turbina detrás.
+  - Primerísimos planos: la cara acostada, los ojos bajo el foco, los pies en el oro, las manos sobre el botón `ARRANQUE` y la cara dorada.
+  - Sacudida de cámara en la sirena, el calendario, el «¡rápido!», el drop, «cuando toca», la turbina y el golpe final.
+
+| Tiempo | Imagen | Audio |
+|---|---|---|
+| 0–6.84 s | El dormitorio: acostado con la mano en la frente, la sirena roja, `[ SIN MUSA ]` | Sirena, risa, golpe |
+| 6.84–16.62 s | Sentado en la cama: `ARTISTA DRAMÁTICO`, las tres tarjetas serif | Golpe dramático, tarjetas |
+| 16.62–21.40 s | Acostado mirando el techo; el calendario arranca `SEM 1` → `MES 3`; `TODO IGUAL` | Hojas, timbre |
+| 21.40–30.25 s | El interrogatorio: el foco, los ojos, `EL ATLETA` / `EL EMPRESARIO`, `NO ESPERARON LA CHISPA` | Golpe, pruebas |
+| 30.25–31.72 s | Negro puro: `Exacto.` | Silencio seco, golpe seco (30.82 s) |
+| 31.72–38.45 s | Póster Flip #1 rojo: `ACCIÓN → MOTIVACIÓN`, `= RECOMPENSA`, `≠ PERMISO` | DROP (31.72 s), flecha |
+| 38.45–45.70 s | La calle bajo la lluvia: camina de perfil, las pisadas de oro, `AFICIONADO` vs `PROFESIONAL` | Lluvia, pasos de oro |
+| 45.70–56.30 s | Póster Flip #2 amarillo: `05:00`, `SIN EXCUSAS`, la lista de tres pasos | Flip, cronómetro, checks |
+| 56.30–66.0 s | El hangar: las manos sobre el botón, la turbina ruge, `LA ACCIÓN CREA GANAS` / `MUÉVETE HOY` | Turbina, chispa, golpe final (64.95 s) |
+
+**Mezcla (QC sobre el MP4):** −13.2 LUFS integrados, pico −2.8 dBFS (audio AAC a 256 kbps), voz (stem) −14.0 LUFS; música bajo la voz −26.7..−24.9 dB; la voz 7.9–9.2 dB por encima; silencio seco a −40 dB; último segundo −12.1 dB. SFX clave (pico): golpe seco de «Exacto» 30.84 s (30.82), drop 31.79 s (31.72), turbina 57.43 s (57.30) y golpe final 64.97 s (64.95). Tamaño 89.4 MB.
+
