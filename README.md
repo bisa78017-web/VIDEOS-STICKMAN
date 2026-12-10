@@ -3324,3 +3324,43 @@ python3 qc.py                         # ffprobe + mezcla + SFX clave + output/pr
 
 **Mezcla (QC sobre el MP4):** −13.2 LUFS integrados, pico −2.8 dBFS (audio AAC a 256 kbps), voz (stem) −14.0 LUFS; música bajo la voz −26.7..−24.9 dB; la voz 7.9–9.2 dB por encima; silencio seco a −40 dB; último segundo −12.1 dB. SFX clave (pico): golpe seco de «Exacto» 30.84 s (30.82), drop 31.79 s (31.72), turbina 57.43 s (57.30) y golpe final 64.97 s (64.95). Tamaño 89.4 MB.
 
+
+## 72. Temporada 7 · E07: ¿«ME ESTOY PREPARANDO»? ¡SOLO TIENES MIEDO DE EMPEZAR! — T7 PUNK, formato narrado de alto voltaje (español, 100 % original) (`s7_e07/`)
+
+- **Archivos:**
+  - Vídeo: `output/s7_e07_prepararte_es_miedo_es.mp4` (72.0 s, 1080x1920, 30 fps; stickman a 12 fps).
+  - Hoja de contacto (6x2): `output/preview_s7_e07_es.jpg`.
+- **Voz:** `voces_t7/s7_e07_voz.mp3` (70.85 s) a −14 LUFS; tiempos por palabra de Whisper en `voz_palabras.json` (números escritos a mano: «cinco», «tres», «cien», «treinta», «Uno/Dos/Tres», «por ciento» y «cuarenta y ocho»).
+- **Música:** «55 - Sahara (Instrumental) - Hensonn» [T7 Top], desplazada para que su propio hueco de silencio caiga sobre «Nada.» y la entrada fuerte justo en el DROP (33.18 s, «¡Prepararte sin actuar…!»).
+  - Silencio seco (−40 dB) de 32.36 a 33.14 s, con `NADA.` rojo sangre sobre carbón.
+  - La voz queda siempre 7.9–10.2 dB por encima de la música.
+- **Ajuste a la voz real:** `[ 8 MESES EN BANCA ]` con «ocho» (3.26 s) y `0 MINUTOS JUGADOS` con «nunca»; las cajas `5 CURSOS`, `3 LIBRETAS` y `100 VIDEOS` caen con «cinco», «tres» y «cien» (10.03 / 12.51 / 15.55 s); el sello `[ DOCTORADO EN TEORÍA · 0 RESULTADOS ]` con «cero» (20.29 s); `¡PARA TODO!`, `30 VIDEOS VISTOS` y `¿CUÁNTOS APLICASTE?` en el interrogatorio; `NADA.` en 31.74 s; `PROCRASTINACIÓN` / `CON CORBATA` con sus palabras (34.14 / 34.96 s); la patada a los libros con «libros» (37.40 s); la carrera de perfil desde 39.30 s con chispas de oro en cada pisada; la lista crema marca ✓ con «horas», «fea» y «golpe»; el botón `[ LANZAR HOY ]` se aprieta con «lanza imperfecto» (64.03 s) y el estadio se vuelve oro; el golpe final cae en 71.0 s.
+- **Paleta:** carbón `#08090C`, cian eléctrico `#00E5FF`, rojo sangre `#E51C23`, crema `#F5F0E8` y oro kintsugi `#FFB703`.
+- **Tipografía póster:**
+  - `NADA.` gigante en rojo sangre con `0 DE 30 APLICADOS`.
+  - Póster Flip #1 rojo: `PREPARARTE SIN ACTUAR`, `PROCRASTINACIÓN`, `CON CORBATA` en oro con la corbata dibujada y `LEER ≠ NADAR`.
+  - Póster Flip #2 crema: `REGLA DE HOY` — *sin rodeos* —, `1 · 48H SIN TUTORIALES` / `2 · LANZA TU VERSIÓN FEA` / `3 · APRENDE DEL GOLPE` y el play tachado de «otro video más».
+  - Etiquetas: `MIEDO = «PRODUCTIVIDAD»`, `NUNCA TERMINADOS`, `100 % LISTO` tachado, `CLARIDAD = ACCIÓN`, `CORRIGE EN LA MARCHA` e `IMPERFECTO > PERFECTO`.
+  - Cierre: `LANZA IMPERFECTO` (crema) / `SAL DE LA BANCA HOY` (negro sobre cian eléctrico).
+- **Entornos 3D (reglas extra: ricos y en capas):**
+  - **El estadio nocturno:** césped con líneas, pista, la banca de suplentes techada, vallas LED, ocho gradas con público, marcador, cuatro torres de reflectores cian (que se vuelven oro), jugadores al fondo, la pila de libros y la consola `[ LANZAR HOY ]`.
+  - **El escritorio saturado:** estanterías de libros, el corcho con notas, la pantalla `TUTORIAL 47`, la silla y las tres cajas gigantes que caen formando un muro.
+  - **El vacío del interrogatorio:** negro carbón, un foco cenital con su cono y polvo, y treinta pantallas de vídeos flotando que se apagan con «aplicaste».
+- **Física y cámara (reglas 7–9):**
+  - Sentado en la banca (pies en el suelo) estirándose eternamente; sentado en la silla del escritorio sin atravesarla.
+  - Patea la pila de libros, que sale volando con física balística, y corre **de perfil** con la cámara al costado.
+  - Primerísimos planos: la cara en la banca, el dedo señalando a cámara en el interrogatorio y las manos sobre el botón `[ LANZAR HOY ]`.
+  - Sacudida de cámara en el silbato, cada caja, el sello, «¡Para todo!», el drop, la patada, el golpe, el botón y el golpe final.
+
+| Tiempo | Imagen | Audio |
+|---|---|---|
+| 0–6.66 s | El estadio: sentado en la banca, `[ 8 MESES EN BANCA ]`, `0 MINUTOS JUGADOS` | Estadio, silbato |
+| 6.66–23.0 s | El escritorio: caen `5 CURSOS`, `3 LIBRETAS`, `100 VIDEOS`; `[ DOCTORADO EN TEORÍA · 0 RESULTADOS ]` | Cajas, sello |
+| 23.0–31.62 s | El vacío: señala a cámara, `¡PARA TODO!`, `30 VIDEOS VISTOS`, `¿CUÁNTOS APLICASTE?` | Golpe, foco |
+| 31.62–33.18 s | Carbón: `NADA.` | Golpe seco (31.74 s), silencio seco |
+| 33.18–36.0 s | Póster Flip #1 rojo: `PROCRASTINACIÓN / CON CORBATA` | DROP (33.18 s) |
+| 36.0–48.66 s | La cancha: patea los libros y corre de perfil entre chispas de oro | Patada, pasos, golpes |
+| 48.66–63.5 s | Póster Flip #2 crema: la regla de hoy 1-2-3 | Flip, checks, silbato |
+| 63.5–72.0 s | El botón `[ LANZAR HOY ]`, el estadio en oro, `LANZA IMPERFECTO` / `SAL DE LA BANCA HOY` | Botón, estadio, golpe final (71.0 s) |
+
+**Mezcla (QC sobre el MP4):** −13.3 LUFS integrados, pico −3.9 dBFS (audio AAC a 250 kbps), voz (stem) −14.0 LUFS; música bajo la voz −27.1..−23.8 dB; la voz 7.9–10.2 dB por encima; silencio seco a −40 dB; último segundo −12.0 dB. SFX clave (pico): «Nada» 31.74 s (31.74), drop 33.19 s (33.18), botón 64.03 s (64.03) y golpe final 71.02 s (71.0). Tamaño 96.4 MB.
