@@ -65,3 +65,4 @@
 | 2026-12-10 16:02 UTC | 67_s7_e06_no_esperes_ganas.md | OK: output/s7_e06_no_esperes_ganas_es.mp4 (66.0 s, −13.2 LUFS, QC OK) | 560e64d |
 | 2026-12-10 16:45 UTC | 68_s7_e07_prepararte_es_miedo.md | OK: output/s7_e07_prepararte_es_miedo_es.mp4 (72.0 s, −13.3 LUFS, QC OK) | 2d33596 |
 | 2026-12-10 17:30 UTC | 69_s7_e08_ya_estas_fallando.md | OK: output/s7_e08_ya_estas_fallando_es.mp4 (69.6 s, −12.8 LUFS, QC OK) | 79537b2 |
+| 2026-12-10 18:04 UTC | 70_s7_e09_celular_dos_meses.md | OK: output/s7_e09_celular_dos_meses_es.mp4 (70.0 s, −13.6 LUFS, QC OK) | 8ef8001 |
