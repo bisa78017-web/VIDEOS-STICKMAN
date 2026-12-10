@@ -491,7 +491,7 @@ const BULBS = [], INVOICES = [], BK_BEAMS = []; let BOARD_FACE = null, BOARD_SIG
   // LAS FACTURAS ROJAS (DEUDAS) pegadas detrás con cinta
   { const inv = (title, amt, stamp) => flatTex((g, w, h) => { g.fillStyle = '#F5F0E8'; g.fillRect(0, 0, w, h); g.fillStyle = '#07070C'; g.font = '900 34px "DejaVu Sans"'; g.fillText(title, 18, 46); g.font = '700 20px "DejaVu Sans Mono"'; for (let k = 0; k < 5; k++) { g.fillStyle = 'rgba(7,7,12,0.5)'; g.fillRect(18, 70 + k * 24, 150 + (k * 47) % 80, 8); } g.fillStyle = '#FF1E27'; g.font = '900 40px "DejaVu Sans"'; g.fillText(amt, 18, 230);
       g.save(); g.translate(w * 0.62, h * 0.5); g.rotate(-0.35); g.strokeStyle = '#FF1E27'; g.lineWidth = 8; g.strokeRect(-110, -36, 220, 72); g.fillStyle = '#FF1E27'; g.font = '900 40px "DejaVu Sans"'; g.textAlign = 'center'; g.fillText(stamp, 0, 14); g.restore(); }, 300, 260);
-    [['DEUDA', '-$48.000', 'VENCIDO', -1.45, 2.55, 0.12], ['PRÉSTAMO', '-$20.000', 'IMPAGO', -0.55, 2.4, -0.1], ['TARJETA', '-$12.300', 'MOROSO', 0.4, 2.62, 0.08], ['ALQUILER', '-$3.900', 'VENCIDO', -1.0, 1.45, -0.06], ['LEASING', 'AUTO $199/HR', 'DEUDA', 0.15, 1.35, 0.1]].forEach(([a, b, c, dx, y, rot]) => {
+    [['DEUDA', '-$48.000', 'VENCIDO', -1.55, 2.55, 0.12], ['PRÉSTAMO', '-$20.000', 'IMPAGO', -0.55, 2.4, -0.1], ['TARJETA', '-$12.300', 'MOROSO', 0.4, 2.62, 0.08], ['ALQUILER', '-$3.900', 'VENCIDO', -1.65, 1.45, -0.06], ['LEASING', 'AUTO $199/HR', 'DEUDA', 0.55, 1.35, 0.1]].forEach(([a, b, c, dx, y, rot]) => {
       const m = plane(G, inv(a, b, c), 0.62, 0.54, x0 + dx, y, -0.16, Math.PI, true); m.rotation.z = rot; INVOICES.push(m);
       for (const s of [-1, 1]) { const tp = new THREE.Mesh(new THREE.PlaneGeometry(0.16, 0.05), basic(col('#c8c8c0'))); tp.rotation.y = Math.PI; tp.position.set(x0 + dx + s * 0.25, y + 0.27, -0.165); tp.rotation.z = 0.5 * s; G.add(tp); } }); }
   // LA PILA DE FRACASOS: bolas de papel, hojas con FRACASO, la caja PROYECTOS FALLIDOS, el trofeo roto
@@ -1529,7 +1529,7 @@ function camKeys(t, set, A) {
     case 'rCough': return { tx: SOFA_HX + 0.32, ty: 1.22, tz: 0, d: lerp(2.0, 1.85, U), yaw: 0.6, el: 0.03 };
     case 'rDroop': return { tx: SOFA_HX + 0.6, ty: 1.15, tz: -0.5, d: lerp(3.6, 3.9, U), yaw: 0.25, el: 0.12 };
     case 'dDesk': return { tx: DESK_HX + 0.25, ty: 0.85, tz: 0, d: lerp(3.0, 2.7, U), yaw: 0.35, el: 0.04 };
-    case 'dNote': return { tx: NOTE_P.x + 0.02, ty: NOTE_P.y + 0.06, tz: NOTE_P.z, d: lerp(1.35, 1.2, U), yaw: 0.5, el: 0.5 };
+    case 'dNote': return { tx: NOTE_P.x + 0.02, ty: NOTE_P.y + 0.4, tz: NOTE_P.z, d: lerp(2.4, 2.2, U), yaw: 0.55, el: 0.22 };
     case 'dWalk': { const hx = clamp(hipOf(WALK.plan, Math.min(t, WALK_END)).x, SOFA_HX + 0.3, DESK_HX); return { tx: hx - 0.2, ty: 0.85, tz: 0, d: 4.4, yaw: -0.15, el: 0.05 }; }
     case 'dClock': return { tx: CLOCK_P.x, ty: CLOCK_P.y - 0.05, tz: CLOCK_P.z, d: lerp(1.6, 1.4, U), yaw: 0.15, el: -0.05 };
     case 'dSlump': return { tx: SOFA_HX + 0.4, ty: 0.95, tz: -0.3, d: lerp(3.1, 2.9, U), yaw: 0.4, el: 0.08 };
@@ -1541,8 +1541,8 @@ function camKeys(t, set, A) {
     case 'bHero': return { tx: HX_B - 0.6, ty: 1.3, tz: 0.9, d: lerp(4.4, 4.0, U), yaw: -0.15, el: 0.04 };
     case 'bSign': return { tx: BX, ty: 3.0, tz: 0, d: lerp(5.6, 5.1, U), yaw: 0.1, el: -0.06 };
     case 'bFilter': return { tx: BX + 0.3, ty: 1.95, tz: 0.4, d: lerp(10.4, 9.6, U), yaw: -0.12, el: 0.05 };
-    case 'bOrbit': { const e = easeInOut(U); return { tx: BX, ty: lerp(1.95, 1.8, e), tz: lerp(0.3, -0.4, e), d: lerp(8.2, 6.0, e), yaw: lerp(-0.15, -2.6, e), el: 0.05 + 0.05 * Math.sin(Math.PI * e) }; }
-    case 'bDebt': return { tx: BX - 0.5, ty: 1.95, tz: -0.15, d: lerp(3.4, 3.0, U), yaw: -2.85, el: 0.05 };
+    case 'bOrbit': { const e = easeInOut(U); return { tx: BX, ty: lerp(1.95, 1.8, e), tz: lerp(0.3, -0.4, e), d: lerp(8.2, 4.2, e), yaw: lerp(-0.15, -2.6, e), el: 0.05 + 0.05 * Math.sin(Math.PI * e) }; }
+    case 'bDebt': return { tx: BX - 0.5, ty: 1.95, tz: -0.15, d: lerp(4.5, 4.2, U), yaw: -3.1, el: 0.04 };
     case 'bFail': return { tx: PILE_P.x + 0.2, ty: 0.45, tz: PILE_P.z, d: lerp(2.4, 2.1, U), yaw: -2.5, el: 0.28 };
     case 'bPaid': return { tx: BAG_P.x, ty: 0.55, tz: BAG_P.z, d: lerp(2.1, 1.85, U), yaw: -2.95, el: 0.15 };
     case 'bSwallow': return { tx: BX + 0.6, ty: 1.95, tz: 0.5, d: lerp(12.4, 11.6, U), yaw: 0.1, el: 0.05 };
