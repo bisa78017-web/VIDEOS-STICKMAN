@@ -106,7 +106,7 @@ async function main() {
       '-map', '0:v', '-map', '1:a',
       '-vf', 'noise=c0s=7:c0f=t+u,format=yuv420p',
       '-c:v', 'libx264', '-preset', 'slow', '-crf', '19', '-maxrate', '10.5M', '-bufsize', '21M', '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-r', String(tl.fps),
-      '-c:a', 'aac', '-aac_coder', 'twoloop', '-b:a', '192k', '-ar', '48000', '-t', String(tl.duration), '-movflags', '+faststart', OUT], { stdio: 'inherit' });
+      '-c:a', 'aac', '-aac_coder', 'twoloop', '-b:a', '256k', '-ar', '48000', '-t', String(tl.duration), '-movflags', '+faststart', OUT], { stdio: 'inherit' });
     console.log('->', OUT);
   } finally {
     await browser.close();

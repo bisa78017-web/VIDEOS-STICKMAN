@@ -3235,3 +3235,47 @@ python3 qc.py                         # ffprobe + mezcla + SFX clave + output/pr
 | 71.0–75.5 s | En la cima, el brazo en alto: `PROTEGE TUS 100 DÍAS` / `DISFRUTA SIN DESTRUIRTE` | Póster final, golpe final (73.84 s) |
 
 **Mezcla (QC sobre el MP4):** −13.0 LUFS integrados, pico −1.1 dBFS, voz (stem) −14.0 LUFS; música bajo la voz −26.7..−24.0 dB; la voz 8.1–8.6 dB por encima; último segundo −11.9 dB. SFX clave (pico): drop 36.26 s (36.25), 2.º drop 41.47 s (41.46), agarre 43.61 s (44.17) y golpe final 73.85 s (73.84). Tamaño 98.5 MB.
+
+## 70. Temporada 7 · E05: ¿«DICES SÍ A TODO»? ¡APRENDE A DECIR NO! — T7 PUNK, formato narrado de alto voltaje (español, 100 % original) (`s7_e05/`)
+
+- **Archivos:**
+  - Vídeo: `output/s7_e05_aprende_a_decir_no_es.mp4` (74.5 s, 1080x1920, 30 fps; stickman a 12 fps).
+  - Hoja de contacto (6x2): `output/preview_s7_e05_es.jpg`.
+- **Voz:** `voces_t7/s7_e05_voz.mp3` (73.30 s) a −14 LUFS; tiempos por palabra de Whisper en `voz_palabras.json` (el último tramo corregido a mano: «y empieza a decir que no hoy»).
+- **Música:** «39 - Roller Mobster - Carpenter Brut» [T5 Punk], en tres tramos.
+  - Tramo A desde 14.79 s del archivo, con el ritmo frenético desde el primer cuadro.
+  - Tramo B cosido para que la entrada brutal del archivo (45.80 s) caiga justo en el DROP (36.94 s, «¡No viniste a este mundo…!»).
+  - Tramo C: la misma entrada vuelve a caer con «¡No puedo!» (53.60 s), tras un corte seco de 53.25 a 53.56 s.
+  - Silencio seco de 30.62 a 31.66 s antes de «¿A qué le estás diciendo que no?».
+  - La voz queda siempre 7.9–9.7 dB por encima de la música.
+- **Ajuste a la voz real:** el sello `TAPETE FAVORITO` con «tapete» (4.56 s); los tres cortes del pastel-reloj `FAVOR`, `PLAN QUE ODIAS` y `QUEJAS 2 HRS` con cada «sí» (11.85 / 13.95 / 17.05 s); la migaja `[ TUS METAS ] 0 %` con «metas» (20.16 s); el portazo con «día» (22.48 s); el botón verde `SÍ` y el interruptor rojo en el silencio (31.75 s); los letreros dorados se apagan con «futuro», «tiempo», «paz» y «respeto» (32.07–35.47 s); el anillo `LÍMITE` con «límite» (46.26 s) y las siluetas falsas se disuelven una a una; `REAL ✓` con «real» (47.54 s); el yunque de `NO PUEDO` en 53.60 s y el punto rojo con «punto» (54.99 s); los siete faroles `DÍA 1`…`DÍA 7` con «siete días» (60.90–61.86 s); el faro dorado se enciende con «demás» (68.94 s); el golpe final cae en 73.45 s.
+- **Paleta:** carbón `#08090D`, rojo `#EC1D16`, crema `#F5F0E8`, amarillo eléctrico `#FFE600`, cobalto `#1E5BFF` y oro `#FFB703`.
+- **Tipografía póster:**
+  - Póster crema `MÍRATE, REGALANDO TU VIDA EN PEDACITOS`: el pastel-reloj con las tres porciones que se llevan las manos grises y la migaja `[ TUS METAS ] 0 %`.
+  - Póster Flip #1 rojo: `¡NO VINISTE A ESTE MUNDO A` / `CAERLE BIEN` / `A TODOS!` con la fila de caritas sonrientes y el fondo `sí · sí · sí`.
+  - Póster Flip #2 amarillo y negro: `LA FRASE MÁS PODEROSA`, el monumental `«NO PUEDO»` con el punto rojo, `PUNTO.`, cinco excusas tachadas con el sello `0 EXCUSAS`, `PERDÓN` tachado y `PRIORIDADES ✓`.
+  - Etiquetas: `00:00 · CERRADO`, `SÍ A ELLOS = NO A TI`, las peticiones `¿ME AYUDAS?` / `¿UN FAVOR?` / `TU TIEMPO` / `TU DINERO`, `LÍMITE`, `REAL ✓`, `SOLO TE USABAN`, el contador `n / 7 DÍAS DICIENDO «NO»`, `TIEMPO ✓` / `RESPETO ✓` y `TE ESTÁS QUEMANDO`.
+  - Cierre: `«NO PUEDO.» PUNTO.` (crema) / `RECUPERA TU RESPETO HOY` (amarillo sobre barra roja).
+- **Entornos 3D (reglas extra: ricos y en capas):**
+  - **El pasillo azul y negro:** suelo de baldosa brillante, pared con tiras de neón, puertas numeradas, marcos dorados con caras grises que piden favores, lámparas, columnas, la alfombra roja `[ SÍ A TODO ]` con huellas y postes de terciopelo, la puerta `TUS METAS` que se cierra con su reloj y el anillo amarillo `LÍMITE` con grietas de kintsugi.
+  - **La sala del interruptor:** suelo de rejilla, panel de mandos con relojes, tuberías, el escritorio con el botón verde `SÍ`, la palanca roja, cables, baterías y los cuatro letreros de bombillas `TU FUTURO`, `TU TIEMPO`, `TU PAZ` y `TU RESPETO`.
+  - **El muelle de noche:** mar animado, tablones, pilotes, cuerda, los siete faroles `DÍA n`, barcas, boyas, rocas, la luna, el skyline lejano y el faro de rayas que se enciende en dorado.
+- **Física y cámara (reglas 7–9):**
+  - En el pasillo sostiene la alfombra con sonrisa incómoda y se inclina ante las siluetas que pasan **de perfil**; camina hacia la puerta y se derrumba cuando se cierra.
+  - Pulsa el botón con la mano en contacto; en el anillo empuja a las siluetas falsas y quedan dos cálidas reales; en el muelle camina de perfil entre los faroles, apaga el fuego de su pecho y alza el brazo con el faro detrás.
+  - Primerísimos planos: la cara en el pasillo, la cara sobre el botón, el botón `SÍ`, la cara en el anillo y el fuego del pecho.
+  - Sacudida de cámara en el portazo, el interruptor, el drop, el anillo, el yunque de `NO PUEDO`, el punto, el faro y el golpe final.
+
+| Tiempo | Imagen | Audio |
+|---|---|---|
+| 0–7.38 s | El pasillo: las siluetas grises desfilan sobre la alfombra `[ SÍ A TODO ]`; `TAPETE FAVORITO` | Pasos, risas, tapete |
+| 7.38–17.70 s | Póster crema: el pastel-reloj, las tres porciones se van en manos grises | Flip, tictac, cortes, «sí» |
+| 17.70–23.57 s | El pasillo: camina hacia `TUS METAS`, la puerta se cierra `00:00 · CERRADO` | Pasos, migaja, portazo, suspiro |
+| 23.57–36.94 s | La sala del interruptor: el botón `SÍ`, silencio seco, la palanca, los letreros se apagan | Botón, interruptor, apagones |
+| 36.94–39.80 s | Póster Flip #1 rojo: `NO VINISTE A CAERLE BIEN A TODOS` | DROP (36.94 s), flip |
+| 39.80–53.54 s | El pasillo: las peticiones, el anillo `LÍMITE`, las falsas se disuelven, `REAL ✓`, `SOLO TE USABAN` | Manos, caja, barrera, disolución |
+| 53.54–60.78 s | Póster Flip #2 amarillo: `«NO PUEDO»` + punto rojo, excusas tachadas, `PRIORIDADES ✓` | Yunque (53.60 s), punto, excusas |
+| 60.78–70.0 s | El muelle: siete faroles, el fuego en el pecho, lo apaga, el faro dorado se enciende | Pasos, fuego, faro |
+| 70.0–74.5 s | El brazo en alto ante el faro: `«NO PUEDO.» PUNTO.` / `RECUPERA TU RESPETO HOY` | Póster final, golpe final (73.45 s) |
+
+**Mezcla (QC sobre el MP4):** −12.9 LUFS integrados, pico −2.0 dBFS (audio AAC a 256 kbps), voz (stem) −14.0 LUFS; música bajo la voz −28.8..−23.6 dB; la voz 7.9–9.7 dB por encima; último segundo −12.0 dB. SFX clave (pico): drop 37.03 s (36.94), yunque de «NO PUEDO» 53.60 s (53.60), interruptor 31.75 s (32.07) y golpe final 73.48 s (73.45). Tamaño 99.8 MB.
