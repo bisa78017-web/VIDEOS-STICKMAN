@@ -3364,3 +3364,40 @@ python3 qc.py                         # ffprobe + mezcla + SFX clave + output/pr
 | 63.5–72.0 s | El botón `[ LANZAR HOY ]`, el estadio en oro, `LANZA IMPERFECTO` / `SAL DE LA BANCA HOY` | Botón, estadio, golpe final (71.0 s) |
 
 **Mezcla (QC sobre el MP4):** −13.3 LUFS integrados, pico −3.9 dBFS (audio AAC a 250 kbps), voz (stem) −14.0 LUFS; música bajo la voz −27.1..−23.8 dB; la voz 7.9–10.2 dB por encima; silencio seco a −40 dB; último segundo −12.0 dB. SFX clave (pico): «Nada» 31.74 s (31.74), drop 33.19 s (33.18), botón 64.03 s (64.03) y golpe final 71.02 s (71.0). Tamaño 96.4 MB.
+
+## 73. Temporada 7 · E08: ¿«ME DA MIEDO FALLAR»? ¡YA ESTÁS FALLANDO SIN INTENTARLO! — T7 PUNK, formato narrado de alto voltaje (español, 100 % original) (`s7_e08/`)
+
+- **Archivos:**
+  - Vídeo: `output/s7_e08_ya_estas_fallando_es.mp4` (69.6 s, 1080x1920, 30 fps; stickman a 12 fps).
+  - Hoja de contacto (6x2): `output/preview_s7_e08_es.jpg`.
+- **Voz:** `voces_t7/s7_e08_voz.mp3` (68.45 s) a −14 LUFS; tiempos por palabra de Whisper en `voz_palabras.json` (corregidos a mano: «cien por ciento», «diez», «cinco», «onceava», «revienta», y «Cien por ciento» / «Ya» ajustados al arranque real de la voz: 29.72 / 30.74 s).
+- **Música:** «56 - Neon Blade (Instrumental) - MoonDeity» [T7 Top], en un solo tramo desde 103.19 s: el puente tenso del archivo acompaña la verdad matemática y su gran entrada (136.44 s) cae justo en el DROP (33.25 s, «El que intenta…»).
+  - Silencio seco (−40 dB) de 32.72 a 33.20 s, justo después del grito «¡Ya estás fallando por defecto!», con el póster magenta congelado.
+  - La voz queda siempre 8.0–8.5 dB por encima de la música.
+- **Ajuste a la voz real:** en la locución el grito «¡Ya estás fallando por defecto!» va antes del silencio (30.74–32.70 s) y el drop cae en «El que intenta» (33.25 s); por eso el Póster Flip #1 entra con «Ya» y el cristal estalla con «intenta» (33.58 s). `FRACASANDO EN SILENCIO` con «fracasando»; las tres tarjetas serif `«¿Y si no funciona?»`, `«¿Y si se ríen de mí?»` y `«¿Y si hago el ridículo?»` con cada «¿Y si…?» (9.96 / 11.08 / 12.32 s); `EGO FRÁGIL` con «frágil»; el marcador LED cuenta hasta `100% FRACASO` y el golpe seco `100%.` cae con «Cien» (29.72 s); cae en «cae» (34.04 s), golpea el muro (`INTENTO #2…#10`) y en `INTENTO #11` («onceava», 36.24 s) lo revienta con «revienta» (36.76 s); la medalla `1º` con «medalla»; `RIDÍCULO: 5 MINUTOS` y `ARREPENTIMIENTO: TODA LA VIDA` con sus palabras; los reflectores se encienden con «Prefiero» (61.90 s); el golpe final cae en 68.75 s.
+- **Paleta:** carbón `#08090C`, magenta ácido `#FF006E`, amarillo neón `#FFE600`, crema `#F5F0E8`, blanco puro `#FFFFFF` y oro kintsugi `#FFB703`.
+- **Tipografía póster:**
+  - Póster Flip #1 magenta: `¡YA ESTÁS` / `FALLANDO` (amarillo sobre negro) / `POR DEFECTO!` y `SIN INTENTARLO`, con el fondo `0 INTENTOS = 100% FRACASO`.
+  - Póster Flip #2 amarillo y negro: `PLAN DE ESTA SEMANA`, el sello `SIN NEGOCIAR`, `1 · HAZ LO QUE DA PENA` / `2 · 10 INTENTOS FEOS` / `3 · SIGUE HASTA GANAR` con ✓ y las diez rayitas de intentos tachadas.
+  - Etiquetas: `EVITANDO EL FRACASO`, `FRACASANDO EN SILENCIO`, `EGO FRÁGIL`, `LA MITAD DE TU TALENTO`, `SE ATREVEN · GANAN`, `% REAL DE FRACASO`, `100%.`, `INTENTO #N`, `¡REVIENTA EL JUEGO!`, `AL ESPECTADOR MÁS COBARDE` y `PREFIERO FALLAR INTENTÁNDOLO`.
+  - Cierre: `ATRÉVETE HOY` (crema) / `EL RIDÍCULO DURA 5 MIN` (amarillo sobre magenta).
+- **Entorno 3D (reglas extra: rico y en capas) — la arena oscura de neones magenta:** piso de concreto pulido con retícula y círculo neón, ocho gradas llenas con público y techo de focos, los neones `ZONA DE RIESGO`, `SIN MIEDO` y `ATRÉVETE`, cuatro torres de reflectores, la caja de cristal `[ ZONA SEGURA ]` con base y aristas metálicas (setenta fragmentos que estallan con física balística), el marcador LED gigante (`[ DERROTA AUTOMÁTICA ]` → `100% FRACASO`), la pista elevada con barandas, pilares y la meta de oro `META`, el muro de ladrillos `MIEDO AL QUÉ DIRÁN` (los del centro salen volando) y la fila de tres reflectores gigantes al final.
+- **Física y cámara (reglas 7–9):**
+  - Congelado dentro de la caja con las palmas en el cristal; mira la pista; se encoge con el ego.
+  - Rompe el cristal de un puñetazo, sale tropezando, cae de rodillas, se levanta con grietas de oro y golpea el muro con el puño en contacto; el muro solo se sacude hasta el #11.
+  - Camina **de perfil** entre los escombros con chispas de oro en cada pisada, y al final camina de perfil hacia los reflectores.
+  - Las siluetas que se atreven corren de perfil por la pista elevada y se vuelven doradas al cruzar la meta.
+  - Primerísimos planos: la cara en la caja, el marcador LED, la cara tensa bajo el `100%` y la media sonrisa rebelde.
+  - Sacudida de cámara en el cristal, el disco rayado, el ego, el `100%`, el drop, el estallido, cada golpe, el derrumbe, los reflectores y el golpe final.
+
+| Tiempo | Imagen | Audio |
+|---|---|---|
+| 0–7.22 s | La arena: congelado en la caja `[ ZONA SEGURA ]`, el LED `[ DERROTA AUTOMÁTICA ]` | Arena, cristal |
+| 7.22–21.84 s | Las tres tarjetas serif alrededor de su cabeza; los que se atreven cruzan la meta de oro | Disco rayado, risas, meta |
+| 21.84–30.62 s | El marcador cuenta hasta `100% FRACASO`; la cara tensa; `100%.` | Zumbido LED, golpe seco (29.72 s) |
+| 30.62–33.22 s | Póster Flip #1 magenta: `¡YA ESTÁS FALLANDO POR DEFECTO!` | Flip, silencio seco |
+| 33.22–48.30 s | Rompe el cristal, cae, golpea el muro, `INTENTO #11` lo revienta; camina entre los escombros; la medalla; `RIDÍCULO` vs `ARREPENTIMIENTO` | DROP (33.25 s), cristal, golpes, derrumbe |
+| 48.30–61.80 s | Póster Flip #2 amarillo: el plan de esta semana | Flip, checks |
+| 61.80–69.6 s | Media sonrisa; los reflectores se encienden; camina de perfil hacia la luz; `ATRÉVETE HOY` / `EL RIDÍCULO DURA 5 MIN` | Reflectores, pasos, golpe final (68.75 s) |
+
+**Mezcla (QC sobre el MP4):** −12.8 LUFS integrados, pico −2.6 dBFS (audio AAC a 263 kbps), voz (stem) −14.0 LUFS; música bajo la voz −26.9..−24.8 dB; la voz 8.0–8.5 dB por encima; silencio seco a −40 dB; último segundo −12.1 dB. SFX clave (pico): golpe seco de «100%» 29.74 s (29.72), drop 33.66 s (33.25; el pico cae en el cristal y la entrada fuerte del beat), golpe #11 / derrumbe 36.27 s (36.24 / 36.76) y golpe final 68.78 s (68.75). Tamaño 94.5 MB.
