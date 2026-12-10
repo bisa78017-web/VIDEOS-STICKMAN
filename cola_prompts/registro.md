@@ -61,3 +61,4 @@
 | 2026-12-09 20:10 UTC | 63_s7_e02_equipo_caro_ganatelo.md | OK: output/s7_e02_equipo_caro_ganatelo_es.mp4 (73.7 s, -13.3 LUFS, QC OK) | d1001d7 |
 | 2026-12-09 21:31 UTC | 64_s7_e03_comparacion_fotos_falsas.md | OK: output/s7_e03_comparacion_fotos_falsas_es.mp4 (73.8 s, -13.3 LUFS, QC OK) | 97d3c27 |
 | 2026-12-09 22:12 UTC | 65_s7_e04_fin_de_semana_100_dias.md | OK: output/s7_e04_fin_de_semana_100_dias_es.mp4 (75.5 s, -13.0 LUFS, QC OK) | 44ead1e |
+| 2026-12-10 00:51 UTC | 66_s7_e05_aprende_a_decir_no.md | OK: output/s7_e05_aprende_a_decir_no_es.mp4 (74.5 s, −12.9 LUFS, QC OK) | 8563f1f |
