@@ -63,3 +63,4 @@
 | 2026-12-09 22:12 UTC | 65_s7_e04_fin_de_semana_100_dias.md | OK: output/s7_e04_fin_de_semana_100_dias_es.mp4 (75.5 s, -13.0 LUFS, QC OK) | 44ead1e |
 | 2026-12-10 00:51 UTC | 66_s7_e05_aprende_a_decir_no.md | OK: output/s7_e05_aprende_a_decir_no_es.mp4 (74.5 s, −12.9 LUFS, QC OK) | 8563f1f |
 | 2026-12-10 16:02 UTC | 67_s7_e06_no_esperes_ganas.md | OK: output/s7_e06_no_esperes_ganas_es.mp4 (66.0 s, −13.2 LUFS, QC OK) | 560e64d |
+| 2026-12-10 16:45 UTC | 68_s7_e07_prepararte_es_miedo.md | OK: output/s7_e07_prepararte_es_miedo_es.mp4 (72.0 s, −13.3 LUFS, QC OK) | 2d33596 |
