@@ -3635,3 +3635,47 @@ python3 qc.py                         # ffprobe + mezcla + SFX clave + output/pr
 | 68.57–75.4 s | Tacha la tarea #1 en amarillo; `MENOS RUIDO, MÁS IMPACTO` / `BÁJATE DE LA RUEDA HOY` | Marcador, golpe final (74.6 s) |
 
 **Mezcla (QC sobre el MP4):** −13.5 LUFS integrados, pico −3.4 dBFS (audio AAC a 268 kbps), voz (stem) −14.0 LUFS; música bajo la voz −26.1..−24.0 dB; la voz 7.8–8.5 dB por encima; último segundo −12.1 dB; SFX clave: golpe en CERO. 33.50 s / drop 34.67 s / roca 41.29 s / golpe final 74.62 s. Vídeo de 92 MB (por debajo del límite de 100 MB de GitHub).
+
+## 80. Temporada 8 · E05: ¿«NO CONFÍO EN MÍ»? ¡PORQUE NUNCA CUMPLES LO QUE TE PROMETES! — T8 PUNK, formato narrado de alto voltaje (español, 100 % original) (`s8_e05/`)
+
+- **Archivos:**
+  - Vídeo: `output/s8_e05_cumple_tu_palabra_es.mp4` (67.0 s, 1080x1920, 30 fps; stickman a 12 fps).
+  - Hoja de contacto: `output/preview_s8_e05_es.jpg`.
+- **Voz:** `voces_t8/s8_e05_voz.mp3` (65.8 s) a −14 LUFS; tiempos por palabra de Whisper en `voz_palabras.json` (corregido a mano: el arranque de «Jamás.»).
+- **Música:** «63 - Phonky Town (Instrumental) - PlayaPhonk» [T8 Punk], en dos tramos: el archivo desde el principio hasta el silencio y otra vez desde 15.86 s para que su gran entrada caiga justo en el DROP (30.44 s, «Tu confianza...»).
+  - Silencio seco de 29.86 a 30.42 s a unos −40 dB, tras «...lo que haces contigo».
+- **Ajuste a la voz real:** en la voz real «Jamás.» cae en 26.8 s (no en 29.9 s), así que `JAMÁS.` entra ahí con su golpe seco y el negro sigue con `ESO HACES CONTIGO.` hasta el silencio; el cristal se agrieta con «porque» (2.8 s); la alarma suena con «mañana»; los 5 manotazos al despertador caen desde «apagas» (9.5 s); las tarjetas caen con «mañana», «hoy» y «esta»; las X de la barra de confianza aparecen de «fallara» a «10»; cada día kintsugi se suelda con «reputación», «hechos» y «acero» (la forja); los ✓ caen en «horas», «ganas» y «caminar»; el golpe final cae en 66.3 s.
+- **Paleta:** negro carbón `#08090C`, magenta ácido `#FF006E`, oro kintsugi `#FFB703`, papel crema `#F5F0E8` y blanco puro `#FFFFFF`.
+- **Tipografía póster:**
+  - `JAMÁS.` blanco con halo magenta sobre negro puro, y `ESO HACES` / `CONTIGO.`.
+  - Póster Flip #1 magenta ácido: `CONFIANZA =` / `CUMPLIR` (oro sobre negro) / `TU PALABRA`, la tarjeta «frases bonitas» tachada y el sello `FRENTE AL ESPEJO: NO`, con sacudida de cámara y el fondo `PALABRA · CUMPLE`.
+  - Póster Flip #2 papel crema: `RECONSTRUYE TU PALABRA`, el sello `HOY MISMO`, `1 · 1 PROMESA EN 24H` / `2 · CÚMPLELA SIN EXCUSAS` / `3 · 7 DÍAS DE ACERO` con ✓ y el sello `MIRA TU POSTURA`.
+  - Despertador 24 h limpio `06:00` (x 310..770, dentro de 130..950) que tiembla y destella en cada manotazo.
+  - Etiquetas: `¿NO CONFÍAS EN TI?`, `[ PROMESAS ROTAS ]`, `HISTORIAL DE PROMESAS ROTAS`, `5 ALARMAS APAGADAS`, `0 ENTRENOS`, `MARTES: TOALLA TIRADA`, `TU MENTE: «NO TE CREO»`, `SI UN AMIGO...`, `TE FALLA 9 DE 10`, `¿CONFIARÍAS EN ÉL?`, `LA CONFIANZA REAL`, `[ DÍA 1 ✓ · DÍA 2 ✓ · DÍA 3 ✓ ]` (se va llenando), `REPUTACIÓN CONTIGO MISMO`, `DE ACERO` y `CADA PROMESA ROTA TE PUDRE`.
+  - Cierre: `TU PALABRA VALE ORO` (crema) / `CUMPLE HOY` (negro sobre oro kintsugi).
+- **Entorno 3D (reglas extra: rico y en capas):**
+  - La sala del espejo: piso de piedra, neones magenta y oro, mesita con vela, perchero, cajas; el espejo de pared gigante con marco de acero y neón magenta, cristal oscuro semitransparente y, detrás, el reflejo del héroe; las grietas 3D en blanco que luego se sueldan en oro kintsugi brillante.
+  - El cuarto al amanecer: ventana con el cielo magenta-naranja, la cama con la cobija revuelta, el buró con el despertador LED `06:00` que se aplasta en cada golpe, el sillón con cojín, la lámpara de pie, la alfombra, la toalla magenta que vuela al piso y las tres tarjetas de promesas en serif cursiva («mañana sí», «hoy entreno», «esta semana no fallo») que caen y se parten en dos al tocar el piso.
+  - La sala negra con el tablero gigante `CONFIANZA`: 10 celdas, solo la primera encendida y parpadeando en rojo y magenta, 9 X rojas que aparecen una a una y el marcador LED `1 / 10 · 10%`.
+  - El camino de oro: piso negro con vetas kintsugi doradas encendidas, faroles de oro y neones magenta al fondo.
+- **Física y cámara (reglas 7–9):**
+  - Frente al espejo retrocede cuando el cristal se agrieta y se tapa la cara; su reflejo niega con la cabeza, decepcionado.
+  - Sentado en la cama aplasta 5 veces el despertador con la mano (la mano llega a la tapa del despertador en cada golpe); se hunde en el sillón; se levanta prometiendo con el brazo arriba, se encorva y tira la toalla.
+  - Frente al tablero mira la barra y se encoge de hombros con «¿confiarías?».
+  - En la sala del espejo, con las grietas soldándose en oro (también las venas kintsugi de su cuerpo), camina **de perfil** 4 pasos hacia el espejo (su reflejo lo imita en espejo), alza el puño con «acero» y se tapa la cara con «te pudre por dentro».
+  - Camina **de perfil** 8 pasos por el camino de oro con aura dorada y alza el puño con «cumple».
+  - Primerísimos planos: el cristal que se agrieta, la mano que aplasta el despertador, la barra de confianza 1/10, la cara en «¿confiarías?», el espejo soldado en oro y la caminata de oro de perfil.
+  - Sacudida de cámara en «porque», cada manotazo, «sillón», «tiraste», «9», «confiarías», cada día soldado, «acero», «rompes», «sígueme» y el golpe final.
+
+| Tiempo | Imagen | Audio |
+|---|---|---|
+| 0–5.0 s | El espejo se agrieta; el reflejo niega con la cabeza; `[ PROMESAS ROTAS ]` | Zumbido del espejo, cristal (2.8 s) |
+| 5.0–21.45 s | El despertador `06:00` aplastado 5 veces, el sillón, la toalla y las tarjetas de promesas que se parten | Alarma, manotazos, tarjetas, sillón, toalla |
+| 21.45–26.7 s | La barra de confianza `1 / 10 · 10%` con las 9 X; la cara en «¿confiarías?» | Zumbido de error |
+| 26.7–30.42 s | `JAMÁS.` y `ESO HACES CONTIGO.` sobre negro | Golpe seco, silencio seco (29.86–30.42 s) |
+| 30.42–33.85 s | Póster Flip #1 magenta: `CONFIANZA = CUMPLIR TU PALABRA` | DROP (30.44 s) |
+| 33.85–44.35 s | El espejo y el héroe se sueldan en oro, día 1, 2 y 3; camina de perfil y alza el puño | Forja dorada, pasos kintsugi |
+| 44.35–60.4 s | Póster Flip #2 crema: la regla 1-2-3 | Flip, tres checks dorados |
+| 60.4–67.0 s | Camina de perfil por el camino de oro; `TU PALABRA VALE ORO` / `CUMPLE HOY` | Pasos, golpe final (66.3 s) |
+
+**Mezcla (QC sobre el MP4):** −13.4 LUFS integrados, pico −3.6 dBFS (audio AAC a 267 kbps), voz (stem) −14.0 LUFS; música bajo la voz −26.1..−24.6 dB; la voz 8.0–8.4 dB por encima; último segundo −12.1 dB; SFX clave: cristal 2.88 s / golpe de JAMÁS. 26.64 s / drop 30.52 s / golpe final 66.33 s. Vídeo de 82 MB (por debajo del límite de 100 MB de GitHub).
