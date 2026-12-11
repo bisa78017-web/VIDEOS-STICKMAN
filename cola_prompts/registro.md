@@ -69,3 +69,4 @@
 | 2026-12-10 19:05 UTC | 71_s7_e10_nadie_cree_mejor.md | OK: output/s7_e10_nadie_cree_mejor_es.mp4 (87.2 s, −13.6 LUFS, QC OK) | 083f1d8 |
 | 2026-12-11 00:03 UTC | 72_s8_e01_cerebro_frito_dopamina.md | OK: output/s8_e01_cerebro_frito_dopamina_es.mp4 (71.5 s, −13.7 LUFS, QC OK) | c73fb06 |
 | 2026-12-11 01:24 UTC | 73_s8_e02_nadie_va_a_salvarte.md | OK: output/s8_e02_nadie_va_a_salvarte_es.mp4 (67.8 s, −13.7 LUFS, QC OK) | 731f481 |
+| 2026-12-11 01:57 UTC | 74_s8_e03_fugas_fin_de_semana.md | OK: output/s8_e03_fugas_fin_de_semana_es.mp4 (77.4 s, −13.3 LUFS, QC OK) | 28bf52e |
