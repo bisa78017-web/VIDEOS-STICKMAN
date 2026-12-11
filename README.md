@@ -3476,3 +3476,39 @@ python3 qc.py                         # ffprobe + mezcla + SFX clave + output/pr
 | 77.3–87.2 s | La cima al amanecer: la cara, la torre entera, el puño; `CONSTRUYE EN SILENCIO` / `NOS VEMOS EN LA CIMA · FIN T7` | Whoosh, boom en «ruido», golpe final (86.4 s) |
 
 **Mezcla (QC sobre el MP4):** −13.6 LUFS integrados, pico −3.7 dBFS (audio AAC a 266 kbps), voz (stem) −14.0 LUFS; música bajo la voz −27.7..−24.7 dB; la voz 7.8–8.8 dB por encima; último segundo −12.7 dB. SFX clave (pico): golpe de «¡No necesitas fans!» 31.88 s (32.46; el pico cae en la entrada fuerte del beat, justo antes de la voz), drop 38.00 s (37.98), la torre que se enciende 51.60 s (51.5) y golpe final 86.41 s (86.4). Tamaño 86.5 MB (recodificado a 7.7 Mb/s en dos pasadas para quedar bajo el límite de 100 MB de GitHub).
+
+## 76. Temporada 8 · E01: ¿«NO PUEDO CONCENTRARME»? ¡TU CEREBRO ESTÁ FRITO DE DOPAMINA BARATA! — T8 PUNK, formato narrado de alto voltaje (español, 100 % original) (`s8_e01/`)
+
+- **Archivos:**
+  - Vídeo: `output/s8_e01_cerebro_frito_dopamina_es.mp4` (71.5 s, 1080x1920, 30 fps; stickman a 12 fps).
+  - Hoja de contacto: `output/preview_s8_e01_es.jpg`.
+- **Voz:** `voces_t8/s8_e01_voz.mp3` (70.27 s) a −14 LUFS; tiempos por palabra de Whisper en `voz_palabras.json` (corregidos a mano: «Reset» y el «Dos» de la regla 2).
+- **Música:** «59 - Vendetta (Instrumental) - MUPP Sadfriendd» [T8 Punk], en dos tramos: el archivo desde el principio hasta el silencio y otra vez desde 14.83 s para que su gran entrada caiga justo en el DROP (32.92 s, «¡No tienes déficit de atención…!»).
+  - Silencio seco de 32.20 a 32.87 s a unos −40 dB, sobre `EXACTO.` en negro.
+- **Ajuste a la voz real:** el reloj `09:00` salta a `10:00` con «hora»; las pantallas cian se encienden con «proyecto», «notificación», «video», «música» y «chat», y las tres restantes con «hora»; el apagón cae en 36.4 s; el haz de oro y el neón `TOP 10% ENFOQUE` se encienden con «controla»; la palanca del MODO AVIÓN baja con «mente» (65.15 s); el golpe final cae en 70.6 s.
+- **Paleta:** negro carbón `#08090C`, rojo alarma `#EC1D16`, cian neón `#00E5FF`, papel crema `#F5F0E8` y oro kintsugi `#FFB703`.
+- **Tipografía póster:**
+  - `EXACTO.` crema sobre negro puro en el silencio seco.
+  - Póster Flip #1 rojo alarma: `NO TIENES` / `DÉFICIT` (tachado en cian) / `TIENES EL` / `CEREBRO` / `FRITO` / `DOPAMINA BARATA` (negro y rojo sobre cian), con sacudida de cámara y el fondo `DOPAMINA BARATA · CEREBRO FRITO`.
+  - Póster Flip #2 papel crema: `RESET DE MAÑANA`, el sello `SIN EXCUSAS`, `1 · 1H SIN REDES` / `2 · MODO AVIÓN` / `3 · 45 MIN ENFOQUE` con ✓ en «redes», «cuarto» y «pestaña», y el sello `UNA SOLA TAREA`.
+  - Etiquetas: el reloj 24 h `09:00` → `10:00` (dentro de x 130..950), `[ 500 ESTÍMULOS ]`, `2 MINUTOS`, la tarjeta serif «mi mente se distrae sola», `30 MIN · 1 COSA`, `SIN TOCAR EL CELULAR`, `¿AYER?` (tachado), `¿LA SEMANA PASADA?`, `PREMIO CADA 5 S`, `LO QUE TE HACE LIBRE`, «aburrida» (tachada), `SUPERPODER`, `EL 90 % YA LO PERDIÓ`, `RECUPERA TU MENTE` y `O ALGUIEN MÁS LA MONETIZA`.
+  - Cierre: `RECUPERA TU MENTE` (crema) / `APAGA EL RUIDO HOY` (negro sobre cian neón).
+- **Entorno 3D (reglas extra: rico y en capas):** el cuarto-escritorio futurista: paneles negros con tiras LED cian, piso con rejilla de neón, la ventana a la ciudad de neón, el rack de servidores con luces que parpadean, cables, el neón rojo `MULTITAREA`, el reloj de pared, el escritorio negro con borde cian, dos monitores, teclado, latas de energía, el banco; ocho pantallas cian flotantes (proyecto, notificación, video corto, música, chat) y doce burbujas de notificaciones; tras el apagón queda en rojo; al fondo, el haz volumétrico de oro con el neón `TOP 10% ENFOQUE` y el pedestal del `[ MODO AVIÓN ]` con la palanca de oro.
+- **Física y cámara (reglas 7–9):**
+  - Sentado en el banco (los pies en el piso), por delante de las pantallas; teclea, levanta la vista a cada pantalla que salta y pone cara de víctima.
+  - Los ojos hipnotizados en espiral cian; golpea el escritorio y todo se apaga; se levanta y camina **de perfil** hacia el haz de oro (9 pasos con el SFX de cada pisada); en el haz baja la palanca de oro con la mano y alza el puño.
+  - Primerísimos planos: la cara en «quinientos», los ojos hipnotizados en «cuándo» y en «semana», la cara de «aburrida» y la mano en la palanca del MODO AVIÓN.
+  - Sacudida de cámara en «campeón», «quinientos», cada notificación, «¡Para!», el apagón, «superpoder», la palanca, «monetizar», «sígueme» y el golpe final.
+
+| Tiempo | Imagen | Audio |
+|---|---|---|
+| 0–7.85 s | El escritorio bombardeado por notificaciones; reloj `09:00`; `[ 500 ESTÍMULOS ]` | Risa, sello |
+| 7.85–21.4 s | Las pantallas cian se encienden y saltan; `10:00`; «mi mente se distrae sola» | Notificaciones rápidas (10–17 s) |
+| 21.4–32.18 s | «¡Para!»: los ojos hipnotizados en cian | Golpe en «Para» |
+| 32.18–32.87 s | `EXACTO.` sobre negro | Clic seco, silencio seco |
+| 32.87–36.3 s | Póster Flip #1 rojo: `CEREBRO FRITO / DOPAMINA BARATA` | DROP (32.92 s) |
+| 36.3–49.87 s | El golpe al escritorio y el apagón; camina de perfil al haz de oro `TOP 10% ENFOQUE` | Apagón eléctrico (36.4 s), pasos, subida |
+| 49.87–64.5 s | Póster Flip #2 crema: el reset de mañana | Flip, tres dings |
+| 64.5–71.5 s | La mano en la palanca del MODO AVIÓN; `RECUPERA TU MENTE` / `APAGA EL RUIDO HOY` | Zap, boom en «monetizar», golpe final (70.6 s) |
+
+**Mezcla (QC sobre el MP4):** −13.7 LUFS integrados, pico −3.5 dBFS (audio AAC a 261 kbps), voz (stem) −14.0 LUFS; música bajo la voz −29.5..−24.4 dB; la voz 8.1–10.3 dB por encima; último segundo −12.0 dB; SFX clave: exacto 32.24 s / drop 32.93 s / palanca 65.16 s / golpe final 70.62 s. Vídeo de 88 MB (por debajo del límite de 100 MB de GitHub).
