@@ -67,3 +67,4 @@
 | 2026-12-10 17:30 UTC | 69_s7_e08_ya_estas_fallando.md | OK: output/s7_e08_ya_estas_fallando_es.mp4 (69.6 s, −12.8 LUFS, QC OK) | 083f1d8 |
 | 2026-12-10 18:04 UTC | 70_s7_e09_celular_dos_meses.md | OK: output/s7_e09_celular_dos_meses_es.mp4 (70.0 s, −13.6 LUFS, QC OK) | 083f1d8 |
 | 2026-12-10 19:05 UTC | 71_s7_e10_nadie_cree_mejor.md | OK: output/s7_e10_nadie_cree_mejor_es.mp4 (87.2 s, −13.6 LUFS, QC OK) | 083f1d8 |
+| 2026-12-11 00:03 UTC | 72_s8_e01_cerebro_frito_dopamina.md | OK: output/s8_e01_cerebro_frito_dopamina_es.mp4 (71.5 s, −13.7 LUFS, QC OK) | c73fb06 |
