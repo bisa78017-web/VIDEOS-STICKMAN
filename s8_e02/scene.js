@@ -1322,7 +1322,7 @@ const FACE = V3(SEAT.x + 0.2, 1.2, SEAT.z);
 function camKeys(t, set, A) {
   const sh = shotAt(t), U = prog(t, sh.t0, sh.t1);
   switch (sh.key) {
-    case 'hWide': return { tx: 3.4, ty: 1.55, tz: 0, d: lerp(7.2, 6.6, U), yaw: 0.22, el: 0.06 };
+    case 'hWide': return { tx: SEAT.x + 0.5, ty: 1.15, tz: 0, d: lerp(4.6, 4.1, U), yaw: 0.95, el: 0.08 };
     case 'hFace': return { tx: FACE.x, ty: FACE.y + 0.1, tz: FACE.z, d: lerp(1.7, 1.55, U), yaw: 1.05, el: 0.03 };
     case 'hDoor': return { tx: DOOR_X - 0.2, ty: 1.4, tz: 0, d: lerp(3.8, 3.4, U), yaw: -0.4, el: 0.04 };
     case 'wWide': return { tx: 1.4, ty: 1.6, tz: 0, d: lerp(5.2, 4.8, U), yaw: 0.55, el: 0.06 };
