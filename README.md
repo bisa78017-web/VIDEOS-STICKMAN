@@ -3512,3 +3512,39 @@ python3 qc.py                         # ffprobe + mezcla + SFX clave + output/pr
 | 64.5–71.5 s | La mano en la palanca del MODO AVIÓN; `RECUPERA TU MENTE` / `APAGA EL RUIDO HOY` | Zap, boom en «monetizar», golpe final (70.6 s) |
 
 **Mezcla (QC sobre el MP4):** −13.7 LUFS integrados, pico −3.5 dBFS (audio AAC a 261 kbps), voz (stem) −14.0 LUFS; música bajo la voz −29.5..−24.4 dB; la voz 8.1–10.3 dB por encima; último segundo −12.0 dB; SFX clave: exacto 32.24 s / drop 32.93 s / palanca 65.16 s / golpe final 70.62 s. Vídeo de 88 MB (por debajo del límite de 100 MB de GitHub).
+
+## 77. Temporada 8 · E02: ¿«NADIE ME AYUDA»? ¡NADIE VA A VENIR A SALVARTE! — T8 PUNK, formato narrado de alto voltaje (español, 100 % original) (`s8_e02/`)
+
+- **Archivos:**
+  - Vídeo: `output/s8_e02_nadie_va_a_salvarte_es.mp4` (67.8 s, 1080x1920, 30 fps; stickman a 12 fps).
+  - Hoja de contacto: `output/preview_s8_e02_es.jpg`.
+- **Voz:** `voces_t8/s8_e02_voz.mp3` a −14 LUFS; tiempos por palabra de Whisper en `voz_palabras.json` (corregidos a mano: «Nadie.» del silencio y el «Tres» de la regla 3).
+- **Música:** «60 - Kerosene (Instrumental) - Crystal Castles» [T8 Punk]; el DROP cae en 29.45 s («¡Nadie va a venir a salvarte!»).
+  - Silencio seco de 28.64 a 29.40 s a unos −40 dB, con `NADIE.` monumental en blanco sobre negro y un eco hueco.
+- **Ajuste a la voz real:** la puerta roja da un portazo a los 3 s; el sello `[ ESPERANDO RESCATE ]` cae con «puerta»; cada tarjeta serif entra con su «cuando»; las manos se encienden en amarillo eléctrico con «conviertes» y estallan con «héroe»; la subida de 12 escalones arranca en 42.4 s; los ✓ caen en «días», «concreta» y «pateando»; el motor del volante ruge con «sálvate»; el golpe final cae en 66.9 s.
+- **Paleta:** negro carbón `#08090C`, amarillo eléctrico `#FFE600`, rojo sangre `#E51C23`, papel crema `#F5F0E8` y blanco.
+- **Tipografía póster:**
+  - `NADIE.` blanco sobre negro puro tras el silencio seco.
+  - Póster Flip #1 rojo sangre: `NADIE VA A` / `VENIR A` / `SALVARTE` (amarillo sobre negro), «mala noticia» (tachada), `ES LA MEJOR` / `NOTICIA` y el sello `DE TU VIDA`, con sacudida de cámara y el fondo `NADIE VIENE · SÁLVATE TÚ`.
+  - Póster Flip #2 amarillo eléctrico y negro: `DESDE HOY`, el sello `LEY DE ACERO`, `1 · 30 DÍAS SIN CULPAR` / `2 · QUEJA → ACCIÓN` / `3 · RESUELVE HOY` con ✓, y el sello `SIN PATEARLO MÁS`.
+  - Etiquetas: `[ ESPERANDO RESCATE ]`, las cuatro tarjetas serif crema («cuando llegue una buena oportunidad», «cuando alguien reconozca mi talento», «cuando mi familia me apoye», «cuando el país mejore»), `EL VOLANTE DE TU VIDA`, `NI SABEN MANEJAR LA SUYA`, `VERDAD QUE DUELE`, `TE HACE INVENCIBLE`, `TOCAS FONDO`, `¿QUIÉN?`, `TU PROPIO HÉROE`, `NI UN JEFE` / `NI UN GOBIERNO` / `NI LA SUERTE` (tachadas), `TUS DOS MANOS · HOY`, `SÁLVATE TÚ MISMO` y `O QUÉDATE ESPERANDO` (tachada con «siempre»).
+  - Cierre: `TOMA EL VOLANTE HOY` (crema) / `SÉ TU PROPIO HÉROE` (negro sobre amarillo eléctrico).
+- **Entorno 3D (reglas extra: rico y en capas):** el pasillo sombrío: piso de piedra, zócalo, tubos fluorescentes que parpadean, tres puertas laterales `CERRADO`, el reloj de pared parado, el cartel `ESPERE SU TURNO`, papelera, planta muerta, papeles por el suelo, la silla metálica y al fondo la puerta roja con marco de neón y el letrero `SALIDA`; el volante luminoso 3D que gira solo en la oscuridad; el pozo de piedra (muro curvo, brocal, rocas, charco, musgo, cielo nocturno con estrellas) con 12 escalones de piedra que suben hacia el haz de luz amarilla y la meseta de la salida, donde espera el segundo volante.
+- **Física y cámara (reglas 7–9):**
+  - Sentado en la silla con los pies plantados en el piso, mirando la puerta; se encorva y mira al techo mientras gira el volante.
+  - Al fondo del pozo, encorvado y luego mirando hacia arriba; se yergue, aprieta los puños, se le encienden las manos y sube los 12 escalones **de perfil** (con chispas en cada pisada); arriba alza el puño y agarra el volante con las dos manos.
+  - Primerísimos planos: la cara mirando la puerta, el volante que gira solo, la cara al fondo del pozo mirando al cielo (dos veces), las manos que se encienden y las manos que agarran el volante.
+  - Sacudida de cámara en el portazo, «puerta», «volante», «tocas», «pozo», «héroe», cada escalón, «manos», «sálvate», «siempre», «sígueme» y el golpe final.
+
+| Tiempo | Imagen | Audio |
+|---|---|---|
+| 0–5.5 s | El pasillo y la puerta roja; `[ ESPERANDO RESCATE ]` | Portazo (3 s), sello |
+| 5.5–20.76 s | El volante que gira solo; las cuatro tarjetas «cuando…» | Whoosh, sellos |
+| 20.76–28.64 s | Al fondo del pozo mirando al cielo vacío; `¿QUIÉN?` | — |
+| 28.64–30.45 s | `NADIE.` sobre negro | Silencio seco, eco hueco |
+| 30.45–37.39 s | Póster Flip #1 rojo: `NADIE VA A / VENIR A SALVARTE` | DROP (29.45 s) |
+| 37.39–48.39 s | Las manos se encienden; sube los 12 escalones de perfil hacia la luz | Chispa, pasos |
+| 48.39–61.0 s | Póster Flip #2 amarillo: la ley de acero 1-2-3 | Flip, tres dings |
+| 61.0–67.8 s | Las manos agarran el volante; `TOMA EL VOLANTE HOY` / `SÉ TU PROPIO HÉROE` | Motor (sálvate), golpe final (66.9 s) |
+
+**Mezcla (QC sobre el MP4):** −13.7 LUFS integrados, pico −0.9 dBFS (audio AAC a 262 kbps), voz (stem) −14.0 LUFS; música bajo la voz −26.3..−24.2 dB; la voz 7.8–8.1 dB por encima; último segundo −12.0 dB; SFX clave: drop 29.46 s / chispa 41.40 s / motor 61.58 s / golpe final 66.91 s. Vídeo de 83 MB (por debajo del límite de 100 MB de GitHub).
