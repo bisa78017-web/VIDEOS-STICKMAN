@@ -3766,3 +3766,10 @@ python3 qc.py                         # ffprobe + mezcla + SFX clave + output/pr
 **Mezcla (QC sobre el MP4):** −13.6 LUFS integrados, pico −2.2 dBFS, voz (stem) −14.0 LUFS; música bajo la voz −27.4..−24.5 dB; la voz 7.9–10.1 dB por encima; pausas −17/−16 dB; último segundo −12.0 dB. SFX clave (pico): `OBSESIÓN.` 38.38 s, DROP 40.26 s, bloque 76.78 s, golpe final 83.97 s.
 
 **Nota de codificación:** el primer render pesó 103 MB (sobre el límite de 100 MB de GitHub); se recodificó a 7.6 Mbps (83 MB) y `render.cjs` usa ahora `-maxrate 8.5M -bufsize 17M`.
+
+## 83. S8E08 — «¿Esperando el momento perfecto? ¡El momento perfecto es un mito!»
+
+- **Vídeo:** `output/s8_e08_momento_perfecto_mito_es.mp4` (60,9 s, 1080×1920, 30 fps) · vista previa `output/preview_s8_e08_es.jpg`.
+- **Audio:** −12,4 LUFS, pico −2,5 dBFS; voz 7,9–10,1 dB por encima de la música «66 - Slay (Instrumental)» [T8 Punk]. Martillazo en «Nunca.» (23,24 s), silencio seco 23,71–24,48 s, drop con acelerón en 24,52 s, la línea `[ HOY ]` se rompe en 54,0 s y golpe final en 59,95 s.
+- **Escenas:** avenida mojada de noche con fachadas de neón y faroles de sodio; él sentado en la caja `ESPERANDO` bajo la tormenta mientras caen las cuatro tarjetas «cuando…»; primerísimo plano de la cara fiera en «Nunca.»; `NUNCA.` rojo sobre negro; póster naranja `EL MOMENTO PERFECTO / NO EXISTE` con los sellos `ES UN MITO` e `INVENTADO POR TU MIEDO`; carrera de perfil bajo la lluvia en la que cada semáforo pasa a verde a su paso (`CANSADOS`, `SIN DINERO`, `CON DUDAS`, `EN EL CAOS`, `ARRANCARON`); póster amarillo y negro `REGLA DE COMBATE` 1-2-3; primerísimo plano del pie que rompe la línea `[ HOY ]` entre chispas amarillas; cierre `ARRANCA EN EL CAOS` / `EMPIEZA HOY MISMO`.
+- **Fuentes:** `s8_e08/` (`scene.js`, `audio.py`, `render.cjs`, `qc.py`, `voz_palabras.json`).
