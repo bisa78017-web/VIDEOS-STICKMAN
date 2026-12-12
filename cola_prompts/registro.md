@@ -72,3 +72,4 @@
 | 2026-12-11 01:57 UTC | 74_s8_e03_fugas_fin_de_semana.md | OK: output/s8_e03_fugas_fin_de_semana_es.mp4 (77.4 s, −13.3 LUFS, QC OK) | 28bf52e |
 | 2026-12-11 02:57 UTC | 75_s8_e04_ocupado_no_productivo.md | OK: output/s8_e04_ocupado_no_productivo_es.mp4 (75.4 s, -13.5 LUFS, QC OK) | cc5c899 |
 | 2026-12-11 03:20 UTC | 76_s8_e05_cumple_tu_palabra.md | OK: output/s8_e05_cumple_tu_palabra_es.mp4 (67.0 s, -13.4 LUFS, QC OK) | 483660a |
+| 2026-12-12 20:43 UTC | 77_s8_e06_gana_la_noche.md | OK: output/s8_e06_gana_la_noche_es.mp4 (76.4 s, -13.8 LUFS, QC OK) | a59f24c |
