@@ -3679,3 +3679,45 @@ python3 qc.py                         # ffprobe + mezcla + SFX clave + output/pr
 | 60.4–67.0 s | Camina de perfil por el camino de oro; `TU PALABRA VALE ORO` / `CUMPLE HOY` | Pasos, golpe final (66.3 s) |
 
 **Mezcla (QC sobre el MP4):** −13.4 LUFS integrados, pico −3.6 dBFS (audio AAC a 267 kbps), voz (stem) −14.0 LUFS; música bajo la voz −26.1..−24.6 dB; la voz 8.0–8.4 dB por encima; último segundo −12.1 dB; SFX clave: cristal 2.88 s / golpe de JAMÁS. 26.64 s / drop 30.52 s / golpe final 66.33 s. Vídeo de 82 MB (por debajo del límite de 100 MB de GitHub).
+
+## 81. Temporada 8 · E06: ¿«NO PUEDO MADRUGAR»? ¡TE ACUESTAS A LAS DOS VIENDO BASURA! — T8 PUNK, formato narrado de alto voltaje (español, 100 % original) (`s8_e06/`)
+
+- **Archivos:**
+  - Vídeo: `output/s8_e06_gana_la_noche_es.mp4` (76.4 s, 1080x1920, 30 fps; stickman a 12 fps).
+  - Hoja de contacto: `output/preview_s8_e06_es.jpg`.
+- **Voz:** `voces_t8/s8_e06_voz.mp3` (75.2 s) a −14 LUFS; tiempos por palabra de Whisper en `voz_palabras.json` (corregidos a mano: «Anoche.» en 37.19–37.58 s y «una alarma»).
+- **Música:** «64 - Prince of Darkness (Instrumental) - SHADXWBXRN» [T8 Punk], en dos tramos: el archivo desde el principio hasta el silencio y otra vez desde 15.52 s para que su gran entrada caiga justo en el DROP (38.28 s, «Tu mañana...»).
+  - Silencio seco de 37.58 a 38.24 s a unos −40 dB, justo después de «Anoche.».
+- **Ajuste a la voz real:** «Anoche.» suena en 37.19 s (Whisper lo marcaba en 37.54 s), así que el negro con `ANOCHE.` entra en 37.08 s y la pantalla del celular se apaga con su clic en 36.9 s.
+- **Paleta:** negro carbón `#08090C`, rojo alarma `#EC1D16`, amarillo eléctrico `#FFE600`, papel crema `#F5F0E8` y azul noche `#1E5BFF`.
+- **Tipografía póster:**
+  - `ANOCHE.` en rojo alarma con halo sobre negro puro.
+  - Póster Flip #1 rojo alarma: `TU MAÑANA`, la tarjeta «se gana al despertar» tachada, `GANA LA NOCHE` (amarillo sobre negro), `GANA TU VIDA`, el sello `GUERRERO A LAS 06:00` y la tarjeta «adolescente sin control» tachada, con sacudida en el drop.
+  - Póster Flip #2 papel crema: `PROTOCOLO DE ESTA NOCHE`, el sello `SIN EXCUSAS`, `1 · ALARMA PARA DORMIR` / `2 · 30 MIN SIN PANTALLAS` / `3 · PIES AL SUELO EN 5S` con ✓ y el sello `SIN NEGOCIAR`.
+  - Reloj 24 h limpio (x 310..770): `02:00` → `23:00` → `00:00` → `02:00` → `06:00` en rojo alarma; `22:30` y `06:00` en amarillo eléctrico.
+  - Etiquetas: `ODIAS LAS CONSECUENCIAS`, `[ 02:00 AM · BASURA ]`, `SABOTAJE NOCTURNO`, «solo un episodio más», «5 minutos el celular», «memes que ni dan risa», `MEDIO MUERTO`, «mi cuerpo no está hecho para madrugar» (tachada), `¡PARA!`, `¿A QUÉ HORA PERDISTE TU MAÑANA?`, `06:00 · LA ALARMA` (tachada), `ANOCHE · LA PANTALLA`, `DOMINA TU NOCHE`, `[ PANTALLA: OFF ]`, `DOMINA TU MAÑANA`, `DOMINA TU VIDA`, `CELULAR LEJOS DE LA CAMA`, `LUZ FUERA · A DORMIR`.
+  - Cierre: `GANA LA NOCHE` (crema) / `APAGA LA PANTALLA HOY` (negro sobre amarillo eléctrico).
+- **Entorno 3D (reglas extra: rico y en capas):**
+  - El cuarto de las 2 AM bañado en luz azul de pantalla: la cama con edredón azul revuelto y almohada, el buró con el despertador LED que cambia de hora y latas, la tele al pie de la cama con un "episodio" animado, la ventana con la ciudad de noche y la luna (gris azulada a las 6), la cortina, el escritorio con monitor y latas, la pila de ropa, la repisa con libros, los pósters `NO SLEEP` y `24/7`, la alfombra y, lejos de la cama, la cómoda con la lámpara cálida.
+  - La azotea al amanecer: piso de concreto, barandal, tinaco, caseta, antenas con luces rojas, franjas de luz, dos capas de ciudad recortada y el sol gigante amarillo eléctrico que sube detrás.
+- **Física y cámara (reglas 7–9):**
+  - En la cama con las piernas sobre el edredón: el celular ilumina su cara; a las 11 mira la tele; a las 2 se frota los ojos rojos; a las 6 aplasta el despertador con la mano (la mano llega al despertador del buró), queda medio muerto y se queja con los brazos abiertos.
+  - Con «¡Para!» levanta la cabeza; en el interrogatorio vuelve al celular con los ojos rojos irritados que reflejan la pantalla.
+  - A las 22:30 apaga el celular y lo deja en el buró (la mano llega a la tapa del buró) y se relaja.
+  - Camina **de perfil** 6 pasos por la azotea bajo el amanecer amarillo.
+  - En la cómoda deja el celular (la mano llega a la tapa) y apaga la lámpara; en la azotea alza el puño con «apaga».
+  - Primerísimos planos: la cara con los ojos ardiendo, los ojos rojos que reflejan la pantalla en el interrogatorio, y las manos dejando el celular y apagando la lámpara.
+  - Sacudida de cámara en cada cambio de hora, la alarma, el manotazo, «¡Para!», el apagado del celular, «vida», la lámpara, «sígueme» y el golpe final.
+
+| Tiempo | Imagen | Audio |
+|---|---|---|
+| 0–9.3 s | El cuarto azul a las `02:00`; `[ 02:00 AM · BASURA ]` | Notificaciones del celular |
+| 9.3–28.45 s | El reloj `23:00 → 00:00 → 02:00 → 06:00` con las tarjetas; la tele, el celular, los ojos rojos, el despertador aplastado y la queja | Cambios de hora, alarma (23.3 s), manotazo |
+| 28.45–37.08 s | `¡PARA!` y el primerísimo plano de los ojos rojos; `ANOCHE · LA PANTALLA` | Golpe de ¡PARA!, clic de la pantalla (36.9 s) |
+| 37.08–38.28 s | `ANOCHE.` sobre negro | Golpe seco, silencio seco (37.58–38.24 s) |
+| 38.28–47.72 s | Póster Flip #1 rojo: `GANA LA NOCHE / GANA TU VIDA` | DROP (38.28 s), tachones, sello |
+| 47.72–52.8 s | 22:30: apaga el celular; 06:00: camina de perfil bajo el sol amarillo | Clic del celular, pasos |
+| 52.8–69.42 s | Póster Flip #2 crema: el protocolo 1-2-3 | Tres checks |
+| 69.42–76.4 s | Deja el celular en la cómoda y apaga la lámpara; en la azotea, `GANA LA NOCHE` / `APAGA LA PANTALLA HOY` | Clic de la lámpara, golpe final (75.2 s) |
+
+**Mezcla (QC sobre el MP4):** −13.8 LUFS integrados, pico −2.7 dBFS (audio AAC a 273 kbps), voz (stem) −14.0 LUFS; música bajo la voz −26.8..−24.1 dB; la voz 7.9–8.3 dB por encima; último segundo −12.1 dB; SFX clave: alarma y manotazo 24.16 s / clic y ANOCHE 36.90 s / drop 38.29 s / final 75.23 s.

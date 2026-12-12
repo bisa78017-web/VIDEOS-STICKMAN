@@ -22,7 +22,7 @@ def probe():
     dur = float(r['format']['duration'])
     print(f"video {v['codec_name']} {v['width']}x{v['height']} {v['pix_fmt']} {v['r_frame_rate']} fps | audio {a['codec_name']} {int(a['bit_rate']) // 1000} kbps {a['sample_rate']} Hz | duración {dur:.3f} s")
     assert v['codec_name'] == 'h264' and v['pix_fmt'] == 'yuv420p' and (v['width'], v['height']) == (1080, 1920)
-    assert a['codec_name'] == 'aac' and abs(dur - 67.0) < 0.05
+    assert a['codec_name'] == 'aac' and abs(dur - 76.4) < 0.05
 
 
 def lufs(path):
