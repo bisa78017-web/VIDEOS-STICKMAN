@@ -75,3 +75,4 @@
 | 2026-12-12 20:43 UTC | 77_s8_e06_gana_la_noche.md | OK: output/s8_e06_gana_la_noche_es.mp4 (76.4 s, -13.8 LUFS, QC OK) | a59f24c |
 | 2026-12-12 21:22 UTC | 78_s8_e07_talento_sin_disciplina.md | OK: output/s8_e07_talento_sin_disciplina_es.mp4 (84.9 s, -13.6 LUFS, QC OK) | 4bd70e4 |
 | 2026-12-12 21:55 UTC | 79_s8_e08_momento_perfecto_mito.md | OK: output/s8_e08_momento_perfecto_mito_es.mp4 (60.9 s, -12.4 LUFS, QC OK) | 69a1028 |
+| 2026-12-12 22:35 UTC | 80_s8_e09_nadie_piensa_en_ti.md | OK: output/s8_e09_nadie_piensa_en_ti_es.mp4 (83.5 s, -13.4 LUFS, QC OK) | 616170f |
