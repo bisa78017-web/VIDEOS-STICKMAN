@@ -3721,3 +3721,48 @@ python3 qc.py                         # ffprobe + mezcla + SFX clave + output/pr
 | 69.42–76.4 s | Deja el celular en la cómoda y apaga la lámpara; en la azotea, `GANA LA NOCHE` / `APAGA LA PANTALLA HOY` | Clic de la lámpara, golpe final (75.2 s) |
 
 **Mezcla (QC sobre el MP4):** −13.8 LUFS integrados, pico −2.7 dBFS (audio AAC a 273 kbps), voz (stem) −14.0 LUFS; música bajo la voz −26.8..−24.1 dB; la voz 7.9–8.3 dB por encima; último segundo −12.1 dB; SFX clave: alarma y manotazo 24.16 s / clic y ANOCHE 36.90 s / drop 38.29 s / final 75.23 s.
+
+## 82. S8 E07 — «¿"No tengo talento"? ¡El talento sin disciplina se pudre!» (`s8_e07/`, 84.9 s, Temporada 8 · modo PUNK)
+
+- **Salida:** `output/s8_e07_talento_sin_disciplina_es.mp4` (1080×1920, 30 fps, 84.9 s, 83 MB) + `output/preview_s8_e07_es.jpg`.
+- **Voz:** `voces_t8/s8_e07_voz.mp3` (83.69 s), transcrita con Whisper en `s8_e07/voz_palabras.json`. «Obsesión.» se ajustó a mano a 38.48–39.24 s (su energía real) y «supere» se corrigió a «supera».
+- **Música:** `beats edit/65 - Override (Instrumental) - KSLV Noh [T8 Punk].mp3`, en dos tramos: el archivo desde 0.00 s hasta 39.24 s (su gran entrada de 21.68 s cae en «alguien menos inteligente»), silencio seco a −40 dB en 39.24–40.20 s, y el archivo desde 44.81 s, de modo que su gran entrada (44.86 s) cae en el DROP (40.25 s, «El talento sin disciplina…»).
+- **Paleta:** negro carbón `#08090C`, cian neón `#00E5FF`, rojo sangre `#E51C23`, papel crema `#F5F0E8`, oro kintsugi `#FFB703`.
+- **Gráfica 2D (pósters y rótulos):**
+  - `OBSESIÓN.` monumental en oro sobre negro puro, con grietas de oro que se abren.
+  - Póster Flip #1 rojo sangre: `DISCIPLINA >` / `TALENTO FLOJO`, el sello `SE PUDRE EN EL SOFÁ` y un sofá crema con el trofeo agrietado tirado encima.
+  - Póster Flip #2 papel crema: `TU VENTAJA DESDE HOY`, `1 · 90 DÍAS EN 1 HABILIDAD` / `2 · 1 HORA DIARIA` / `3 · MIDE REPETICIONES` con ✓, y los sellos `AUNQUE DEN PENA` → `REPS > APLAUSOS`.
+  - Contador cian `REP #001 → #500 → #1,000` (2D y en la cara del bloque), que destella con cada golpe.
+  - Etiquetas: «NO NACÍ CON TALENTO», `¡QUÉ ALIVIO!`, `[ TALENTO DESPERDICIADO ]`, `GENIOS QUE NUNCA TRABAJARON`, `LA EXCUSA FAVORITA`, `SEMANA 2: SE RINDE`, las tres excusas en serif tachadas, `TÚ: EN LA GRADA`, `COMPADECIÉNDOTE`, `MENOS TALENTO · MÁS REPS`, `EL MISMO GOLPE · MIL VECES`, `TE VA A PASAR POR ENCIMA`, `IMPARABLE`, `¿QUÉ LO PUSO AHÍ ARRIBA?`, `¿GENÉTICA MÁGICA?` (tachada), `MIL HORAS QUE NADIE VIO`, `EL MÁS BRILLANTE` (tachada), `EL QUE SIGUE`, `LOS DEMÁS SE CANSARON`, `LA DISCIPLINA SIEMPRE...`, `APLASTA AL TALENTO FLOJO`.
+  - Cierre: `OBSESIÓN > TALENTO` (crema, sobre un velo oscuro) / `90 DÍAS SIN PARAR` (negro sobre cian neón).
+- **Entorno 3D (reglas extra: rico y en capas):**
+  - La galería del talento desperdiciado: piso de piedra pulida, muro y columnas con grietas rojas que brillan, seis pedestales con trofeos polvorientos (copas, estrellas, esferas) y placas `GENIO 2009`, `PRODIGIO`, `TALENTO NATO`…, conos de luz, telarañas, cintas rojas y el neón roto `SALÓN DE LA FAMA` que parpadea.
+  - El gimnasio: piso de caucho con la pista roja y sus líneas, muro de concreto con tiras de neón cian y el letrero `REPETIR · REPETIR · REPETIR`, la grada de tres filas con butacas rojas, el bloque cian con su base de acero, aristas de neón y el contador en su cara, el marcador de repeticiones, la torre-podio de tres bloques con filos dorados y el `1`, el reflector, bancas con toallas y botellas, conos y pesas.
+  - El estudio de la gráfica: piso con rejilla cian, panel negro con rejilla y ejes crema, el eje `DÍA 1 · MES 2 · AÑO 1 · AÑO 5 · VIDA`, la línea roja `TALENTO` (alta el día 1, desplomada en el mes 2) y la dorada `CONSTANCIA` que sube hasta `CIMA`, con sus etiquetas siguiendo la punta.
+- **Física y cámara (reglas 7–9):**
+  - En la galería se burla, ríe, señala los trofeos e imita las tres excusas; en la grada se hunde con la cabeza entre las manos.
+  - **De perfil** golpea el bloque 14 veces (el puño llega a la cara del bloque; el bloque retrocede, brilla y suelta chispas cian en cada golpe).
+  - En la cima de la torre-podio alza los brazos bajo el reflector dorado; señala la gráfica y alza el puño con «vida».
+  - Camina **de perfil** 13 pasos por la pista.
+  - El bloque #1,000 se agrieta en oro con «aplasta» y estalla: 14 pedazos vuelan con gravedad y rebotan en el piso, entre chispas de oro kintsugi.
+  - Primerísimos planos: la cara burlona («nació con un don»), el puño contra el bloque, la cara sudada con ojos de oro y el puño que rompe el bloque #1,000.
+  - Sacudida de cámara en cada golpe, «cementerio», las excusas, «Obsesión», «constancia», «vida», el bloque, «sígueme» y el golpe final.
+
+| Tiempo | Imagen | Audio |
+|---|---|---|
+| 0–18.96 s | La galería de trofeos polvorientos; `[ TALENTO DESPERDICIADO ]`; las tres excusas tachadas | Sello (4.63 s), golpes de las excusas |
+| 18.96–21.6 s | Hundido en la grada | — |
+| 21.6–28.47 s | De perfil golpea el bloque cian; `REP #001 → #1,000` | Golpes rítmicos (21.7–27.7 s) |
+| 28.47–34.63 s | En la cima de la torre-podio; `IMPARABLE` | — |
+| 34.63–38.4 s | Primerísimo plano: sudor y ojos de oro; `MIL HORAS QUE NADIE VIO` | — |
+| 38.4–40.25 s | `OBSESIÓN.` sobre negro | Golpe seco (38.38 s), silencio seco (39.24–40.20 s) |
+| 40.25–44.1 s | Póster Flip #1 rojo: `DISCIPLINA > / TALENTO FLOJO` | DROP (40.25 s), sello |
+| 44.1–52.56 s | La gráfica: el talento se desploma y la constancia sube | Desplome, subida |
+| 52.56–59.6 s | Camina de perfil por la pista | Pasos, tachón |
+| 59.6–75.18 s | Póster Flip #2 crema: la ventaja 1-2-3 | Tres checks |
+| 75.18–78.32 s | Primerísimo plano: rompe el bloque #1,000 | Explosión (76.7 s) |
+| 78.32–84.9 s | `OBSESIÓN > TALENTO` / `90 DÍAS SIN PARAR` | Golpe final (83.95 s) |
+
+**Mezcla (QC sobre el MP4):** −13.6 LUFS integrados, pico −2.2 dBFS, voz (stem) −14.0 LUFS; música bajo la voz −27.4..−24.5 dB; la voz 7.9–10.1 dB por encima; pausas −17/−16 dB; último segundo −12.0 dB. SFX clave (pico): `OBSESIÓN.` 38.38 s, DROP 40.26 s, bloque 76.78 s, golpe final 83.97 s.
+
+**Nota de codificación:** el primer render pesó 103 MB (sobre el límite de 100 MB de GitHub); se recodificó a 7.6 Mbps (83 MB) y `render.cjs` usa ahora `-maxrate 8.5M -bufsize 17M`.
