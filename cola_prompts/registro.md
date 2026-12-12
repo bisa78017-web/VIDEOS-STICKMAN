@@ -76,3 +76,4 @@
 | 2026-12-12 21:22 UTC | 78_s8_e07_talento_sin_disciplina.md | OK: output/s8_e07_talento_sin_disciplina_es.mp4 (84.9 s, -13.6 LUFS, QC OK) | 4bd70e4 |
 | 2026-12-12 21:55 UTC | 79_s8_e08_momento_perfecto_mito.md | OK: output/s8_e08_momento_perfecto_mito_es.mp4 (60.9 s, -12.4 LUFS, QC OK) | 69a1028 |
 | 2026-12-12 22:35 UTC | 80_s8_e09_nadie_piensa_en_ti.md | OK: output/s8_e09_nadie_piensa_en_ti_es.mp4 (83.5 s, -13.4 LUFS, QC OK) | 616170f |
+| 2026-12-12 23:46 UTC | 81_s8_e10_mejor_solo_subiendo.md | OK: output/s8_e10_mejor_solo_subiendo_es.mp4 (88.1 s, -13.0 LUFS, QC OK) | b4f6c69 |
